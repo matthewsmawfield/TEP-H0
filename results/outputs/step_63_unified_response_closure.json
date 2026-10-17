@@ -203,6 +203,10 @@
   ],
   "carrier_moments": {
     "n_cepheid_rows": 3130,
+    "median_period_days_all_cep_rows": 25.925075682073874,
+    "rms_period_days_all_cep_rows": 35.34926990625612,
+    "P_over_10d_sq_mean_all_cep_rows": 12.495708829053445,
+    "inv_density_true_mean_all_cep_rows": 10558944.916660002,
     "inv_density_mean_all_cep_rows": 105589.44916660001,
     "P2_carrier_mean": 0.12495708829053445
   },

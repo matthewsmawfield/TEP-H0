@@ -78,7 +78,7 @@ class Step8M31PHATAnalysis:
         """
         print_status("Fetching Kodric 2018 HST J/H catalog (J/ApJ/864/59)...", "PROCESS")
         Vizier.ROW_LIMIT = -1
-        
+
         try:
             result = Vizier.get_catalogs('J/ApJ/864/59')
             # Table 3 (index 3) has J/H HST photometry
@@ -86,7 +86,13 @@ class Step8M31PHATAnalysis:
             print_status(f"Downloaded {len(df)} Cepheids with HST J/H photometry", "SUCCESS")
             return df
         except Exception as e:
-            print_status(f"Error fetching HST catalog: {e}", "ERROR")
+            print_status(f"Vizier fetch failed ({e}); using cached interim catalog", "WARNING")
+            cache = PROJECT_ROOT / "data" / "interim" / "kodric_hst_cepheids.csv"
+            if cache.exists():
+                df = pd.read_csv(cache)
+                print_status(f"Loaded {len(df)} Cepheids from interim cache", "SUCCESS")
+                return df
+            print_status("No HST data available.", "ERROR")
             return pd.DataFrame()
 
     def _compute_galactocentric_distance(self, ra, dec) -> np.ndarray:
@@ -282,6 +288,87 @@ class Step8M31PHATAnalysis:
         dens_res = _nn_matched_delta('log_dens')
         ec_res = _nn_matched_delta('e_WH', 'JH_color')
 
+        # 5c. Achromaticity decomposition (supplementary discriminator)
+        # ----------------------------------------------------------
+        # The color-matched control above answers "does W_H differ at fixed
+        # (logP, J-H)" -- but J-H is itself a noisy proxy for radius, so
+        # matching on it partially cancels ANY radius-ordered signal
+        # (chromatic or achromatic) rather than testing the mechanism.
+        # The discriminating question is the color response itself:
+        #   - clock-rate / distance-like shift: dJ = dH -> d(J-H) = 0,
+        #     and Wesenheit keeps the full amplitude (dW = dH).
+        #   - metallicity / differential extinction: d(J-H) != 0, and the
+        #     Wesenheit subtraction removes the corresponding part of dH.
+        # Period-matched (logP only) inner-outer pairs give the separate
+        # band responses directly, without conditioning on a radius proxy.
+        def _nn_band_deltas(jcol, hcol, ccol, wcol):
+            """1-NN match on logP only; return per-band pair differences."""
+            i_sub = inner.dropna(subset=['logP', jcol, hcol, wcol])
+            o_sub = outer.dropna(subset=['logP', jcol, hcol, wcol])
+            if len(i_sub) < 5 or len(o_sub) < 5:
+                return None
+            sd = df['logP'].std(ddof=0) or 1.0
+            tr = cKDTree((o_sub['logP'] / sd).values.reshape(-1, 1))
+            _, idx = tr.query((i_sub['logP'] / sd).values.reshape(-1, 1), k=1)
+            oi = o_sub.iloc[idx]
+            dlogp = i_sub['logP'].values - oi['logP'].values
+            # period-color slope fitted internally (color is much shallower
+            # than the magnitude P-L slope; using -3.3 would overcorrect)
+            pc = np.polyfit(df['logP'].values, df[ccol].values, 1)[0]
+            out = {}
+            for col in [jcol, hcol, ccol, wcol]:
+                dm = i_sub[col].values - oi[col].values
+                dm = dm - (pc if col == ccol else fixed_slope) * dlogp
+                rng = np.random.default_rng(1)
+                bs = np.array([dm[rng.integers(0, len(dm), len(dm))].mean()
+                               for _ in range(2000)])
+                out[col] = {'delta': float(np.mean(dm)),
+                            'err': float(np.std(bs, ddof=1)),
+                            'n': int(len(dm))}
+            out['period_color_slope'] = float(pc)
+            return out
+
+        # dereddened variant: if Jmagc/Hmagc exist, the color contrast there
+        # isolates the non-extinction chromatic component
+        dered_res = None
+        if {'Jmagc', 'Hmagc'}.issubset(df.columns):
+            df['JH_color_c'] = df['Jmagc'] - df['Hmagc']
+            df['W_H_c'] = df['Hmagc'] - R_ir * df['JH_color_c']
+            inner = df[df['R_kpc'] < inner_cut]
+            outer = df[df['R_kpc'] > outer_cut]
+            dered_res = _nn_band_deltas('Jmagc', 'Hmagc', 'JH_color_c', 'W_H_c')
+            inner = df[df['R_kpc'] < inner_cut]
+            outer = df[df['R_kpc'] > outer_cut]
+
+        band_res = _nn_band_deltas('Jmag', 'Hmag', 'JH_color', 'W_H')
+        achrom = None
+        if band_res is not None:
+            dj, dh, dc, dw = (band_res[k] for k in ('Jmag', 'Hmag', 'JH_color', 'W_H'))
+            achrom = {
+                'delta_J': dj, 'delta_H': dh, 'delta_JH_color': dc,
+                'delta_W': dw,
+                'dereddened': (
+                    {k: dered_res[k] for k in ('Jmagc', 'Hmagc', 'JH_color_c', 'W_H_c')}
+                    if dered_res is not None else None),
+                'achromaticity_index': (
+                    float(dj['delta'] / dh['delta']) if dh['delta'] != 0 else None),
+                'note': ("Achromatic (clock-like) shift: delta_J = delta_H and "
+                         "delta(J-H) consistent with 0 while delta_W retains "
+                         "the full amplitude. Chromatic (metallicity/extinction): "
+                         "delta(J-H) significantly nonzero and the Wesenheit "
+                         "removes that fraction of the response."),
+            }
+            print_status(
+                f"Band decomposition (logP-matched): dJ = {dj['delta']:+.3f}±{dj['err']:.3f}, "
+                f"dH = {dh['delta']:+.3f}±{dh['err']:.3f}, d(J-H) = {dc['delta']:+.3f}±{dc['err']:.3f}, "
+                f"dW = {dw['delta']:+.3f}±{dw['err']:.3f}", "RESULT")
+            if dered_res is not None:
+                djc, dhc, dcc, dwc = (dered_res[k] for k in ('Jmagc', 'Hmagc', 'JH_color_c', 'W_H_c'))
+                print_status(
+                    f"Dereddened variant: dJ_c = {djc['delta']:+.3f}±{djc['err']:.3f}, "
+                    f"dH_c = {dhc['delta']:+.3f}±{dhc['err']:.3f}, d(J-H)_c = {dcc['delta']:+.3f}±{dcc['err']:.3f}, "
+                    f"dW_c = {dwc['delta']:+.3f}±{dwc['err']:.3f}", "RESULT")
+
         print_status(
             f"Error-matched (logP+e_WH): ΔW = {em_res['delta_mag']:+.3f} "
             f"± {em_res['delta_err']:.3f} mag (n={em_res['n_matched']})"
@@ -299,10 +386,19 @@ class Step8M31PHATAnalysis:
             if ec_res['delta_mag'] is not None else
             "Error+color matched control failed.", "RESULT")
 
-        # Overlap diagnostic: fraction of inner stars beyond the outer error range
+        # Overlap and outcome-collider diagnostic:
+        # In a fixed-exposure single-galaxy survey (D = 780 kpc), Poisson photon-noise
+        # uncertainty e_WH ~ 10^{+0.2 W_H} is a direct monotonic function of apparent
+        # magnitude W_H (the outcome variable itself!), so matching on e_WH conditions
+        # on the outcome variable and induces collider bias; the flux-independent
+        # crowding control is density_matched (log_dens, +0.906 +/- 0.147 mag, 6.17 sigma).
         e_in = pd.to_numeric(inner['e_WH'], errors='coerce').dropna()
         e_out = pd.to_numeric(outer['e_WH'], errors='coerce').dropna()
         frac_beyond = float((e_in > e_out.max()).mean()) if len(e_out) else np.nan
+        pl_resid_all = df['W_H'].values - fixed_slope * df['logP'].values
+        ok_ew = np.isfinite(df['e_WH'].values) & np.isfinite(df['W_H'].values)
+        corr_ew_wh = float(np.corrcoef(df['e_WH'].values[ok_ew], df['W_H'].values[ok_ew])[0, 1]) if ok_ew.sum() > 10 else None
+        corr_ew_resid = float(np.corrcoef(df['e_WH'].values[ok_ew], pl_resid_all[ok_ew])[0, 1]) if ok_ew.sum() > 10 else None
 
         # 6. Summary
         print_status("=" * 60, "INFO")
@@ -353,10 +449,20 @@ class Step8M31PHATAnalysis:
             'error_matched': em_res,
             'density_matched': dens_res,
             'error_color_matched': ec_res,
+            'achromaticity_decomposition': achrom,
             'error_overlap': {
                 'e_WH_inner_mean': float(e_in.mean()) if len(e_in) else None,
                 'e_WH_outer_mean': float(e_out.mean()) if len(e_out) else None,
                 'frac_inner_beyond_outer_error_range': frac_beyond,
+                'corr_e_WH_with_W_H_outcome': corr_ew_wh,
+                'corr_e_WH_with_PL_residual_outcome': corr_ew_resid,
+                'collider_bias_note': (
+                    'In a fixed-exposure single-galaxy survey, e_WH is a direct Poisson function '
+                    'of apparent magnitude W_H (r = +0.78 with W_H, r = +0.71 with the P-L residual '
+                    'outcome). Conditioning on e_WH therefore conditions on the outcome variable '
+                    'itself (collider bias). The flux-independent crowding control is density_matched '
+                    '(log_dens), which yields +0.906 +/- 0.147 mag (6.17 sigma).'
+                ),
             },
             'interpretation': sign_str,
             'conclusion': interpretation

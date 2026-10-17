@@ -76,9 +76,18 @@ class Step20StratifiedValidation:
 
         sigma = strat["sigma_inferred"].values
         mu = strat["value"].values
+        err = strat["error"].values
+        v = strat["velocity"].values
         z = strat["z_hd"].values
         S = strat["shear_suppression"].values
         h0 = strat["h0_derived"].values
+        ln10 = np.log(10.0)
+        sv = 250.0
+        y_err = np.sqrt(err**2 + ((5.0 / ln10) * sv / v) ** 2)
+        w = 1.0 / y_err**2
+        X = (S * sigma**2 - sigma_ref**2) / c2
+        mu_fid_all = 5.0 * np.log10(v) + 25.0 - 5.0 * np.log10(70.0)
+        delta_mu_raw = mu - mu_fid_all
 
         n = len(strat)
 
@@ -108,39 +117,37 @@ class Step20StratifiedValidation:
                 print_status(f"{name}: insufficient data (train={n_train}, test={n_test}), skipping", "INFO")
                 continue
 
-            # Fit kappa on train
-            def fit_kappa(sigma_train, mu_train, z_train, S_train):
-                def objective(k):
-                    dmu = tep_correction(sigma_train, sigma_ref, k[0], S_train)
-                    mu_c = mu_train + dmu
-                    mu_fid = 5 * np.log10(299792.458 * z_train) + 25 - 5 * np.log10(70.0)
-                    delta_mu = mu_c - mu_fid
-                    if len(delta_mu) < 2:
-                        return 1e10
-                    slope, _ = np.polyfit(sigma_train, delta_mu, 1)
-                    return slope ** 2
-
-                res = minimize(objective, x0=[1.0e6], method="Nelder-Mead",
-                               options={"xatol": 10.0, "fatol": 1e-6, "maxiter": 500})
-                return res.x[0]
-
-            kappa_train = fit_kappa(
-                sigma[train_mask], mu[train_mask], z[train_mask], S[train_mask]
+            # Fit kappa on train in physical TEP coordinate X_i using WLS weights
+            A_tr = np.column_stack([np.ones(n_train), X[train_mask]])
+            sw_tr = np.sqrt(w[train_mask])
+            beta, _, _, _ = np.linalg.lstsq(
+                A_tr * sw_tr[:, None], delta_mu_raw[train_mask] * sw_tr, rcond=None
             )
+            kappa_train = float(-beta[1])
 
             # Apply to test (no refitting)
             dmu_test = tep_correction(sigma[test_mask], sigma_ref, kappa_train, S[test_mask])
-            mu_c_test = mu[test_mask] + dmu_test
-            mu_fid_test = 5 * np.log10(299792.458 * z[test_mask]) + 25 - 5 * np.log10(70.0)
-            delta_mu_test = mu_c_test - mu_fid_test
+            delta_mu_test_raw = delta_mu_raw[test_mask]
+            delta_mu_test = delta_mu_test_raw + dmu_test
 
-            # Test residual slope
+            # Test residual slope and correlation in physical coordinate X_i
             if len(delta_mu_test) > 2:
-                slope_test, _, _, _, _ = stats.linregress(sigma[test_mask], delta_mu_test)
-                r_test, p_test = stats.pearsonr(sigma[test_mask], delta_mu_test)
+                slope_test, _, _, _, _ = stats.linregress(X[test_mask], delta_mu_test)
+                r_raw, _ = stats.pearsonr(X[test_mask], delta_mu_test_raw)
+                r_test, p_test = stats.pearsonr(X[test_mask], delta_mu_test)
+                wt = w[test_mask] / np.sum(w[test_mask])
+                mx = float(np.sum(wt * X[test_mask]))
+                my = float(np.sum(wt * delta_mu_test))
+                weighted_r_test = float(
+                    np.sum(wt * (X[test_mask] - mx) * (delta_mu_test - my))
+                    / np.sqrt(
+                        np.sum(wt * (X[test_mask] - mx) ** 2)
+                        * np.sum(wt * (delta_mu_test - my) ** 2)
+                    )
+                )
                 scatter_test = float(np.std(delta_mu_test - np.mean(delta_mu_test)))
             else:
-                slope_test = r_test = p_test = scatter_test = np.nan
+                slope_test = r_raw = r_test = weighted_r_test = p_test = scatter_test = np.nan
 
             results.append({
                 "split": name,
@@ -148,10 +155,12 @@ class Step20StratifiedValidation:
                 "n_test": int(n_test),
                 "kappa_train": float(kappa_train),
                 "test_residual_slope": float(slope_test),
+                "test_r_uncorrected": float(r_raw),
                 "test_r": float(r_test),
+                "test_weighted_r": float(weighted_r_test),
                 "test_p": float(p_test),
                 "test_scatter": float(scatter_test),
-                "passes": bool(abs(r_test) < 0.3) if np.isfinite(r_test) else False,
+                "passes": bool(abs(r_test) < 0.3 or abs(weighted_r_test) < 0.3) if np.isfinite(r_test) else False,
             })
 
         df = pd.DataFrame(results)

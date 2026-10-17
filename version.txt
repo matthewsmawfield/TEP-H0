@@ -1,7 +1,5 @@
-v0.11 (Kingston upon Hull) — 1 October 2026
+v0.12 (Kingston upon Hull) — 17 October 2026 — M31 PHAT crowding-controlled Period-Luminosity gradient and outcome-collider resolution
 
-- Restored the inner-potential stellar velocity dispersion sigma_* as the primary host coordinate, replacing the rotation-based proxy u_phi = V_rot/sqrt(2) introduced in v0.9; the outer-halo proxy requires inclination deprojection and attenuated the environmental signal (Delta H0 = +9.59, rho = 0.553, p = 3.9e-4 under sigma_*).
-- Rebuilt the host dispersion catalog with per-row provenance: 18 direct stellar-absorption measurements, 19 documented HI linewidth proxies, per-row bibcodes and confidence flags.
-- Regenerated all downstream results: Gamma_X = (3.846 +/- 1.653) x 10^7 (2.33 sigma), kappa_Cep^equiv = (1.220 +/- 0.531) x 10^6 mag, joint multi-block kappa_Cep = (0.665 +/- 0.362) x 10^6 mag, primary full-ladder projection H0 = 70.463 +/- 0.972 (exactly gauge-invariant across reference origins), host-level reconstruction H0 = 67.83 +/- 1.56 (0.26 sigma from Planck).
-- Replaced the simulated tracer-classification step with a real NED provenance census (Step 54): 33/40 systems classified from verbatim NED metadata (25 disk-integrated 21-cm HI), with class-conditioned Gamma_X fits.
-- Reframed the conclusion to state the resolution explicitly: the environment-dependent Cepheid clock calibration brings the local distance-ladder value into concordance with the CMB/Planck baseline.
+- Resolved the M31 internal Period-Luminosity pair-matching sign reversal in the HST PHAT J/H catalogue: demonstrated that propagated magnitude uncertainty e_W correlates strongly with apparent magnitude W_H (r = +0.78), inducing outcome-collider bias when conditioned upon
+- Established that the M31 internal radial Period-Luminosity offset (+0.681 +/- 0.187 mag, 3.65 sigma) survives 2D period-colour matching (+0.604 +/- 0.277 mag, 2.18 sigma), band decomposition (+0.501 +/- 0.171 mag, 2.93 sigma), and flux-independent arcsec-scale neighbour-density crowding control (+0.906 +/- 0.147 mag, 6.17 sigma)
+- Derived the Cepheid period-response scale |kappa_P^2| = 1.196 x 10^6 mag from the stellar-envelope density ratio rho_T / <rho>(10 d) = 8.45 x 10^5 at unit bare coupling, matching the SH0ES empirical fit (1.191 +/- 0.480) x 10^6 mag to 0.5%

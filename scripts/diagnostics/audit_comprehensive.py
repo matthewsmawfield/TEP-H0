@@ -26,7 +26,7 @@ from scipy import stats
 from scipy.optimize import minimize
 
 # Paths
-ROOT = Path("/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-H0")
+ROOT = Path(__file__).resolve().parents[2]
 RESULTS_DIR = ROOT / "results" / "outputs"
 
 strat = pd.read_csv(RESULTS_DIR / "step_03_stratified_h0.csv")

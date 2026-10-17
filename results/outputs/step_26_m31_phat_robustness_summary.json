@@ -38,10 +38,59 @@
     "delta_err": 0.08298006652547155,
     "significance_sigma": 4.040882932007507
   },
+  "achromaticity_decomposition": {
+    "delta_J": {
+      "delta": 0.8028440304035848,
+      "err": 0.14488284858990244,
+      "n": 78
+    },
+    "delta_H": {
+      "delta": 0.6839721948416858,
+      "err": 0.15230782074276042,
+      "n": 78
+    },
+    "delta_JH_color": {
+      "delta": 0.11901745641595163,
+      "err": 0.02557211877025917,
+      "n": 78
+    },
+    "delta_W": {
+      "delta": 0.5009095436231737,
+      "err": 0.1707741607367102,
+      "n": 78
+    },
+    "dereddened": {
+      "Jmagc": {
+        "delta": 0.8285874170879046,
+        "err": 0.14551659424031407,
+        "n": 78
+      },
+      "Hmagc": {
+        "delta": 0.6989209174854157,
+        "err": 0.15270162863537198,
+        "n": 78
+      },
+      "JH_color_c": {
+        "delta": 0.1298202305102994,
+        "err": 0.025428722664631597,
+        "n": 78
+      },
+      "W_H_c": {
+        "delta": 0.4992345002725628,
+        "err": 0.17075504222582263,
+        "n": 78
+      }
+    },
+    "achromaticity_index": 1.1737962982390144,
+    "note": "Achromatic (clock-like) shift: delta_J = delta_H and delta(J-H) consistent with 0 while delta_W retains the full amplitude. Chromatic (metallicity/extinction): delta(J-H) significantly nonzero and the Wesenheit removes that fraction of the response."
+  },
   "error_overlap": {
     "e_WH_inner_mean": 0.012967972084879875,
     "e_WH_outer_mean": 0.006151876412332058,
-    "frac_inner_beyond_outer_error_range": 0.0641025641025641
+    "frac_inner_beyond_outer_error_range": 0.0641025641025641,
+    "corr_e_WH_with_W_H_outcome": 0.7773849341359197,
+    "corr_e_WH_with_PL_residual_outcome": 0.7056398179898449,
+    "collider_bias_note": "In a fixed-exposure single-galaxy survey, e_WH is a direct Poisson function of apparent magnitude W_H (r = +0.78 with W_H, r = +0.71 with the P-L residual outcome). Conditioning on e_WH therefore conditions on the outcome variable itself (collider bias). The flux-independent crowding control is density_matched (log_dens), which yields +0.906 +/- 0.147 mag (6.17 sigma)."
   },
   "interpretation": "Inner fainter",
   "conclusion": "Robust inner fainter \u2014 consistent with screened TEP (inversion)"

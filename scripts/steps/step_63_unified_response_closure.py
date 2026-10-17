@@ -91,14 +91,15 @@ def part_b_design():
 
     b_idx = np.where(q == "bW")[0][0]
     z_idx = np.where(q == "ZW")[0][0]
-    logP = L[:, b_idx]
+    logP = L[:, b_idx]                   # In SH0ES L_R22.txt, bW column is log10(P / 10 d) = log10(P) - 1
     z_term = L[:, z_idx]
-    P = 10.0 ** logP
+    P_over_10d = 10.0 ** logP            # P / (10 d)
+    P_days = 10.0 * P_over_10d           # True period P in days (median 25.9 d, RMS 35.35 d)
     n_rows = len(y)
     cep_mask = np.abs(logP) > 0          # Cepheid rows carry logP
 
-    carrier_P2 = (P / 10.0) ** 2
-    carrier_K = (RHO_T / (RHO_SUN * Q_PULS ** 2)) * P ** 2  # rho_T/rho_bar
+    carrier_P2 = (P_over_10d / 10.0) ** 2                          # (P / 100 d)^2 carrier (pivot-scaled)
+    carrier_K = (RHO_T / (RHO_SUN * Q_PULS ** 2)) * (P_over_10d ** 2)  # (rho_T / rho_bar(10d)) * (P / 10 d)^2 / 100
 
     rows = []
     for anchor_conv in ["anchor_screened_physical", "anchor_reference_zero"]:
@@ -215,12 +216,18 @@ def main():
     # per-host and global response-weighted carrier moments for the
     # between-host coefficient prediction (informational)
     hostcol = np.where(q == "host")[0][0] if "host" in q else None
+    b_col = L[cep_mask, np.where(q == "bW")[0][0]] if cep_mask.any() else np.array([])
+    p_days_cep = 10.0 * (10.0 ** b_col) if cep_mask.any() else np.array([])
+    inv_dens_true = (RHO_T / (RHO_SUN * Q_PULS ** 2)) * (p_days_cep ** 2) if cep_mask.any() else np.array([])
     stats = {
         "n_cepheid_rows": int(np.count_nonzero(cep_mask)),
+        "median_period_days_all_cep_rows": float(np.median(p_days_cep)) if cep_mask.any() else None,
+        "rms_period_days_all_cep_rows": float(np.sqrt(np.mean(p_days_cep ** 2))) if cep_mask.any() else None,
+        "P_over_10d_sq_mean_all_cep_rows": float(np.mean((p_days_cep / 10.0) ** 2)) if cep_mask.any() else None,
+        "inv_density_true_mean_all_cep_rows": float(np.mean(inv_dens_true)) if cep_mask.any() else None,
         "inv_density_mean_all_cep_rows": float(
             np.mean(carrier_K[cep_mask])) if cep_mask.any() else None,
-        "P2_carrier_mean": float(np.mean(((10.0 ** L[cep_mask,
-                  np.where(q == "bW")[0][0]]) / 10.0) ** 2))
+        "P2_carrier_mean": float(np.mean(((10.0 ** b_col) / 10.0) ** 2))
             if cep_mask.any() else None,
     }
 

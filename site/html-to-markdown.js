@@ -136,7 +136,7 @@ DOI: 10.5281/zenodo.18209702
             const markdown = header + this.htmlToMarkdown(mainMatch[1]);
             const versionInfo = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'VERSION.json'), 'utf8'));
             const version = versionInfo.version;
-            const outputPath = path.join(__dirname, '..', `11-TEP-H0-v${version}-KingstonUponHull.md`);
+            const outputPath = path.join(__dirname, '..', `E11-TEP-H0-v${version}-KingstonUponHull.md`);
             fs.writeFileSync(outputPath, markdown, 'utf8');
             console.log(`✅ Markdown saved to: ${outputPath}`);
 

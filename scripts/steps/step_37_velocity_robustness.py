@@ -357,7 +357,7 @@ def permutation_binned(X, y, sigma_base, sigma_v, z, n_perm=500, n_bins=4, seed=
         beta_p, _, _, _, _, _ = fit_mle_with_scatter(X_perm, y, sigma_base)
         perm_stats[p] = beta_p[1]
 
-    p_value = float(np.mean(np.abs(perm_stats) >= np.abs(beta_x_orig)))
+    p_value = float((np.sum(np.abs(perm_stats) >= np.abs(beta_x_orig)) + 1) / (len(perm_stats) + 1))
     return p_value
 
 

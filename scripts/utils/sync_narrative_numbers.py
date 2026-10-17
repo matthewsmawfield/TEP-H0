@@ -78,8 +78,8 @@ REPLACEMENTS = [
 FILES = [
     ROOT / "README.md",
     ROOT / "zenodo.txt",
-    ROOT / "manuscripts" / "11-TEP-H0-v0.7-KingstonUponHull.md",
-    ROOT / "11-TEP-H0-v0.7-KingstonUponHull.md",
+    ROOT / "manuscripts" / "E11-TEP-H0-v0.12-KingstonUponHull.md",
+    ROOT / "E11-TEP-H0-v0.12-KingstonUponHull.md",
     ROOT / "site" / "components" / "1_abstract.html",
     ROOT / "site" / "components" / "6_conclusion.html",
     ROOT / "site" / "CITATION.cff",

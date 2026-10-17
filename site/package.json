@@ -1,6 +1,6 @@
 {
   "name": "tep-h0-site",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "description": "The Cepheid Bias: Resolving the Hubble Tension (v0.11 Kingston upon Hull)",
   "main": "index.html",
   "scripts": {

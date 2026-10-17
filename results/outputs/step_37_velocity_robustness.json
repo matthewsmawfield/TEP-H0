@@ -414,7 +414,7 @@
     "sigma_v": 250,
     "z_cut": 0.0,
     "N_hosts": 33,
-    "beta_X_p_binned": 0.006
+    "beta_X_p_binned": 0.007984031936127744
   },
   {
     "test": "bootstrap",

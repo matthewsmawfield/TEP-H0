@@ -213,8 +213,8 @@ class Step4RobustnessChecks:
             r_null[i] = stats.pearsonr(sigma, y_sims[:, i])[0]
             rho_null[i] = stats.spearmanr(sigma, y_sims[:, i])[0]
 
-        p_r_cov = float(np.mean(np.abs(r_null) >= abs(r_obs)))
-        p_rho_cov = float(np.mean(np.abs(rho_null) >= abs(rho_obs)))
+        p_r_cov = float((np.sum(np.abs(r_null) >= abs(r_obs)) + 1) / (n_sims + 1))
+        p_rho_cov = float((np.sum(np.abs(rho_null) >= abs(rho_obs)) + 1) / (n_sims + 1))
 
         # Effective N via Kish-like approximation using equicorrelation proxy
         d = np.sqrt(np.diag(cov_reg))
@@ -797,7 +797,7 @@ class Step4RobustnessChecks:
         for i in range(n_perm):
             yp = rng.permutation(y)
             r_perm[i] = stats.pearsonr(x, yp)[0]
-        perm_p = float(np.mean(np.abs(r_perm) >= abs(r_p)))
+        perm_p = float((np.sum(np.abs(r_perm) >= abs(r_p)) + 1) / (n_perm + 1))
 
         return {
             'n': int(n),
@@ -1158,7 +1158,7 @@ class Step4RobustnessChecks:
             bootstrap_r.append(r_perm)
         bootstrap_r = np.array(bootstrap_r)
         # Two-tailed p-value: fraction of permuted r >= observed |r|
-        p_bootstrap = np.mean(np.abs(bootstrap_r) >= abs(r_base))
+        p_bootstrap = float((np.sum(np.abs(bootstrap_r) >= abs(r_base)) + 1) / (len(bootstrap_r) + 1))
         
         # Display correlation results
         headers = ["Test", "Statistic", "p-value", "Interpretation"]
@@ -1778,7 +1778,7 @@ class Step4RobustnessChecks:
         r_pv_mean = float(np.mean(r_pv))
         r_pv_lo = float(np.percentile(r_pv, 2.5))
         r_pv_hi = float(np.percentile(r_pv, 97.5))
-        p_pv_nonpos = float(np.mean(r_pv <= 0))
+        p_pv_nonpos = float((np.sum(r_pv <= 0) + 1) / (len(r_pv) + 1))
 
         # --- Joint peculiar-velocity + σ-uncertainty MC ---
         r_joint = np.empty(n_mc)

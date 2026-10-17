@@ -8,8 +8,8 @@
   "gls_slope_p": 0.008200723866145454,
   "pearson_r": 0.5009249031075955,
   "spearman_rho": 0.5527096282385601,
-  "pearson_p_cov": 0.00025,
-  "spearman_p_cov": 0.00035,
+  "pearson_p_cov": 0.0002999850007499625,
+  "spearman_p_cov": 0.00039998000099995,
   "n_sims": 20000,
   "bayesian_comparison": {
     "n": 37,

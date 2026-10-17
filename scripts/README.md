@@ -5,7 +5,7 @@ Entry point for reproducing the audited results in Paper 11: *Paper 11: The Ceph
 ## Quick Start
 
 ```bash
-cd /Users/matthewsmawfield/www/Temporal\ Equivalence\ Principle/TEP-H0
+cd Temporal\ Equivalence\ Principle/TEP-H0
 python3 scripts/run_pipeline.py
 ```
 

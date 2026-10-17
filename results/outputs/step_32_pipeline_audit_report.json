@@ -120,7 +120,7 @@
           "n": 37,
           "n_eff_equicorr": 30.48167250854597,
           "n_sims": 20000,
-          "pearson_p_cov": 0.00025,
+          "pearson_p_cov": 0.0002999850007499625,
           "pearson_r": 0.5009249031075955,
           "provenance_eiv": {
             "beta": [
@@ -148,7 +148,7 @@
             "n_rot": 0,
             "n_stellar": 18
           },
-          "spearman_p_cov": 0.00035,
+          "spearman_p_cov": 0.00039998000099995,
           "spearman_rho": 0.5527096282385601
         }
       },

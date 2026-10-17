@@ -1,193 +1,700 @@
-[10:13:46] [INFO] 
-[10:13:46] [INFO] ================================================================================
-[10:13:46] [INFO]    Starting Step 3: TEP Correction
-[10:13:46] [INFO] ================================================================================
-[10:13:46] [INFO] 
-[10:13:46] [INFO] Loading Data...
-[10:13:46] [INFO] Loaded 37 hosts for correction.
-[10:13:46] [INFO] Calculating Effective Calibrator Sigma...
-[10:13:46] [INFO] Using SH0ES-motivated weights (based on P-L contribution).
-[10:13:46] [INFO] Geometric Anchor Sample (S from Nmb formula)
-[10:13:46] [INFO] +----------+--------------+-----+-------+--------+----------------------------+
-[10:13:46] [INFO] | Anchor   | Sigma (km/s) | Nmb | S     | Weight | Description                |
-[10:13:46] [INFO] +----------+--------------+-----+-------+--------+----------------------------+
-[10:13:46] [INFO] | MW       | 30.0         | 7   | 0.605 | 0.20   | Milky Way Disk (Bovy+2012) |
-[10:13:46] [INFO] | LMC      | 24.0         | 2   | 0.873 | 0.25   | LMC Disk (vdMarel+2002)    |
-[10:13:46] [INFO] | NGC 4258 | 115.0        | 65  | 0.096 | 0.55   | NGC 4258 Disk (K&H2013)    |
-[10:13:46] [INFO] +----------+--------------+-----+-------+--------+----------------------------+
-[10:13:46] [SUCCESS] Standard Reference Sigma (σ_ref):       87.17 km/s
-[10:13:46] [SUCCESS] Screened-Effective Sigma (σ_ref,scr):   30.51 km/s  (NGC 4258 contribution down-weighted by S=0.10)
-[10:13:46] [INFO] Optimizing TEP Coupling (κ_Cep)...
-[10:13:46] [INFO] Optimization converged: True
-[10:13:46] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 3.374e+06 mag
-[10:13:46] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 2.473e+06
-[10:13:46] [INFO] kappa_Cep Estimator Decomposition
-[10:13:46] [INFO] +---------------------------------------+-----------------+
-[10:13:46] [INFO] | Estimator                             | kappa_Cep (mag) |
-[10:13:46] [INFO] +---------------------------------------+-----------------+
-[10:13:46] [INFO] | NM flatten slope vs sigma (objective) | 3.374e+06       |
-[10:13:46] [INFO] | OLS slope vs correction regressor x   | 1.934e+06       |
-[10:13:46] [INFO] | WLS (phot+vpec250) vs x               | 9.779e+05       |
-[10:13:46] [INFO] | WLS (phot only) vs x                  | 2.552e+06       |
-[10:13:46] [INFO] | OLS in H0 space vs x                  | 1.844e+06       |
-[10:13:46] [INFO] | WLS in H0 space (vpec250)             | 1.233e+06       |
-[10:13:46] [INFO] +---------------------------------------+-----------------+
-[10:13:46] [INFO] mean_X over hosts = -1.545e-09; raw unweighted host-mean H0 = 67.72 +/- 1.58
-[10:13:46] [INFO] Applying Conformal Correction...
-[10:13:46] [INFO] Sample Corrections (Suppression-Aware)
-[10:13:46] [INFO] +----------+-------+--------+----------+------------+----------+
-[10:13:46] [INFO] | Host     | Sigma | S(rho) | H0 (Raw) | Corr (mag) | H0 (TEP) |
-[10:13:46] [INFO] +----------+-------+--------+----------+------------+----------+
-[10:13:46] [INFO] | NGC 105  | 85.0  | 0.938  | 63.68    | -0.0308    | 64.59    |
-[10:13:46] [INFO] | NGC 3583 | 108.0 | 0.827  | 71.09    | +0.0770    | 68.62    |
-[10:13:46] [INFO] | NGC 5861 | 112.0 | 0.843  | 73.51    | +0.1120    | 69.82    |
-[10:13:46] [INFO] | NGC 976  | 218.0 | 0.667  | 76.91    | +0.9041    | 50.72    |
-[10:13:46] [INFO] | NGC 3147 | 238.0 | 0.098  | 77.93    | -0.0763    | 80.71    |
-[10:13:46] [INFO] +----------+-------+--------+----------+------------+----------+
-[10:13:46] [INFO] ------------------------------------------------------------
-[10:13:46] [SUCCESS] UNIFIED H0 (Statistical): 67.83 +/- 1.56 km/s/Mpc
-[10:13:46] [INFO] Note: This error (SEM) assumes κ_Cep is fixed/known perfectly.
-[10:13:46] [INFO] ------------------------------------------------------------
-[10:13:46] [INFO] Slope Convention Audit
-[10:13:46] [INFO] +----------------------+-------------+--------+
-[10:13:46] [INFO] | Check                | Value       | Status |
-[10:13:46] [INFO] +----------------------+-------------+--------+
-[10:13:46] [INFO] | raw slope H0–σ > 0   | +0.1133     | PASS   |
-[10:13:46] [INFO] | correction slope < 0 | -0.1050     | PASS   |
-[10:13:46] [INFO] | Δμ(high σ) > 0       | +0.0919 mag | PASS   |
-[10:13:46] [INFO] +----------------------+-------------+--------+
-[10:13:46] [SUCCESS] Slope convention audit passed.
-[10:13:46] [PROCESS] Generating Comparison Plots...
-[10:13:47] [SUCCESS] Saved comparison plot to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-H0/results/figures/step_04_figure_03_tep_correction_comparison.png
-[10:13:47] [SUCCESS] Copied comparison plot to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-H0/site/public/figures/step_04_figure_03_tep_correction_comparison.png
-[10:13:47] [INFO] Joint Bootstrap (kappa refit + H0): N=1000...
-[10:13:48] [INFO] Joint Bootstrap Results:
-[10:13:48] [INFO] Bootstrap (kappa refit per sample)
-[10:13:48] [INFO] +------------------------------+-----------+-------------------+------------------------+
-[10:13:48] [INFO] | Parameter                    | Mean      | Std (Uncertainty) | 95% CI                 |
-[10:13:48] [INFO] +------------------------------+-----------+-------------------+------------------------+
-[10:13:48] [INFO] | H0 (Unified)                 | 68.90     | 4.16              | [64.99, 76.87]         |
-[10:13:48] [INFO] | kappa_Cep (bootstrap robust) | 3.476e+06 | 2.018e+06 (58.0%) | [1.603e+06, 1.325e+07] |
-[10:13:48] [INFO] | kappa_Cep (WLS scaled)       | 9.779e+05 | 4.797e+05 (49.1%) | —                      |
-[10:13:48] [INFO] +------------------------------+-----------+-------------------+------------------------+
-[10:13:48] [INFO] Converged: 1000/1000, residual |slope| = 1.19e-02
-[10:13:48] [INFO] Bootstrap H0 std combines host scatter AND kappa uncertainty.
-[10:13:48] [PROCESS] Sensitivity Analysis (Sigma Ref Scan)...
-[10:13:48] [INFO] Optimizing TEP Coupling (κ_Cep)...
-[10:13:48] [INFO] Optimization converged: True
-[10:13:48] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 3.374e+06 mag
-[10:13:48] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 2.473e+06
-[10:13:48] [INFO] Optimizing TEP Coupling (κ_Cep)...
-[10:13:48] [INFO] Optimization converged: True
-[10:13:48] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 3.374e+06 mag
-[10:13:48] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 2.473e+06
-[10:13:48] [INFO] Optimizing TEP Coupling (κ_Cep)...
-[10:13:48] [INFO] Optimization converged: True
-[10:13:48] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 3.374e+06 mag
-[10:13:48] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 2.473e+06
-[10:13:48] [INFO] Optimizing TEP Coupling (κ_Cep)...
-[10:13:48] [INFO] Optimization converged: True
-[10:13:48] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 3.374e+06 mag
-[10:13:48] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 2.473e+06
-[10:13:48] [INFO] Optimizing TEP Coupling (κ_Cep)...
-[10:13:48] [INFO] Optimization converged: True
-[10:13:48] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 3.374e+06 mag
-[10:13:48] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 2.473e+06
-[10:13:48] [INFO] Optimizing TEP Coupling (κ_Cep)...
-[10:13:48] [INFO] Optimization converged: True
-[10:13:48] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 3.374e+06 mag
-[10:13:48] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 2.473e+06
-[10:13:48] [INFO] Optimizing TEP Coupling (κ_Cep)...
-[10:13:48] [INFO] Optimization converged: True
-[10:13:48] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 3.374e+06 mag
-[10:13:48] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 2.473e+06
-[10:13:48] [INFO] Optimizing TEP Coupling (κ_Cep)...
-[10:13:48] [INFO] Optimization converged: True
-[10:13:48] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 3.374e+06 mag
-[10:13:48] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 2.473e+06
-[10:13:48] [INFO] Optimizing TEP Coupling (κ_Cep)...
-[10:13:48] [INFO] Optimization converged: True
-[10:13:48] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 3.374e+06 mag
-[10:13:48] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 2.473e+06
-[10:13:48] [INFO] Optimizing TEP Coupling (κ_Cep)...
-[10:13:48] [INFO] Optimization converged: True
-[10:13:48] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 3.374e+06 mag
-[10:13:48] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 2.473e+06
-[10:13:48] [INFO] Optimizing TEP Coupling (κ_Cep)...
-[10:13:48] [INFO] Optimization converged: True
-[10:13:48] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 3.374e+06 mag
-[10:13:48] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 2.473e+06
-[10:13:48] [INFO] Optimizing TEP Coupling (κ_Cep)...
-[10:13:48] [INFO] Optimization converged: True
-[10:13:48] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 3.374e+06 mag
-[10:13:48] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 2.473e+06
-[10:13:48] [INFO] Optimizing TEP Coupling (κ_Cep)...
-[10:13:48] [INFO] Optimization converged: True
-[10:13:48] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 3.374e+06 mag
-[10:13:48] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 2.473e+06
-[10:13:48] [INFO] Optimizing TEP Coupling (κ_Cep)...
-[10:13:48] [INFO] Optimization converged: True
-[10:13:48] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 3.374e+06 mag
-[10:13:48] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 2.473e+06
-[10:13:48] [INFO] Optimizing TEP Coupling (κ_Cep)...
-[10:13:48] [INFO] Optimization converged: True
-[10:13:48] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 3.374e+06 mag
-[10:13:48] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 2.473e+06
-[10:13:48] [INFO] Optimizing TEP Coupling (κ_Cep)...
-[10:13:48] [INFO] Optimization converged: True
-[10:13:48] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 3.374e+06 mag
-[10:13:48] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 2.473e+06
-[10:13:48] [INFO] Optimizing TEP Coupling (κ_Cep)...
-[10:13:48] [INFO] Optimization converged: True
-[10:13:48] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 3.374e+06 mag
-[10:13:48] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 2.473e+06
-[10:13:48] [INFO] Optimizing TEP Coupling (κ_Cep)...
-[10:13:48] [INFO] Optimization converged: True
-[10:13:48] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 3.374e+06 mag
-[10:13:48] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 2.473e+06
-[10:13:48] [INFO] Optimizing TEP Coupling (κ_Cep)...
-[10:13:48] [INFO] Optimization converged: True
-[10:13:48] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 3.374e+06 mag
-[10:13:48] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 2.473e+06
-[10:13:48] [INFO] Optimizing TEP Coupling (κ_Cep)...
-[10:13:48] [INFO] Optimization converged: True
-[10:13:48] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 3.374e+06 mag
-[10:13:48] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 2.473e+06
-[10:13:48] [SUCCESS] Saved sensitivity grid to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-H0/results/outputs/step_07_sensitivity_h0_vs_sigmaref.csv
-[10:13:48] [INFO] Screened-Effective Variant (σ_ref,scr = 30.51 km/s)...
-[10:13:48] [INFO] Optimizing TEP Coupling (κ_Cep)...
-[10:13:48] [INFO] Optimization converged: True
-[10:13:48] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 3.374e+06 mag
-[10:13:48] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 2.473e+06
-[10:13:48] [INFO] Applying Conformal Correction...
-[10:13:48] [INFO] Sample Corrections (Suppression-Aware)
-[10:13:48] [INFO] +----------+-------+--------+----------+------------+----------+
-[10:13:48] [INFO] | Host     | Sigma | S(rho) | H0 (Raw) | Corr (mag) | H0 (TEP) |
-[10:13:48] [INFO] +----------+-------+--------+----------+------------+----------+
-[10:13:48] [INFO] | NGC 105  | 85.0  | 0.938  | 63.68    | +0.2195    | 57.55    |
-[10:13:48] [INFO] | NGC 3583 | 108.0 | 0.827  | 71.09    | +0.3273    | 61.14    |
-[10:13:48] [INFO] | NGC 5861 | 112.0 | 0.843  | 73.51    | +0.3623    | 62.22    |
-[10:13:48] [INFO] | NGC 976  | 218.0 | 0.667  | 76.91    | +1.1545    | 45.20    |
-[10:13:48] [INFO] | NGC 3147 | 238.0 | 0.098  | 77.93    | +0.1740    | 71.93    |
-[10:13:48] [INFO] +----------+-------+--------+----------+------------+----------+
-[10:13:48] [INFO] ------------------------------------------------------------
-[10:13:48] [SUCCESS] UNIFIED H0 (Statistical): 60.45 +/- 1.39 km/s/Mpc
-[10:13:48] [INFO] Note: This error (SEM) assumes κ_Cep is fixed/known perfectly.
-[10:13:48] [INFO] ------------------------------------------------------------
-[10:13:48] [INFO] Screened Variant: κ_Cep = 3.374e+06 mag, H0 = 60.45 km/s/Mpc
-[10:13:48] [INFO] Screened-Reference Stability: ΔH0 = 7.39 km/s/Mpc (standard 67.83 vs screened 60.45)
-[10:13:48] [INFO] Final Tension Analysis
-[10:13:48] [INFO] Planck 2018 Value: 67.4 +/- 0.5
-[10:13:48] [INFO] ------------------------------------------------------------
-[10:13:48] [INFO] TEP Unified Value: 67.83
-[10:13:48] [INFO]   +/- 1.56 (Statistical SEM, kappa fixed)
-[10:13:48] [INFO]   +/- 4.16 (Joint Bootstrap: host scatter + kappa)
-[10:13:48] [INFO]   kappa_Cep (bootstrap robust) = (3.48e+06) +/- (2.02e+06)  [58%]
-[10:13:48] [INFO]   kappa_Cep (WLS scaled)       = (9.78e+05) +/- (4.80e+05)  [49%]
-[10:13:48] [INFO] ------------------------------------------------------------
-[10:13:48] [INFO] Tension (Statistical):     0.26 sigma
-[10:13:48] [INFO] Tension (Joint Bootstrap): 0.36 sigma
-[10:13:48] [SUCCESS] Conclusion (Cepheid channel, unscreened Hubble-flow regime): H0 consistent with Planck CMB after κ_Cep correction.
-[10:13:48] [INFO] Note: Universal-TEP validation requires CROSS-CHANNEL consistency (κ_Cep vs κ_TRGB vs κ_SN vs κ_pulsar). Single-channel significance of κ_Cep from zero is NOT the TEP test (Jakarta §7; Istanbul §1.3). See scripts/analysis/cross_channel_kappa_consistency.py for the quantitative cross-channel synthesis.
-[10:13:48] [SUCCESS] Saved results JSON to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-H0/results/outputs/step_04_tep_correction_results.json
-[10:13:48] [SUCCESS] Saved corrected data to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-H0/results/outputs/step_04_tep_corrected_h0.csv
+[15:24:52] [INFO] Calculating Effective Calibrator Sigma...
+[15:24:52] [INFO] Using SH0ES-motivated weights (based on P-L contribution).
+[15:24:52] [INFO] Geometric Anchor Sample (S from Nmb formula)
+[15:24:52] [INFO] +----------+--------------+-----+-------+--------+----------------------------+
+[15:24:52] [INFO] | Anchor   | Sigma (km/s) | Nmb | S     | Weight | Description                |
+[15:24:52] [INFO] +----------+--------------+-----+-------+--------+----------------------------+
+[15:24:52] [INFO] | MW       | 30.0         | 7   | 0.605 | 0.20   | Milky Way Disk (Bovy+2012) |
+[15:24:52] [INFO] | LMC      | 24.0         | 2   | 0.873 | 0.25   | LMC Disk (vdMarel+2002)    |
+[15:24:52] [INFO] | NGC 4258 | 115.0        | 65  | 0.096 | 0.55   | NGC 4258 Disk (K&H2013)    |
+[15:24:52] [INFO] +----------+--------------+-----+-------+--------+----------------------------+
+[15:24:52] [SUCCESS] Standard Reference Sigma (σ_ref):       87.17 km/s
+[15:24:52] [SUCCESS] Screened-Effective Sigma (σ_ref,scr):   30.51 km/s  (NGC 4258 contribution down-weighted by S=0.10)
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.271e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.271e+06
+[15:24:53] [INFO] Applying Conformal Correction...
+[15:24:53] [INFO] Sample Corrections (Suppression-Aware)
+[15:24:53] [INFO] +----------+-------+--------+----------+------------+----------+
+[15:24:53] [INFO] | Host     | Sigma | S(rho) | H0 (Raw) | Corr (mag) | H0 (TEP) |
+[15:24:53] [INFO] +----------+-------+--------+----------+------------+----------+
+[15:24:53] [INFO] | NGC 105  | 85.0  | 1.000  | 63.68    | -0.0053    | 63.83    |
+[15:24:53] [INFO] | NGC 3583 | 108.0 | 1.000  | 71.09    | +0.0575    | 69.23    |
+[15:24:53] [INFO] | NGC 5861 | 112.0 | 1.000  | 73.51    | +0.0699    | 71.18    |
+[15:24:53] [INFO] | NGC 976  | 218.0 | 1.000  | 76.91    | +0.5644    | 59.31    |
+[15:24:53] [INFO] | NGC 3147 | 238.0 | 1.000  | 77.93    | +0.6934    | 56.63    |
+[15:24:53] [INFO] +----------+-------+--------+----------+------------+----------+
+[15:24:53] [INFO] ------------------------------------------------------------
+[15:24:53] [SUCCESS] UNIFIED H0 (Statistical): 65.80 +/- 1.41 km/s/Mpc
+[15:24:53] [INFO] Note: This error (SEM) assumes κ_Cep is fixed/known perfectly.
+[15:24:53] [INFO] ------------------------------------------------------------
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.140e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.140e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.277e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.277e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.266e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.266e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.263e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.263e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.267e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.267e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.275e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.275e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.215e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.215e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.260e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.260e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.260e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.260e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.245e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.245e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.291e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.291e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.295e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.295e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.301e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.301e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.639e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.639e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.282e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.282e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.272e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.272e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.213e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.213e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.265e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.265e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.191e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.191e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.228e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.228e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.255e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.255e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.189e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.189e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.272e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.272e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.256e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.256e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.264e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.264e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.282e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.282e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.275e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.275e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.257e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.257e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.245e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.245e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.258e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.258e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.347e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.347e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.258e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.258e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.271e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.271e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.336e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.336e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.266e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.266e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.448e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.448e+06
+[15:24:53] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:53] [INFO] Optimization converged: True
+[15:24:53] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.256e+06 mag
+[15:24:53] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.256e+06
+[15:24:54] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:54] [INFO] Optimization converged: True
+[15:24:54] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.466e+05 mag
+[15:24:54] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.466e+05
+[15:24:54] [INFO] Applying Conformal Correction...
+[15:24:54] [INFO] Sample Corrections (Suppression-Aware)
+[15:24:54] [INFO] +----------+-------+--------+----------+------------+----------+
+[15:24:54] [INFO] | Host     | Sigma | S(rho) | H0 (Raw) | Corr (mag) | H0 (TEP) |
+[15:24:54] [INFO] +----------+-------+--------+----------+------------+----------+
+[15:24:54] [INFO] | NGC 5917 | 54.0  | 1.000  | 72.56    | -0.0441    | 74.05    |
+[15:24:54] [INFO] | NGC 2525 | 82.0  | 1.000  | 71.47    | -0.0082    | 71.74    |
+[15:24:54] [INFO] | NGC 4639 | 96.2  | 1.000  | 47.25    | +0.0156    | 46.92    |
+[15:24:54] [INFO] | NGC 7678 | 107.0 | 1.000  | 70.66    | +0.0363    | 69.49    |
+[15:24:54] [INFO] | NGC 3583 | 108.0 | 1.000  | 71.09    | +0.0383    | 69.85    |
+[15:24:54] [INFO] +----------+-------+--------+----------+------------+----------+
+[15:24:54] [INFO] ------------------------------------------------------------
+[15:24:54] [SUCCESS] UNIFIED H0 (Statistical): 68.50 +/- 1.25 km/s/Mpc
+[15:24:54] [INFO] Note: This error (SEM) assumes κ_Cep is fixed/known perfectly.
+[15:24:54] [INFO] ------------------------------------------------------------
+[15:24:54] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:54] [INFO] Optimization converged: True
+[15:24:54] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.541e+05 mag
+[15:24:54] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.541e+05
+[15:24:54] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:54] [INFO] Optimization converged: True
+[15:24:54] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.463e+05 mag
+[15:24:54] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.463e+05
+[15:24:54] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:54] [INFO] Optimization converged: True
+[15:24:54] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.451e+05 mag
+[15:24:54] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.451e+05
+[15:24:54] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:54] [INFO] Optimization converged: True
+[15:24:54] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.298e+05 mag
+[15:24:54] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.298e+05
+[15:24:54] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:54] [INFO] Optimization converged: True
+[15:24:54] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.456e+05 mag
+[15:24:54] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.456e+05
+[15:24:54] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:54] [INFO] Optimization converged: True
+[15:24:54] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 7.985e+05 mag
+[15:24:54] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 7.985e+05
+[15:24:54] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:54] [INFO] Optimization converged: True
+[15:24:54] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.134e+05 mag
+[15:24:54] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.134e+05
+[15:24:54] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:54] [INFO] Optimization converged: True
+[15:24:54] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.297e+05 mag
+[15:24:54] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.297e+05
+[15:24:54] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:54] [INFO] Optimization converged: True
+[15:24:54] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.617e+05 mag
+[15:24:54] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.617e+05
+[15:24:54] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:54] [INFO] Optimization converged: True
+[15:24:54] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.727e+05 mag
+[15:24:54] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.727e+05
+[15:24:54] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:54] [INFO] Optimization converged: True
+[15:24:54] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.490e+05 mag
+[15:24:54] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.490e+05
+[15:24:54] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:54] [INFO] Optimization converged: True
+[15:24:54] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.068e+06 mag
+[15:24:54] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.068e+06
+[15:24:54] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:54] [INFO] Optimization converged: True
+[15:24:54] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.615e+05 mag
+[15:24:54] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.615e+05
+[15:24:54] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:54] [INFO] Optimization converged: True
+[15:24:54] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.378e+05 mag
+[15:24:54] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.378e+05
+[15:24:54] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:54] [INFO] Optimization converged: True
+[15:24:54] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 7.411e+05 mag
+[15:24:54] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 7.411e+05
+[15:24:54] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:54] [INFO] Optimization converged: True
+[15:24:54] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.455e+05 mag
+[15:24:54] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.455e+05
+[15:24:54] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:54] [INFO] Optimization converged: True
+[15:24:54] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.416e+05 mag
+[15:24:54] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.416e+05
+[15:24:54] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:54] [INFO] Optimization converged: True
+[15:24:54] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.067e+05 mag
+[15:24:54] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.067e+05
+[15:24:54] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:54] [INFO] Optimization converged: True
+[15:24:54] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.494e+05 mag
+[15:24:54] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.494e+05
+[15:24:54] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:54] [INFO] Optimization converged: True
+[15:24:54] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.368e+05 mag
+[15:24:54] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.368e+05
+[15:24:54] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:54] [INFO] Optimization converged: True
+[15:24:54] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.586e+05 mag
+[15:24:54] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.586e+05
+[15:24:54] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:54] [INFO] Optimization converged: True
+[15:24:54] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.129e+05 mag
+[15:24:54] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.129e+05
+[15:24:54] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:54] [INFO] Optimization converged: True
+[15:24:54] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.413e+05 mag
+[15:24:54] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.413e+05
+[15:24:54] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:54] [INFO] Optimization converged: True
+[15:24:54] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 9.027e+05 mag
+[15:24:54] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 9.027e+05
+[15:24:54] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:54] [INFO] Optimization converged: True
+[15:24:54] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 7.931e+05 mag
+[15:24:54] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 7.931e+05
+[15:24:54] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:54] [INFO] Optimization converged: True
+[15:24:54] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.542e+05 mag
+[15:24:54] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.542e+05
+[15:24:54] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:54] [INFO] Optimization converged: True
+[15:24:54] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 9.011e+05 mag
+[15:24:54] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 9.011e+05
+[15:24:54] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:54] [INFO] Optimization converged: True
+[15:24:54] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.460e+05 mag
+[15:24:54] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.460e+05
+[15:24:54] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:54] [INFO] Optimization converged: True
+[15:24:54] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 9.502e+05 mag
+[15:24:54] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 9.502e+05
+[15:24:54] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:54] [INFO] Optimization converged: True
+[15:24:54] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.086e+05 mag
+[15:24:54] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.086e+05
+[15:24:55] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:55] [INFO] Optimization converged: True
+[15:24:55] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.067e+05 mag
+[15:24:55] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.067e+05
+[15:24:55] [INFO] Applying Conformal Correction...
+[15:24:55] [INFO] Sample Corrections (Suppression-Aware)
+[15:24:55] [INFO] +----------+-------+--------+----------+------------+----------+
+[15:24:55] [INFO] | Host     | Sigma | S(rho) | H0 (Raw) | Corr (mag) | H0 (TEP) |
+[15:24:55] [INFO] +----------+-------+--------+----------+------------+----------+
+[15:24:55] [INFO] | NGC 5917 | 54.0  | 1.000  | 72.56    | -0.0420    | 73.98    |
+[15:24:55] [INFO] | NGC 2525 | 82.0  | 1.000  | 71.47    | -0.0078    | 71.73    |
+[15:24:55] [INFO] | NGC 4038 | 107.0 | 1.000  | 80.67    | +0.0346    | 79.39    |
+[15:24:55] [INFO] | NGC 3254 | 117.8 | 1.000  | 64.24    | +0.0564    | 62.59    |
+[15:24:55] [INFO] | NGC 976  | 218.0 | 1.000  | 76.91    | +0.3584    | 65.21    |
+[15:24:55] [INFO] +----------+-------+--------+----------+------------+----------+
+[15:24:55] [INFO] ------------------------------------------------------------
+[15:24:55] [SUCCESS] UNIFIED H0 (Statistical): 69.32 +/- 1.04 km/s/Mpc
+[15:24:55] [INFO] Note: This error (SEM) assumes κ_Cep is fixed/known perfectly.
+[15:24:55] [INFO] ------------------------------------------------------------
+[15:24:55] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:55] [INFO] Optimization converged: True
+[15:24:55] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.125e+05 mag
+[15:24:55] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.125e+05
+[15:24:55] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:55] [INFO] Optimization converged: True
+[15:24:55] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.069e+05 mag
+[15:24:55] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.069e+05
+[15:24:55] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:55] [INFO] Optimization converged: True
+[15:24:55] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.057e+05 mag
+[15:24:55] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.057e+05
+[15:24:55] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:55] [INFO] Optimization converged: True
+[15:24:55] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 7.860e+05 mag
+[15:24:55] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 7.860e+05
+[15:24:55] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:55] [INFO] Optimization converged: True
+[15:24:55] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.028e+05 mag
+[15:24:55] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.028e+05
+[15:24:55] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:55] [INFO] Optimization converged: True
+[15:24:55] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 7.655e+05 mag
+[15:24:55] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 7.655e+05
+[15:24:55] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:55] [INFO] Optimization converged: True
+[15:24:55] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 7.671e+05 mag
+[15:24:55] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 7.671e+05
+[15:24:55] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:55] [INFO] Optimization converged: True
+[15:24:55] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 7.957e+05 mag
+[15:24:55] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 7.957e+05
+[15:24:55] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:55] [INFO] Optimization converged: True
+[15:24:55] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.178e+05 mag
+[15:24:55] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.178e+05
+[15:24:55] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:55] [INFO] Optimization converged: True
+[15:24:55] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.301e+05 mag
+[15:24:55] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.301e+05
+[15:24:55] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:55] [INFO] Optimization converged: True
+[15:24:55] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 7.993e+05 mag
+[15:24:55] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 7.993e+05
+[15:24:55] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:55] [INFO] Optimization converged: True
+[15:24:55] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 1.039e+06 mag
+[15:24:55] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 1.039e+06
+[15:24:55] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:55] [INFO] Optimization converged: True
+[15:24:55] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.235e+05 mag
+[15:24:55] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.235e+05
+[15:24:55] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:55] [INFO] Optimization converged: True
+[15:24:55] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 7.942e+05 mag
+[15:24:55] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 7.942e+05
+[15:24:55] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:55] [INFO] Optimization converged: True
+[15:24:55] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 6.902e+05 mag
+[15:24:55] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 6.902e+05
+[15:24:55] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:55] [INFO] Optimization converged: True
+[15:24:55] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.062e+05 mag
+[15:24:55] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.062e+05
+[15:24:55] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:55] [INFO] Optimization converged: True
+[15:24:55] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.026e+05 mag
+[15:24:55] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.026e+05
+[15:24:55] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:55] [INFO] Optimization converged: True
+[15:24:55] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.098e+05 mag
+[15:24:55] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.098e+05
+[15:24:55] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:55] [INFO] Optimization converged: True
+[15:24:55] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 7.897e+05 mag
+[15:24:55] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 7.897e+05
+[15:24:55] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:55] [INFO] Optimization converged: True
+[15:24:55] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.181e+05 mag
+[15:24:55] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.181e+05
+[15:24:55] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:55] [INFO] Optimization converged: True
+[15:24:55] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 7.823e+05 mag
+[15:24:55] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 7.823e+05
+[15:24:55] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:55] [INFO] Optimization converged: True
+[15:24:55] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.028e+05 mag
+[15:24:55] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.028e+05
+[15:24:55] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:55] [INFO] Optimization converged: True
+[15:24:55] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.532e+05 mag
+[15:24:55] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.532e+05
+[15:24:55] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:55] [INFO] Optimization converged: True
+[15:24:55] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 7.420e+05 mag
+[15:24:55] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 7.420e+05
+[15:24:55] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:55] [INFO] Optimization converged: True
+[15:24:55] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.173e+05 mag
+[15:24:55] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.173e+05
+[15:24:55] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:55] [INFO] Optimization converged: True
+[15:24:55] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.539e+05 mag
+[15:24:55] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.539e+05
+[15:24:55] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:55] [INFO] Optimization converged: True
+[15:24:55] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 8.065e+05 mag
+[15:24:55] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 8.065e+05
+[15:24:55] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:55] [INFO] Optimization converged: True
+[15:24:55] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 9.217e+05 mag
+[15:24:55] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 9.217e+05
+[15:24:55] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:55] [INFO] Optimization converged: True
+[15:24:55] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 7.625e+05 mag
+[15:24:55] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 7.625e+05
+[15:24:56] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:56] [INFO] Optimization converged: True
+[15:24:56] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 5.043e+05 mag
+[15:24:56] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 5.043e+05
+[15:24:56] [INFO] Applying Conformal Correction...
+[15:24:56] [INFO] Sample Corrections (Suppression-Aware)
+[15:24:56] [INFO] +----------+-------+--------+----------+------------+----------+
+[15:24:56] [INFO] | Host     | Sigma | S(rho) | H0 (Raw) | Corr (mag) | H0 (TEP) |
+[15:24:56] [INFO] +----------+-------+--------+----------+------------+----------+
+[15:24:56] [INFO] | NGC 5917 | 54.0  | 1.000  | 72.56    | -0.0263    | 73.44    |
+[15:24:56] [INFO] | Mrk 1337 | 94.0  | 1.000  | 72.42    | +0.0069    | 72.19    |
+[15:24:56] [INFO] | NGC 3583 | 108.0 | 1.000  | 71.09    | +0.0228    | 70.35    |
+[15:24:56] [INFO] | NGC 5728 | 176.0 | 1.000  | 77.96    | +0.1312    | 73.39    |
+[15:24:56] [INFO] | NGC 3147 | 238.0 | 1.000  | 77.93    | +0.2752    | 68.65    |
+[15:24:56] [INFO] +----------+-------+--------+----------+------------+----------+
+[15:24:56] [INFO] ------------------------------------------------------------
+[15:24:56] [SUCCESS] UNIFIED H0 (Statistical): 70.68 +/- 1.02 km/s/Mpc
+[15:24:56] [INFO] Note: This error (SEM) assumes κ_Cep is fixed/known perfectly.
+[15:24:56] [INFO] ------------------------------------------------------------
+[15:24:56] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:56] [INFO] Optimization converged: True
+[15:24:56] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 5.088e+05 mag
+[15:24:56] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 5.088e+05
+[15:24:56] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:56] [INFO] Optimization converged: True
+[15:24:56] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 5.046e+05 mag
+[15:24:56] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 5.046e+05
+[15:24:56] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:56] [INFO] Optimization converged: True
+[15:24:56] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 5.044e+05 mag
+[15:24:56] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 5.044e+05
+[15:24:56] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:56] [INFO] Optimization converged: True
+[15:24:56] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 4.708e+05 mag
+[15:24:56] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 4.708e+05
+[15:24:56] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:56] [INFO] Optimization converged: True
+[15:24:56] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 4.938e+05 mag
+[15:24:56] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 4.938e+05
+[15:24:56] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:56] [INFO] Optimization converged: True
+[15:24:56] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 5.102e+05 mag
+[15:24:56] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 5.102e+05
+[15:24:56] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:56] [INFO] Optimization converged: True
+[15:24:56] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 5.284e+05 mag
+[15:24:56] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 5.284e+05
+[15:24:56] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:56] [INFO] Optimization converged: True
+[15:24:56] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 4.734e+05 mag
+[15:24:56] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 4.734e+05
+[15:24:56] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:56] [INFO] Optimization converged: True
+[15:24:56] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 5.985e+05 mag
+[15:24:56] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 5.985e+05
+[15:24:56] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:56] [INFO] Optimization converged: True
+[15:24:56] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 5.225e+05 mag
+[15:24:56] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 5.225e+05
+[15:24:56] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:56] [INFO] Optimization converged: True
+[15:24:56] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 4.813e+05 mag
+[15:24:56] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 4.813e+05
+[15:24:56] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:56] [INFO] Optimization converged: True
+[15:24:56] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 5.043e+05 mag
+[15:24:56] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 5.043e+05
+[15:24:56] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:56] [INFO] Optimization converged: True
+[15:24:56] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 5.038e+05 mag
+[15:24:56] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 5.038e+05
+[15:24:56] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:56] [INFO] Optimization converged: True
+[15:24:56] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 5.111e+05 mag
+[15:24:56] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 5.111e+05
+[15:24:56] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:56] [INFO] Optimization converged: True
+[15:24:56] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 4.683e+05 mag
+[15:24:56] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 4.683e+05
+[15:24:56] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:56] [INFO] Optimization converged: True
+[15:24:56] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 5.192e+05 mag
+[15:24:56] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 5.192e+05
+[15:24:56] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:56] [INFO] Optimization converged: True
+[15:24:56] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 4.582e+05 mag
+[15:24:56] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 4.582e+05
+[15:24:56] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:56] [INFO] Optimization converged: True
+[15:24:56] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 5.020e+05 mag
+[15:24:56] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 5.020e+05
+[15:24:56] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:56] [INFO] Optimization converged: True
+[15:24:56] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 5.380e+05 mag
+[15:24:56] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 5.380e+05
+[15:24:56] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:56] [INFO] Optimization converged: True
+[15:24:56] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 5.175e+05 mag
+[15:24:56] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 5.175e+05
+[15:24:56] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:56] [INFO] Optimization converged: True
+[15:24:56] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 5.453e+05 mag
+[15:24:56] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 5.453e+05
+[15:24:56] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:56] [INFO] Optimization converged: True
+[15:24:56] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 5.043e+05 mag
+[15:24:56] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 5.043e+05
+[15:24:56] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:56] [INFO] Optimization converged: True
+[15:24:56] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 5.430e+05 mag
+[15:24:56] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 5.430e+05
+[15:24:56] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:56] [INFO] Optimization converged: True
+[15:24:56] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 4.379e+05 mag
+[15:24:56] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 4.379e+05
+[15:24:57] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:57] [INFO] Optimization converged: True
+[15:24:57] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 4.929e+05 mag
+[15:24:57] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 4.929e+05
+[15:24:57] [INFO] Applying Conformal Correction...
+[15:24:57] [INFO] Sample Corrections (Suppression-Aware)
+[15:24:57] [INFO] +----------+-------+--------+----------+------------+----------+
+[15:24:57] [INFO] | Host     | Sigma | S(rho) | H0 (Raw) | Corr (mag) | H0 (TEP) |
+[15:24:57] [INFO] +----------+-------+--------+----------+------------+----------+
+[15:24:57] [INFO] | NGC 5917 | 54.0  | 1.000  | 72.56    | -0.0257    | 73.42    |
+[15:24:57] [INFO] | NGC 2608 | 87.0  | 1.000  | 76.42    | -0.0002    | 76.43    |
+[15:24:57] [INFO] | Mrk 1337 | 94.0  | 1.000  | 72.42    | +0.0068    | 72.19    |
+[15:24:57] [INFO] | NGC 0691 | 108.0 | 1.000  | 69.88    | +0.0223    | 69.17    |
+[15:24:57] [INFO] | NGC 976  | 218.0 | 1.000  | 76.91    | +0.2190    | 69.53    |
+[15:24:57] [INFO] +----------+-------+--------+----------+------------+----------+
+[15:24:57] [INFO] ------------------------------------------------------------
+[15:24:57] [SUCCESS] UNIFIED H0 (Statistical): 70.42 +/- 1.10 km/s/Mpc
+[15:24:57] [INFO] Note: This error (SEM) assumes κ_Cep is fixed/known perfectly.
+[15:24:57] [INFO] ------------------------------------------------------------
+[15:24:57] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:57] [INFO] Optimization converged: True
+[15:24:57] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 5.010e+05 mag
+[15:24:57] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 5.010e+05
+[15:24:57] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:57] [INFO] Optimization converged: True
+[15:24:57] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 4.918e+05 mag
+[15:24:57] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 4.918e+05
+[15:24:57] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:57] [INFO] Optimization converged: True
+[15:24:57] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 4.958e+05 mag
+[15:24:57] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 4.958e+05
+[15:24:57] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:57] [INFO] Optimization converged: True
+[15:24:57] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 4.483e+05 mag
+[15:24:57] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 4.483e+05
+[15:24:57] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:57] [INFO] Optimization converged: True
+[15:24:57] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 4.792e+05 mag
+[15:24:57] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 4.792e+05
+[15:24:57] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:57] [INFO] Optimization converged: True
+[15:24:57] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 5.283e+05 mag
+[15:24:57] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 5.283e+05
+[15:24:57] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:57] [INFO] Optimization converged: True
+[15:24:57] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 5.702e+05 mag
+[15:24:57] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 5.702e+05
+[15:24:57] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:57] [INFO] Optimization converged: True
+[15:24:57] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 4.930e+05 mag
+[15:24:57] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 4.930e+05
+[15:24:57] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:57] [INFO] Optimization converged: True
+[15:24:57] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 5.116e+05 mag
+[15:24:57] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 5.116e+05
+[15:24:57] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:57] [INFO] Optimization converged: True
+[15:24:57] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 4.498e+05 mag
+[15:24:57] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 4.498e+05
+[15:24:57] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:57] [INFO] Optimization converged: True
+[15:24:57] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 4.410e+05 mag
+[15:24:57] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 4.410e+05
+[15:24:57] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:57] [INFO] Optimization converged: True
+[15:24:57] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 5.377e+05 mag
+[15:24:57] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 5.377e+05
+[15:24:57] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:57] [INFO] Optimization converged: True
+[15:24:57] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 5.022e+05 mag
+[15:24:57] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 5.022e+05
+[15:24:57] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:57] [INFO] Optimization converged: True
+[15:24:57] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 5.471e+05 mag
+[15:24:57] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 5.471e+05
+[15:24:57] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:57] [INFO] Optimization converged: True
+[15:24:57] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 4.926e+05 mag
+[15:24:57] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 4.926e+05
+[15:24:57] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:57] [INFO] Optimization converged: True
+[15:24:57] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 5.193e+05 mag
+[15:24:57] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 5.193e+05
+[15:24:57] [INFO] Optimizing TEP Coupling (κ_Cep)...
+[15:24:57] [INFO] Optimization converged: True
+[15:24:57] [SUCCESS] Optimal Observable Response Coefficient (κ_Cep): 4.088e+05 mag
+[15:24:57] [INFO] Mean effective coupling (κ_Cep·⟨S⟩): 4.088e+05
+[15:24:57] [SUCCESS] Saved redshift cut sensitivity results to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-H0/results/outputs/step_08_redshift_cut_sensitivity.txt
+[15:24:57] [INFO] Injection MC: forward-model z-cut stability
+[15:24:59] [SUCCESS] Saved injection MC results to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-H0/results/outputs/step_08_injection_mc.json
+[15:24:59] [INFO] Redshift Cut Sensitivity (TEP Correction Stability)
+[15:24:59] [INFO] +--------+----+-----------+------------+---------+----------+--------------+------+
+[15:24:59] [INFO] | z_cut  | N  | Pearson r | Spearman ρ | Corr H0 | LOOCV H0 | κ_Cep (10^6) | ΔBIC |
+[15:24:59] [INFO] +--------+----+-----------+------------+---------+----------+--------------+------+
+[15:24:59] [INFO] | 0.0000 | 37 | 0.501     | 0.553      | 65.80   | 65.62    | 1.2705       | 4.56 |
+[15:24:59] [INFO] | 0.0035 | 30 | 0.478     | 0.537      | 68.50   | 68.36    | 0.8466       | 2.92 |
+[15:24:59] [INFO] | 0.0040 | 29 | 0.556     | 0.555      | 69.32   | 69.15    | 0.8067       | 4.69 |
+[15:24:59] [INFO] | 0.0050 | 24 | 0.436     | 0.352      | 70.68   | 70.61    | 0.5043       | 1.42 |
+[15:24:59] [INFO] | 0.0070 | 17 | 0.519     | 0.397      | 70.42   | 70.34    | 0.4929       | 2.33 |
+[15:24:59] [INFO] +--------+----+-----------+------------+---------+----------+--------------+------+
+[15:24:59] [INFO] Flow/Environment Confound Robustness...
+[15:25:03] [SUCCESS] Saved flow/environment robustness results to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-H0/results/outputs/step_08_flow_environment_robustness.txt
+[15:25:03] [INFO] Flow + Environment Controls
+[15:25:03] [INFO] +-----------------------------+-----------+---------+----+
+[15:25:03] [INFO] | Test                        | Statistic | p-value | N  |
+[15:25:03] [INFO] +-----------------------------+-----------+---------+----+
+[15:25:03] [INFO] | Baseline r(H0,Sigma)        | 0.501     | 0.0014  | 37 |
+[15:25:03] [INFO] | Partial r(H0,Sigma|z)       | 0.375     | 0.0244  | 37 |
+[15:25:03] [INFO] | Partial r(H0,Sigma|z,Nmb)   | 0.405     | 0.0158  | 37 |
+[15:25:03] [INFO] | Partial r(H0,Sigma|z,logpK) | 0.513     | 0.0027  | 34 |
+[15:25:03] [INFO] +-----------------------------+-----------+---------+----+
+[15:25:03] [INFO] Peculiar-Velocity Monte Carlo...
+[15:25:05] [SUCCESS] Saved peculiar-velocity MC results to /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-H0/results/outputs/step_08_peculiar_velocity_mc.json
+[15:25:05] [INFO] Peculiar-Velocity Monte Carlo
+[15:25:05] [INFO] +------------+-------+----------------+--------+
+[15:25:05] [INFO] | Test       | ⟨r⟩   | 95% CI         | P(r≤0) |
+[15:25:05] [INFO] +------------+-------+----------------+--------+
+[15:25:05] [INFO] | PV only    | 0.317 | [0.041, 0.519] | 0.0126 |
+[15:25:05] [INFO] | Joint PV+σ | 0.319 | [0.041, 0.516] | 0.0108 |
+[15:25:05] [INFO] +------------+-------+----------------+--------+
+[15:25:05] [INFO] Provenance-Aware Errors-in-Variables Model
+[15:25:06] [INFO] +--------------------+-----------+-----------+---+---+
+[15:25:06] [INFO] | Parameter          | Estimate  | SE        | t | p |
+[15:25:06] [INFO] +--------------------+-----------+-----------+---+---+
+[15:25:06] [INFO] | β0 (intercept)     | 82.30     | 0.00      | - | - |
+[15:25:06] [INFO] | β1 (X_TEP slope)   | 4.553e+08 | 0.000e+00 | - | - |
+[15:25:06] [INFO] | γ_HI (HI offset)   | 7.59      | 0.00      | - | - |
+[15:25:06] [INFO] | γ_rot (rot offset) | 0.00      | 0.00      | - | - |
+[15:25:06] [INFO] +--------------------+-----------+-----------+---+---+
+[15:25:06] [INFO] Method counts: stellar=18, HI=19, rot=0
+[15:25:06] [INFO] Mean X_TEP uncertainty from σ error: HI=1.84e-08, rot=N/A
+[15:25:06] [SUCCESS] Step 4 Complete.

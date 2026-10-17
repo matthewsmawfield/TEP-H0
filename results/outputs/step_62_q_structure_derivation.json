@@ -418,6 +418,47 @@
     }
   ],
   "part_B_status": "ok",
+  "part_C_scale_separation_and_indicator_hierarchy": {
+    "X_typical_host": 2.5034626261206416e-07,
+    "photospheric_atomic_line_shift_host_kms": 0.07505192141958421,
+    "photospheric_stellar_grav_redshift_10d_kms": 0.04798024679388213,
+    "envelope_pulsation_fractional_shift_10d": 0.21154401348296478,
+    "naive_endpoint_misapplication_kms": 63419.29977724315,
+    "suppression_factor_atomic_vs_envelope": 845005.6784381589,
+    "force_sector_screening_check_10d": {
+      "g_surf_m_s2": 0.30851333524906716,
+      "g_surf_over_g_t": 907392162.4972563,
+      "S_Sigma_quadratic_branch": 6.072673850608883e-19,
+      "note": "At g_surf = 0.309 m/s^2 (~9.1e8 g_t), the dynamical fifth-force sector is screened to S_Sigma ~ 6e-19; the Cepheid response is carried by the Temporal-Topology clock-susceptibility ratio rho_T / <rho>_env, not by a G_eff force modification."
+    },
+    "candle_hierarchy_rhoT_over_rho": {
+      "Cepheid_envelope_10d": 845005.6784381589,
+      "TRGB_degenerate_He_core": 6.666666666666667e-05,
+      "JAGB_degenerate_CO_core": 2e-05,
+      "TRGB_over_Cepheid_ratio": 7.889493333333335e-11,
+      "JAGB_over_Cepheid_ratio": 2.3668480000000005e-11
+    }
+  },
+  "part_D_bidirectional_rhoT_cross_validation": {
+    "beta_A_abs_frozen_paper0": 1.0,
+    "lambda0_unit_transport_benchmark": 1.0,
+    "kappa_P2_pred_at_lambda1_rhoT20_mag": 1196359.0488316955,
+    "kappa_P2_fitted_abs_mag": 1190696.0941992064,
+    "kappa_P2_fitted_err_mag": 479518.49196748843,
+    "rho_T_inferred_from_SH0ES_Cepheids_at_lambda1_g_cm3": 19.905330182640082,
+    "rho_T_inferred_from_SH0ES_Cepheids_err_g_cm3": 8.016297322041611,
+    "rho_T_GNSS_25yr_g_cm3": 20.0,
+    "rho_T_GNSS_intercenter_err_g_cm3": 7.0,
+    "rho_T_GNSS_window_band_g_cm3": [
+      8.0,
+      70.0
+    ],
+    "implied_lambda0_across_GNSS_window_band": {
+      "rho_T_8_g_cm3": 2.4881662728300102,
+      "rho_T_20_g_cm3": 0.9952665091320042,
+      "rho_T_70_g_cm3": 0.2843618597520012
+    }
+  },
   "adopted_inputs": {
     "Q_pulsation_d": 0.041,
     "period_radius": "log10(R/Rsun) = 0.68 log10 P + 1.146",
