@@ -68,6 +68,15 @@ def run():
     print_status("Step 65: Hubble-flow SN environment contrast", "SECTION")
 
     from scripts.utils.tep_correction import build_host_screening_map
+    from scripts.utils.sigma_eiv import (
+        CANONICAL_F_SYS_HI,
+        CANONICAL_F_SYS_STELLAR,
+        compute_total_sigma_error,
+        fit_method_priors,
+        is_hi_proxy,
+        load_host_sigma_uncertainty_maps,
+        sample_host_sigma_posterior,
+    )
     pan = pd.read_csv(DATA_DIR / "raw" / "Pantheon+SH0ES.dat", sep=r"\s+")
     hosts = pd.read_csv(DATA_DIR / "processed" / "hosts_processed.csv")
     smap = build_host_screening_map(hosts, BASE_DIR)
@@ -178,6 +187,46 @@ def run():
     out_hf["X_pred_err"] = np.sqrt(resid.var() + (b * lm_hf_err) ** 2)
     out_hf.to_csv(OUT_DIR / "step_65_hf_sn_X_table.csv", index=False)
 
+    # --- EIV-propagated bootstrap (marginalizing calibrator latent sigma_i) ---
+    err_map, meth_map, _ = load_host_sigma_uncertainty_maps(BASE_DIR)
+    sig_cal = h["sigma_inferred"].values.astype(float)
+    S_cal = h["S"].values.astype(float)
+    ec_cal = np.array([err_map.get(n, 0.10 * s) for n, s in zip(h["normalized_name"], sig_cal)], dtype=float)
+    mt_cal = np.array([meth_map.get(n, "stellar absorption") for n in h["normalized_name"]], dtype=str)
+    et_cal = compute_total_sigma_error(sig_cal, ec_cal, mt_cal, CANONICAL_F_SYS_STELLAR, CANONICAL_F_SYS_HI)
+    mu_cal, tau_cal, _ = fit_method_priors(sig_cal, et_cal, mt_cal, prior_mode="method_specific")
+
+    rng_eiv = np.random.default_rng(SEED + 103)
+    sig_draws_cal = np.empty((N_BOOT, n_cal), dtype=float)
+    for k in range(n_cal):
+        sig_draws_cal[:, k] = sample_host_sigma_posterior(
+            sig_cal[k], et_cal[k], mu_cal[k], tau_cal[k], N_BOOT, rng_eiv
+        )
+    X_cal_draws = (S_cal[None, :] * sig_draws_cal ** 2 - sigma_ref ** 2) / C2
+    dX_eiv_boot = np.empty(N_BOOT, dtype=float)
+    for i in range(N_BOOT):
+        idx = rng_eiv.integers(0, n_cal, n_cal)
+        xc_i = X_cal_draws[i, idx]
+        try:
+            bb, aa = np.polyfit(lm_cal[idx], xc_i, 1)
+        except np.linalg.LinAlgError:
+            dX_eiv_boot[i] = np.nan
+            continue
+        resid_i = xc_i - (aa + bb * lm_cal[idx])
+        jdx = rng_eiv.integers(0, n_hf, n_hf)
+        lm_draw = lm_hf[jdx] + rng_eiv.normal(0, lm_hf_err[jdx])
+        X_hf_i = aa + bb * lm_draw + rng_eiv.normal(0, resid_i.std(), n_hf)
+        dX_eiv_boot[i] = X_hf_i.mean() - xc_i.mean()
+    dX_eiv_boot = dX_eiv_boot[np.isfinite(dX_eiv_boot)]
+    dX_eiv_mean = float(np.mean(dX_eiv_boot))
+    dX_eiv_err = float(np.std(dX_eiv_boot))
+    dX_eiv_lo, dX_eiv_hi = np.percentile(dX_eiv_boot, [16, 84])
+    print_status(
+        f"EIV-propagated Delta_X = {dX_eiv_mean:.3e} +/- {dX_eiv_err:.3e} "
+        f"(p16={dX_eiv_lo:.3e}, p84={dX_eiv_hi:.3e})",
+        "SUCCESS",
+    )
+
     result = {
         "map": {"a": float(a), "b": float(b), "r": r_map,
                 "resid_rms": float(resid.std()), "n_calibrators": int(n_cal)},
@@ -187,6 +236,15 @@ def run():
         "delta_X_err_boot": dX_err,
         "delta_X_p16": float(dX_lo),
         "delta_X_p84": float(dX_hi),
+        "eiv_propagated": {
+            "delta_X_mean": dX_eiv_mean,
+            "delta_X_err_boot": dX_eiv_err,
+            "delta_X_p16": float(dX_eiv_lo),
+            "delta_X_p84": float(dX_eiv_hi),
+            "delta_H0_canonical_kms": float(-H0 * LN10_OVER_5 * KAPPA_GAL * dX_eiv_mean),
+            "z_one_sided_predicted_sign": float(-dX_eiv_mean / dX_eiv_err) if dX_eiv_err > 0 else np.nan,
+            "n_boot": int(len(dX_eiv_boot)),
+        },
         "n_hf_sn": int(n_hf),
         "n_hf_below_cal_mass_range": int((lm_hf < lm_cal.min()).sum()),
         "n_hf_above_cal_mass_range": int((lm_hf > lm_cal.max()).sum()),

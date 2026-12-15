@@ -1,0 +1,181 @@
+{
+  "step": "step_67_envelope_bvp_lambda0_derivation",
+  "status": "PASS",
+  "embedded_2d_two_branch_bvp": [
+    {
+      "s_ext": 0.05,
+      "q_ext_g_over_gt": 0.02851230425605089,
+      "g_ext_m_s2": 9.323523491728641e-12,
+      "y_ext": 1.7536288737305048,
+      "a_z_core_over_s_ext": 8.159288753828662,
+      "a_z_core_over_q_ext": 14.308364347818532,
+      "newton_iters": 8,
+      "max_residual": 1.330185506392445e-10
+    },
+    {
+      "s_ext": 0.15,
+      "q_ext_g_over_gt": 0.25856073830445797,
+      "g_ext_m_s2": 8.454936142555776e-11,
+      "y_ext": 0.5801344820704117,
+      "a_z_core_over_s_ext": 3.598719869677171,
+      "a_z_core_over_q_ext": 2.087741487711665,
+      "newton_iters": 7,
+      "max_residual": 5.879937031203891e-09
+    },
+    {
+      "s_ext": 0.5,
+      "q_ext_g_over_gt": 2.959230425605089,
+      "g_ext_m_s2": 9.676683491728642e-10,
+      "y_ext": 0.16896284779775553,
+      "a_z_core_over_s_ext": 1.7649501872730853,
+      "a_z_core_over_q_ext": 0.29821100986284244,
+      "newton_iters": 6,
+      "max_residual": 3.07018908612011e-09
+    },
+    {
+      "s_ext": 1.5,
+      "q_ext_g_over_gt": 28.880073830445802,
+      "g_ext_m_s2": 9.443784142555778e-09,
+      "y_ext": 0.05193892539217396,
+      "a_z_core_over_s_ext": 1.0871750922798504,
+      "a_z_core_over_q_ext": 0.05646670600615298,
+      "newton_iters": 4,
+      "max_residual": 5.18128536684417e-09
+    },
+    {
+      "s_ext": 5.0,
+      "q_ext_g_over_gt": 408.3780425605089,
+      "g_ext_m_s2": 1.3353961991728643e-07,
+      "y_ext": 0.012243557387782806,
+      "a_z_core_over_s_ext": 1.004784015938313,
+      "a_z_core_over_q_ext": 0.012302130761467609,
+      "newton_iters": 3,
+      "max_residual": 2.2666536062188058e-10
+    }
+  ],
+  "lane_emden_n3_envelope_cavity": {
+    "polytrope_index": 3,
+    "xi_1": 6.896848619375051,
+    "rho_center_over_rho_mean": 54.182481107323845,
+    "outer_envelope_mass_fraction": {
+      "r_gt_0.50R": 0.10333759790266328,
+      "r_gt_0.60R": 0.038110341116539104,
+      "r_gt_0.65R": 0.02118203522687212,
+      "r_gt_0.70R": 0.010853831981163409,
+      "r_gt_0.72R": 0.008068018989020764,
+      "r_gt_0.75R": 0.0049737905089314305,
+      "r_gt_0.80R": 0.001940716889484273
+    }
+  },
+  "shoes_host_acceleration_test": {
+    "chi2_baseline": 3552.706270469551,
+    "median_sn_host_sigma_kms": 86.13741335899462,
+    "conventions": {
+      "anchor_screened_physical": {
+        "constant_lambda0": {
+          "lambda0": 0.009952532616365981,
+          "lambda0_err": 0.004008163299849718,
+          "lambda0_rhoT_g_cm3": 0.1990506523273196,
+          "lambda0_rhoT_err_g_cm3": 0.08016326599699436,
+          "delta_chi2": 6.165615030678964,
+          "snr": 2.483065651726101
+        },
+        "median_sigma_split": {
+          "lambda0_low_sigma": 0.005419514861659039,
+          "lambda0_low_err": 0.006129555608132615,
+          "lambda0_high_sigma": 0.012516530812787965,
+          "lambda0_high_err": 0.004790188093876888,
+          "z_high_minus_low": 0.9774775745803417,
+          "delta_chi2_2param": 7.121077439485816
+        },
+        "host_screening_models": {
+          "y_tb_R0p5kpc": {
+            "delta_chi2": 1.6713236820187376,
+            "snr": 1.2927968448492826,
+            "y_median_sn_hosts": 0.1694864680036571
+          },
+          "y_tb_R2p0kpc": {
+            "delta_chi2": 1.6960929122315065,
+            "snr": 1.302341319426208,
+            "y_median_sn_hosts": 0.3425320551400165
+          },
+          "y_tb_R5p0kpc": {
+            "delta_chi2": 1.7060943519386456,
+            "snr": 1.3061754675375237,
+            "y_median_sn_hosts": 0.5436979969899706
+          },
+          "y_tb_sq_R2p0kpc": {
+            "delta_chi2": 0.09931168230650655,
+            "snr": 0.3151375609552701,
+            "y_median_sn_hosts": 0.1173282087984433
+          },
+          "anti_screened_inv_y_tb": {
+            "delta_chi2": 8.190886267294445,
+            "snr": 2.8619724435154756,
+            "y_median_sn_hosts": 2.9194347944785224
+          }
+        }
+      },
+      "anchor_reference_zero": {
+        "constant_lambda0": {
+          "lambda0": 0.012256349866441165,
+          "lambda0_err": 0.004397839427792234,
+          "lambda0_rhoT_g_cm3": 0.24512699732882332,
+          "lambda0_rhoT_err_g_cm3": 0.08795678855584467,
+          "delta_chi2": 7.766825760640586,
+          "snr": 2.7869025387754993
+        },
+        "median_sigma_split": {
+          "lambda0_low_sigma": 0.010063225081354018,
+          "lambda0_low_err": 0.008135170346654596,
+          "lambda0_high_sigma": 0.01287750671402757,
+          "lambda0_high_err": 0.004806083445864544,
+          "z_high_minus_low": 0.3204460163004294,
+          "delta_chi2_2param": 7.869511410005998
+        },
+        "host_screening_models": {
+          "y_tb_R0p5kpc": {
+            "delta_chi2": 6.33957611677306,
+            "snr": 2.5178514882306122,
+            "y_median_sn_hosts": 0.1694864680036571
+          },
+          "y_tb_R2p0kpc": {
+            "delta_chi2": 6.357305737894421,
+            "snr": 2.5213698137923224,
+            "y_median_sn_hosts": 0.3425320551400165
+          },
+          "y_tb_R5p0kpc": {
+            "delta_chi2": 6.36444344635629,
+            "snr": 2.5227848593067614,
+            "y_median_sn_hosts": 0.5436979969899706
+          },
+          "y_tb_sq_R2p0kpc": {
+            "delta_chi2": 3.6154325193624572,
+            "snr": 1.9014290729231496,
+            "y_median_sn_hosts": 0.1173282087984433
+          },
+          "anti_screened_inv_y_tb": {
+            "delta_chi2": 8.388161649394078,
+            "snr": 2.8962323196613426,
+            "y_median_sn_hosts": 2.9194347944785224
+          }
+        }
+      }
+    }
+  },
+  "verdict": {
+    "observed_lambda0_screened_physical": 0.009952532616365981,
+    "observed_lambda0_err": 0.004008163299849718,
+    "bvp_core_attenuates_ambient_shear": false,
+    "host_decreasing_y_tb_disfavored_delta_chi2_loss_phys": -4.47,
+    "median_split_consistent_with_host_independent_constant": true,
+    "lane_emden_n3_r_gt_0p70R_mass_fraction": 0.010853831981163409,
+    "lane_emden_n3_r_gt_0p72R_mass_fraction": 0.008068018989020764,
+    "lane_emden_n3_r_gt_0p75R_mass_fraction": 0.0049737905089314305,
+    "tension_sigma_vs_r_gt_0p72R": 0.47016887446074723,
+    "conclusion": "The exact 2D nonlinear embedded two-branch BVP shows no core attenuation of ambient host shear (a_z(core)/s_ext >= 1.005), and the real 3,130-Cepheid SH0ES GLS likelihood disfavors host-decreasing y_tb(g_host) scaling (delta-chi2 drops from +6.17 to +1.70 on anchor_screened_physical; median host split consistent with a constant at +0.98 sigma / +0.32 sigma). Instead, the measured host-independent coupling lambda_0 = 0.00995 +/- 0.00401 matches the outer pulsating He II driving-zone mass fraction of an n=3 Eddington radiative supergiant envelope (f_env = 0.0109 for r > 0.70 R_*, 0.0081 for r > 0.72 R_*, 0.0050 for r > 0.75 R_*). Full nonlinear stellar pulsation eigenmode modelling (MESA/RSP with TEP clock perturbation) remains the next-stage stellar-structure refinement."
+  },
+  "provenance": {
+    "script_sha256": "5f82530ecde7e8c851681b79b73b26c61dbdcf646aff3dcbc5135f6ea3486843"
+  }
+}

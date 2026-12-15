@@ -8,7 +8,7 @@
   },
   "sigma_ref": {
     "standard": 87.16507328052906,
-    "screened": 30.50738103825078,
+    "screened": 26.360795823033467,
     "equal_weights": 70.00238091188994,
     "homogeneous_rotation": 131.46140117920544
   },
@@ -16,8 +16,8 @@
     "source": "step_39_environment_slope_decomposition.json",
     "sigma_v": 250,
     "sample": "all_r22_hosts",
-    "kappa_equiv": 1220445.057648075,
-    "kappa_equiv_err": 530961.9983818443
+    "kappa_equiv": 1220445.0527098475,
+    "kappa_equiv_err": 530961.9722283926
   },
   "simple_propagation": [
     {
@@ -48,21 +48,21 @@
     },
     {
       "label": "kappa_endpoint_equiv_standard",
-      "kappa": 1220445.057648075,
+      "kappa": 1220445.0527098475,
       "sigma_ref": 87.16507328052906,
       "N_hosts": 37,
-      "mean_dmu": -0.0018851317925666633,
-      "H0": 73.10343613191151,
+      "mean_dmu": -0.001885131784938948,
+      "H0": 73.1034361316547,
       "H0_err": 1.01,
-      "tension_planck": 5.060781938229297,
-      "delta_H0_vs_sh0es": 0.06343613191150155,
+      "tension_planck": 5.060781938001429,
+      "delta_H0_vs_sh0es": 0.06343613165469719,
       "sigma_ref_label": "standard",
       "kappa_name": "kappa_endpoint_equiv"
     },
     {
       "label": "kappa_0_null_screened",
       "kappa": 0.0,
-      "sigma_ref": 30.50738103825078,
+      "sigma_ref": 26.360795823033467,
       "N_hosts": 37,
       "mean_dmu": 0.0,
       "H0": 73.04,
@@ -75,26 +75,26 @@
     {
       "label": "kappa_gal_canonical_screened",
       "kappa": 960000.0,
-      "sigma_ref": 30.50738103825078,
+      "sigma_ref": 26.360795823033467,
       "N_hosts": 37,
-      "mean_dmu": 0.06973085350697965,
-      "H0": 70.73178103759221,
+      "mean_dmu": 0.0722496305564978,
+      "H0": 70.64978400190381,
       "H0_err": 1.01,
-      "tension_planck": 2.9563612017744156,
-      "delta_H0_vs_sh0es": -2.3082189624077927,
+      "tension_planck": 2.883603462825012,
+      "delta_H0_vs_sh0es": -2.3902159980961954,
       "sigma_ref_label": "screened",
       "kappa_name": "kappa_gal_canonical"
     },
     {
       "label": "kappa_endpoint_equiv_screened",
-      "kappa": 1220445.057648075,
-      "sigma_ref": 30.50738103825078,
+      "kappa": 1220445.0527098475,
+      "sigma_ref": 26.360795823033467,
       "N_hosts": 37,
-      "mean_dmu": 0.08864862034184923,
-      "H0": 70.11824547166474,
+      "mean_dmu": 0.09185073351332498,
+      "H0": 70.014923370396,
       "H0_err": 1.01,
-      "tension_planck": 2.411957856371047,
-      "delta_H0_vs_sh0es": -2.9217545283352706,
+      "tension_planck": 2.320277926618692,
+      "delta_H0_vs_sh0es": -3.0250766296040013,
       "sigma_ref_label": "screened",
       "kappa_name": "kappa_endpoint_equiv"
     },
@@ -126,14 +126,14 @@
     },
     {
       "label": "kappa_endpoint_equiv_equal_weights",
-      "kappa": 1220445.057648075,
+      "kappa": 1220445.0527098475,
       "sigma_ref": 70.00238091188994,
       "N_hosts": 37,
-      "mean_dmu": 0.03474385146267074,
-      "H0": 71.88064976084007,
+      "mean_dmu": 0.034743851322088376,
+      "H0": 71.88064976549367,
       "H0_err": 1.01,
-      "tension_planck": 3.9757772081145615,
-      "delta_H0_vs_sh0es": -1.1593502391599344,
+      "tension_planck": 3.9757772122438015,
+      "delta_H0_vs_sh0es": -1.1593502345063342,
       "sigma_ref_label": "equal_weights",
       "kappa_name": "kappa_endpoint_equiv"
     },
@@ -165,14 +165,14 @@
     },
     {
       "label": "kappa_endpoint_equiv_homogeneous_rotation",
-      "kappa": 1220445.057648075,
+      "kappa": 1220445.0527098475,
       "sigma_ref": 131.46140117920544,
       "N_hosts": 37,
-      "mean_dmu": -0.13339165741443632,
-      "H0": 77.66745885265482,
+      "mean_dmu": -0.13339165687470012,
+      "H0": 77.66745883334998,
       "H0_err": 1.01,
-      "tension_planck": 9.110537772536285,
-      "delta_H0_vs_sh0es": 4.6274588526548115,
+      "tension_planck": 9.110537755406687,
+      "delta_H0_vs_sh0es": 4.627458833349976,
       "sigma_ref_label": "homogeneous_rotation",
       "kappa_name": "kappa_endpoint_equiv"
     }
@@ -195,9 +195,9 @@
       "tension_planck": 5.018876180842102
     },
     {
-      "chi2": 3558.647043551592,
+      "chi2": 3558.7298173474346,
       "dof": 3444,
-      "chi2_reduced": 1.0332889208918676,
+      "chi2_reduced": 1.033312955095074,
       "n_corrected_rows": 3132,
       "corrected_rows_by_host": {
         "M101": 259,
@@ -244,22 +244,22 @@
         "MW": 2
       },
       "unmatched_cepheid_sources": {},
-      "H0": 71.00565456616668,
-      "H0_err": 0.9790585861164101,
-      "M_B": -19.313976632564124,
+      "H0": 70.9720878833247,
+      "H0_err": 0.9785957532723966,
+      "M_B": -19.3150031614623,
       "M_B_err": 0.028898689246752318,
       "label": "kappa_gal_canonical_standard",
       "kappa": 960000.0,
       "sigma_ref": 87.16507328052906,
-      "delta_chi2": 5.940773082034866,
+      "delta_chi2": 6.023546877877379,
       "sigma_ref_label": "standard",
       "kappa_name": "kappa_gal_canonical",
-      "tension_planck": 3.279825811167098
+      "tension_planck": 3.2505111161815403
     },
     {
-      "chi2": 3562.576631853446,
+      "chi2": 3562.6737043454104,
       "dof": 3444,
-      "chi2_reduced": 1.0344299163337531,
+      "chi2_reduced": 1.0344581023070298,
       "n_corrected_rows": 3132,
       "corrected_rows_by_host": {
         "M101": 259,
@@ -306,22 +306,22 @@
         "MW": 2
       },
       "unmatched_cepheid_sources": {},
-      "H0": 70.4626855659638,
-      "H0_err": 0.9715718800943097,
-      "M_B": -19.33054679123755,
+      "H0": 70.4203413865601,
+      "H0_err": 0.9709880190952027,
+      "M_B": -19.331851813960018,
       "M_B_err": 0.028898689246752318,
       "label": "kappa_endpoint_equiv_standard",
-      "kappa": 1220445.057648075,
+      "kappa": 1220445.0527098475,
       "sigma_ref": 87.16507328052906,
-      "delta_chi2": 9.870361383888849,
+      "delta_chi2": 9.967433875853203,
       "sigma_ref_label": "standard",
       "kappa_name": "kappa_endpoint_equiv",
-      "tension_planck": 2.8029089670508336
+      "tension_planck": 2.7654702456720797
     },
     {
       "label": "kappa_0_null_screened",
       "kappa": 0.0,
-      "sigma_ref": 30.50738103825078,
+      "sigma_ref": 26.360795823033467,
       "H0": 73.04342157542906,
       "H0_err": 1.0071562538178458,
       "M_B": -19.25289905839128,
@@ -335,9 +335,9 @@
       "tension_planck": 5.018876180842102
     },
     {
-      "chi2": 3558.6470435515894,
+      "chi2": 3558.729817347419,
       "dof": 3444,
-      "chi2_reduced": 1.0332889208918667,
+      "chi2_reduced": 1.0333129550950695,
       "n_corrected_rows": 3132,
       "corrected_rows_by_host": {
         "M101": 259,
@@ -384,22 +384,22 @@
         "MW": 2
       },
       "unmatched_cepheid_sources": {},
-      "H0": 71.00565456616712,
-      "H0_err": 0.9790585861164158,
-      "M_B": -19.313976632564135,
+      "H0": 70.97208788332463,
+      "H0_err": 0.9785957532723957,
+      "M_B": -19.315003161462286,
       "M_B_err": 0.028898689246752318,
       "label": "kappa_gal_canonical_screened",
       "kappa": 960000.0,
-      "sigma_ref": 30.50738103825078,
-      "delta_chi2": 5.940773082032138,
+      "sigma_ref": 26.360795823033467,
+      "delta_chi2": 6.023546877861918,
       "sigma_ref_label": "screened",
       "kappa_name": "kappa_gal_canonical",
-      "tension_planck": 3.279825811167484
+      "tension_planck": 3.2505111161814786
     },
     {
-      "chi2": 3562.576631853455,
+      "chi2": 3562.673704345432,
       "dof": 3444,
-      "chi2_reduced": 1.0344299163337558,
+      "chi2_reduced": 1.034458102307036,
       "n_corrected_rows": 3132,
       "corrected_rows_by_host": {
         "M101": 259,
@@ -446,17 +446,17 @@
         "MW": 2
       },
       "unmatched_cepheid_sources": {},
-      "H0": 70.46268556596281,
-      "H0_err": 0.9715718800942963,
-      "M_B": -19.330546791237552,
+      "H0": 70.42034138655794,
+      "H0_err": 0.9709880190951731,
+      "M_B": -19.331851813960007,
       "M_B_err": 0.028898689246752318,
       "label": "kappa_endpoint_equiv_screened",
-      "kappa": 1220445.057648075,
-      "sigma_ref": 30.50738103825078,
-      "delta_chi2": 9.870361383897944,
+      "kappa": 1220445.0527098475,
+      "sigma_ref": 26.360795823033467,
+      "delta_chi2": 9.967433875874576,
       "sigma_ref_label": "screened",
       "kappa_name": "kappa_endpoint_equiv",
-      "tension_planck": 2.802908967049967
+      "tension_planck": 2.7654702456701687
     },
     {
       "label": "kappa_0_null_equal_weights",
@@ -475,9 +475,9 @@
       "tension_planck": 5.018876180842102
     },
     {
-      "chi2": 3558.6470435515803,
+      "chi2": 3558.7298173474123,
       "dof": 3444,
-      "chi2_reduced": 1.0332889208918643,
+      "chi2_reduced": 1.0333129550950675,
       "n_corrected_rows": 3132,
       "corrected_rows_by_host": {
         "M101": 259,
@@ -524,22 +524,22 @@
         "MW": 2
       },
       "unmatched_cepheid_sources": {},
-      "H0": 71.00565456616766,
-      "H0_err": 0.9790585861164235,
-      "M_B": -19.313976632564135,
+      "H0": 70.97208788332446,
+      "H0_err": 0.9785957532723932,
+      "M_B": -19.315003161462304,
       "M_B_err": 0.028898689246752318,
       "label": "kappa_gal_canonical_equal_weights",
       "kappa": 960000.0,
       "sigma_ref": 70.00238091188994,
-      "delta_chi2": 5.940773082023043,
+      "delta_chi2": 6.023546877855097,
       "sigma_ref_label": "equal_weights",
       "kappa_name": "kappa_gal_canonical",
-      "tension_planck": 3.2798258111679544
+      "tension_planck": 3.2505111161813294
     },
     {
-      "chi2": 3562.5766318534734,
+      "chi2": 3562.673704345407,
       "dof": 3444,
-      "chi2_reduced": 1.0344299163337611,
+      "chi2_reduced": 1.0344581023070287,
       "n_corrected_rows": 3132,
       "corrected_rows_by_host": {
         "M101": 259,
@@ -586,17 +586,17 @@
         "MW": 2
       },
       "unmatched_cepheid_sources": {},
-      "H0": 70.46268556596361,
-      "H0_err": 0.9715718800943073,
-      "M_B": -19.33054679123754,
+      "H0": 70.4203413865592,
+      "H0_err": 0.9709880190951905,
+      "M_B": -19.33185181396007,
       "M_B_err": 0.028898689246752318,
       "label": "kappa_endpoint_equiv_equal_weights",
-      "kappa": 1220445.057648075,
+      "kappa": 1220445.0527098475,
       "sigma_ref": 70.00238091188994,
-      "delta_chi2": 9.870361383916133,
+      "delta_chi2": 9.967433875849565,
       "sigma_ref_label": "equal_weights",
       "kappa_name": "kappa_endpoint_equiv",
-      "tension_planck": 2.80290896705067
+      "tension_planck": 2.7654702456712874
     },
     {
       "label": "kappa_0_null_homogeneous_rotation",
@@ -615,9 +615,9 @@
       "tension_planck": 5.018876180842102
     },
     {
-      "chi2": 3558.647043551586,
+      "chi2": 3558.7298173474182,
       "dof": 3444,
-      "chi2_reduced": 1.0332889208918659,
+      "chi2_reduced": 1.0333129550950693,
       "n_corrected_rows": 3132,
       "corrected_rows_by_host": {
         "M101": 259,
@@ -664,22 +664,22 @@
         "MW": 2
       },
       "unmatched_cepheid_sources": {},
-      "H0": 71.00565456616731,
-      "H0_err": 0.9790585861164185,
-      "M_B": -19.31397663256412,
+      "H0": 70.97208788332395,
+      "H0_err": 0.9785957532723863,
+      "M_B": -19.315003161462283,
       "M_B_err": 0.028898689246752318,
       "label": "kappa_gal_canonical_homogeneous_rotation",
       "kappa": 960000.0,
       "sigma_ref": 131.46140117920544,
-      "delta_chi2": 5.940773082028954,
+      "delta_chi2": 6.023546877861008,
       "sigma_ref_label": "homogeneous_rotation",
       "kappa_name": "kappa_gal_canonical",
-      "tension_planck": 3.279825811167645
+      "tension_planck": 3.250511116180882
     },
     {
-      "chi2": 3562.5766318534725,
+      "chi2": 3562.6737043454027,
       "dof": 3444,
-      "chi2_reduced": 1.034429916333761,
+      "chi2_reduced": 1.0344581023070274,
       "n_corrected_rows": 3132,
       "corrected_rows_by_host": {
         "M101": 259,
@@ -726,46 +726,46 @@
         "MW": 2
       },
       "unmatched_cepheid_sources": {},
-      "H0": 70.46268556596372,
-      "H0_err": 0.9715718800943088,
-      "M_B": -19.33054679123751,
+      "H0": 70.4203413865585,
+      "H0_err": 0.970988019095181,
+      "M_B": -19.33185181396,
       "M_B_err": 0.028898689246752318,
       "label": "kappa_endpoint_equiv_homogeneous_rotation",
-      "kappa": 1220445.057648075,
+      "kappa": 1220445.0527098475,
       "sigma_ref": 131.46140117920544,
-      "delta_chi2": 9.870361383915224,
+      "delta_chi2": 9.967433875845472,
       "sigma_ref_label": "homogeneous_rotation",
       "kappa_name": "kappa_endpoint_equiv",
-      "tension_planck": 2.8029089670507705
+      "tension_planck": 2.765470245670671
     }
   ],
   "chi2_decomposition": {
     "cepheid_nonanchor": {
       "n_rows": 2150,
-      "delta_chi2": 9.119539497827349,
-      "pct": 92.4
+      "delta_chi2": 9.140166552385818,
+      "pct": 91.7
     },
     "sn_calibrator": {
       "n_rows": 77,
-      "delta_chi2": 0.6945992220342654,
+      "delta_chi2": 0.6938819908781138,
       "pct": 7.0
     },
     "cepheid_anchor": {
       "n_rows": 982,
-      "delta_chi2": 0.17507884346773203,
+      "delta_chi2": 0.17889661686629818,
       "pct": 1.8
     },
     "sn_hubble_flow": {
       "n_rows": 277,
-      "delta_chi2": -0.004444863424243745,
+      "delta_chi2": -0.003980746739096097,
       "pct": -0.0
     },
     "other": {
       "n_rows": 4,
-      "delta_chi2": -0.11441131601611379,
-      "pct": -1.2
+      "delta_chi2": -0.04153053753733298,
+      "pct": -0.4
     },
-    "total": 9.870361383888987,
-    "total_check": 3562.576631853446
+    "total": 9.967433875853803,
+    "total_check": 3562.673704345411
   }
 }

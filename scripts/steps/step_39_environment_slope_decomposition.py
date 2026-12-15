@@ -39,6 +39,16 @@ BASE_DIR = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(BASE_DIR))
 from core.constants import KAPPA_GAL, KAPPA_GAL_UNCERTAINTY
 from scripts.utils.tep_correction import build_host_screening_map
+from scripts.utils.sigma_eiv import (
+    CANONICAL_F_SYS_HI,
+    CANONICAL_F_SYS_STELLAR,
+    build_posterior_quadrature,
+    compute_total_sigma_error,
+    fit_method_priors,
+    fit_velocity_eiv,
+    is_hi_proxy,
+    load_host_sigma_uncertainty_maps,
+)
 DATA_DIR = BASE_DIR / "data"
 SH0ES_DIR = DATA_DIR / "raw" / "external" / "Cepheid-Distance-Ladder-Data" / "SH0ES2022"
 HOSTS_PATH = DATA_DIR / "processed" / "hosts_processed.csv"
@@ -867,6 +877,86 @@ def run_host_mass_analysis(cz_pri, d_pri, X_pri, mu_err_pri, df_primary, sigma_r
     return meta_summary
 
 
+def run_eiv_velocity_analysis(df_primary, host_S, sigma_ref):
+    """Exact hierarchical latent-variable EIV velocity-space inference across
+    peculiar-velocity conventions, method subsets, and systematic-error floors.
+    """
+    print_status("Hierarchical Latent-Variable EIV Velocity-Space Analysis", "SECTION")
+    err_map, meth_map, trace_map = load_host_sigma_uncertainty_maps(BASE_DIR)
+
+    hosts = df_primary["host"].values
+    sig_obs = df_primary["sigma"].values.astype(float)
+    S_arr = np.array([host_S.get(h, 1.0) for h in hosts], dtype=float)
+    err_cat = np.array([err_map.get(h, 0.10 * s) for h, s in zip(hosts, sig_obs)], dtype=float)
+    methods = np.array([meth_map.get(h, "stellar absorption") for h in hosts], dtype=str)
+    cz_obs, mu_err, z_pri, d_obs, _ = _build_covariates_for_subset(df_primary, host_S, sigma_ref)
+    X_exact_raw = np.array([build_host_x(s, sigma_ref, S=S) for s, S in zip(sig_obs, S_arr)])
+    X_center = float(np.mean(X_exact_raw))
+
+    def _fit_config(mask, sv, f_st, f_hi, prior_mode="method_specific"):
+        s_m = sig_obs[mask]
+        ec_m = err_cat[mask]
+        mt_m = methods[mask]
+        S_m = S_arr[mask]
+        et_m = compute_total_sigma_error(s_m, ec_m, mt_m, f_st, f_hi)
+        mu_m, tau_m, pinfo = fit_method_priors(s_m, et_m, mt_m, prior_mode=prior_mode)
+        u_n, lw_n = build_posterior_quadrature(s_m, et_m, mu_m, tau_m)
+        x_c_m = float(np.mean((S_m * s_m ** 2 - sigma_ref ** 2) / (C_KM_S ** 2)))
+        X_n = (S_m[:, None] * np.exp(2.0 * u_n) - sigma_ref ** 2) / (C_KM_S ** 2) - x_c_m
+        res = fit_velocity_eiv(cz_obs[mask], d_obs[mask], X_n, lw_n, mu_err[mask], sv, compute_profile=True)
+        res["sigma_v"] = float(sv)
+        res["f_sys_stellar"] = float(f_st)
+        res["f_sys_hi"] = float(f_hi)
+        res["prior_mode"] = prior_mode
+        res["priors"] = pinfo
+        return res
+
+    all_mask = np.ones(len(df_primary), dtype=bool)
+    by_sigma_v = []
+    for sv in [150.0, 182.1, 250.0, 500.0]:
+        r = _fit_config(all_mask, sv, CANONICAL_F_SYS_STELLAR, CANONICAL_F_SYS_HI, "method_specific")
+        by_sigma_v.append(r)
+        print_status(
+            f"  EIV sv={sv:5.1f}: Gamma_X={r['Gamma_X']:.3e} +/- {r['Gamma_X_err']:.3e} "
+            f"(CI [{r['Gamma_X_profile_low']:.3e}, {r['Gamma_X_profile_high']:.3e}], "
+            f"Wald={r['Gamma_X_sig_wald']:.2f}σ, LRT={r['Gamma_X_lrt_sig']:.2f}σ)",
+            "INFO",
+        )
+
+    sensitivity = {}
+    for tag, f_st, f_hi, pmode in [
+        ("catalog_only_0_0_method", 0.0, 0.0, "method_specific"),
+        ("canonical_5_10_method", CANONICAL_F_SYS_STELLAR, CANONICAL_F_SYS_HI, "method_specific"),
+        ("canonical_5_10_shared", CANONICAL_F_SYS_STELLAR, CANONICAL_F_SYS_HI, "shared"),
+        ("elevated_5_15_method", 0.05, 0.15, "method_specific"),
+    ]:
+        sensitivity[tag] = _fit_config(all_mask, 250.0, f_st, f_hi, pmode)
+
+    hi_mask = is_hi_proxy(methods)
+    method_subsets = {
+        "stellar_absorption_only": _fit_config(~hi_mask, 250.0, CANONICAL_F_SYS_STELLAR, CANONICAL_F_SYS_HI, "shared"),
+        "hi_linewidth_proxy_only": _fit_config(hi_mask, 250.0, CANONICAL_F_SYS_STELLAR, CANONICAL_F_SYS_HI, "shared"),
+    }
+    for mtag, mres in method_subsets.items():
+        print_status(
+            f"  Subset {mtag} (N={mres['n_hosts']}): Gamma_X={mres['Gamma_X']:.3e} +/- {mres['Gamma_X_err']:.3e} "
+            f"(LRT={mres['Gamma_X_lrt_sig']:.2f}σ)",
+            "INFO",
+        )
+
+    eiv_summary = {
+        "canonical_sv250": sensitivity["canonical_5_10_method"],
+        "by_sigma_v": by_sigma_v,
+        "error_floor_and_prior_sensitivity_sv250": sensitivity,
+        "method_subsets_sv250": method_subsets,
+    }
+    eiv_json = OUT_DIR / "step_39_eiv_sensitivity.json"
+    with open(eiv_json, "w") as f:
+        json.dump(eiv_summary, f, indent=2, default=lambda x: float(x) if isinstance(x, np.floating) else str(x))
+    print_status(f"Saved EIV sensitivity JSON to {eiv_json}", "SUCCESS")
+    return eiv_summary
+
+
 # ---------------------------------------------------------------------------
 # Main run
 # ---------------------------------------------------------------------------
@@ -992,6 +1082,11 @@ def run():
     mass_results = run_host_mass_analysis(cz_pri, d_pri, X_pri, mu_err_pri, df_primary, sigma_ref, host_S)
 
     # ========================================================================
+    # Hierarchical latent-variable EIV velocity-space inference
+    # ========================================================================
+    eiv_results = run_eiv_velocity_analysis(df_primary, host_S, sigma_ref)
+
+    # ========================================================================
     # Summary table
     # ========================================================================
     print_status("Summary: identifiable environmental slope", "SECTION")
@@ -1026,6 +1121,7 @@ def run():
         "bootstrap": boot,
         "loho": loho,
         "mass_marginalization": mass_results,
+        "eiv_hierarchical": eiv_results,
     }
     test_json = OUT_DIR / "step_39_statistical_tests.json"
     with open(test_json, "w") as f:

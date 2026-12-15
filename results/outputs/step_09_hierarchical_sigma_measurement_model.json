@@ -27,5 +27,97 @@
   "tep_endpoint_significance": 2.378212477983506,
   "sigma_ref_active_response_kms": 30.50738103825078,
   "peculiar_velocity_kms": 250.0,
-  "description": "Errors-in-variables audit for velocity dispersion. H0 errors include distance-modulus uncertainty and an adopted 250 km/s peculiar-velocity term. Primary ODR errors use the supplied observational covariance; the residual-rescaled SciPy errors are retained as a diagnostic only."
+  "hosts_processed_has_error_columns": true,
+  "hierarchical_latent_model": {
+    "f_sys_stellar": 0.05,
+    "f_sys_hi_proxy": 0.1,
+    "empirical_bayes_priors": {
+      "prior_mode": "method_specific",
+      "shared": {
+        "mu_ln_sigma": 4.507817562335665,
+        "median_sigma_kms": 90.72360368372952,
+        "tau_ln_sigma": 0.37685220517403256
+      },
+      "stellar_absorption": {
+        "n_hosts": 18,
+        "mu_ln_sigma": 4.676898157945509,
+        "median_sigma_kms": 107.43630474323597,
+        "tau_ln_sigma": 0.35682673938009696
+      },
+      "hi_linewidth_proxy": {
+        "n_hosts": 19,
+        "mu_ln_sigma": 4.374740931500802,
+        "median_sigma_kms": 79.41926185788328,
+        "tau_ln_sigma": 0.34034425988106104
+      }
+    },
+    "catalog_fractional_error_median": 0.12149532710280374,
+    "catalog_fractional_error_max": 0.5372670807453416,
+    "n_hosts_frac_err_gt_20pct": 6,
+    "posterior_sigma_mean_shift_rms_kms": 7.38490094058039,
+    "velocity_eiv_canonical_sv250": {
+      "n_hosts": 37,
+      "H_app": 68.51390766395694,
+      "Gamma_X": 38478204.62034621,
+      "Gamma_X_err": 18854304.18875089,
+      "Gamma_X_profile_low": 20557381.549365714,
+      "Gamma_X_profile_high": 58265989.92686749,
+      "Gamma_X_sig_wald": 2.040818066534834,
+      "Gamma_X_lrt_sig": 2.218421363945052,
+      "delta_2logL_vs_null": 4.921393348007825,
+      "sigma_int_v": 0.01,
+      "kappa_equiv": 1219524.0725520349,
+      "kappa_equiv_err": 597566.2860642454,
+      "logL": -218.42540266367433,
+      "logL_null": -220.88609933767825,
+      "AIC": 442.85080532734867,
+      "BIC": 447.6835590652813,
+      "status": "converged"
+    },
+    "injection_recovery": {
+      "n_trials_per_case": 120,
+      "sigma_v_kms": 250.0,
+      "f_sys_stellar": 0.05,
+      "f_sys_hi": 0.1,
+      "cases": {
+        "gamma_0.0e+00": {
+          "gamma_true": 0.0,
+          "exact_mean": -1054532.5054268735,
+          "exact_median": -2247191.7012318317,
+          "exact_std": 16398326.591218822,
+          "exact_recovery_ratio": null,
+          "eiv_mean": -276377.5179219375,
+          "eiv_median": -540751.5013244217,
+          "eiv_std": 21357431.817340557,
+          "eiv_recovery_ratio": null,
+          "eiv_false_positive_2sigma": 0.03333333333333333
+        },
+        "gamma_2.0e+07": {
+          "gamma_true": 20000000.0,
+          "exact_mean": 12650822.55926391,
+          "exact_median": 13381787.25065502,
+          "exact_std": 14240424.021556111,
+          "exact_recovery_ratio": 0.6325411279631955,
+          "eiv_mean": 18949248.698442675,
+          "eiv_median": 18747883.77407116,
+          "eiv_std": 19972379.899032176,
+          "eiv_recovery_ratio": 0.9474624349221338,
+          "eiv_false_positive_2sigma": null
+        },
+        "gamma_4.0e+07": {
+          "gamma_true": 40000000.0,
+          "exact_mean": 28429038.1963447,
+          "exact_median": 28879652.092825137,
+          "exact_std": 18086872.922445837,
+          "exact_recovery_ratio": 0.7107259549086175,
+          "eiv_mean": 41167622.693754025,
+          "eiv_median": 39473311.935487315,
+          "eiv_std": 22936254.00010786,
+          "eiv_recovery_ratio": 1.0291905673438506,
+          "eiv_false_positive_2sigma": null
+        }
+      }
+    }
+  },
+  "description": "Errors-in-variables measurement model for velocity dispersion. Retains the historical ODR diagnostic alongside the full empirical-Bayes hierarchical latent-variable EIV likelihood with exact 64-point Gauss-Legendre integration over the nonlinear X_i = (S_i sigma_i^2 - sigma_ref^2)/c^2 map, separate stellar-absorption (5% systematic floor) and HI-linewidth-proxy (10% systematic floor) error models, and injection-recovery validation."
 }

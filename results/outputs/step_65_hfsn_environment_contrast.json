@@ -12,6 +12,15 @@
   "delta_X_err_boot": 1.2816727004192254e-08,
   "delta_X_p16": -2.0895147959260796e-08,
   "delta_X_p84": 1.861381784673615e-09,
+  "eiv_propagated": {
+    "delta_X_mean": -7.492772075497507e-09,
+    "delta_X_err_boot": 1.3106027579237853e-08,
+    "delta_X_p16": -1.838358799414071e-08,
+    "delta_X_p84": 3.799763071379473e-09,
+    "delta_H0_canonical_kms": 0.23187689664710076,
+    "z_one_sided_predicted_sign": 0.5717042811177443,
+    "n_boot": 2000
+  },
   "n_hf_sn": 277,
   "n_hf_below_cal_mass_range": 73,
   "n_hf_above_cal_mass_range": 0,

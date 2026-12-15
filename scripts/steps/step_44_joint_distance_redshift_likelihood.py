@@ -40,7 +40,12 @@ from scipy import optimize
 BASE_DIR = Path(__file__).resolve().parents[2]
 import sys
 sys.path.insert(0, str(BASE_DIR))
-from scripts.utils.tep_correction import build_host_screening_map
+from scripts.utils.tep_correction import (
+    ANCHOR_SCREENING,
+    ANCHOR_SIGMA,
+    build_host_screening_map,
+    compute_anchor_sigma_ref,
+)
 DATA_DIR = BASE_DIR / "data"
 SH0ES_DIR = DATA_DIR / "raw" / "external" / "Cepheid-Distance-Ladder-Data" / "SH0ES2022"
 HOSTS_PATH = DATA_DIR / "processed" / "hosts_processed.csv"
@@ -129,6 +134,13 @@ def load_host_metadata():
                 host_z[sh0es_name] = host_z[csv_name]
             if csv_name in host_z_cmb:
                 host_z_cmb[sh0es_name] = host_z_cmb[csv_name]
+
+    # Symmetric two-factor screening on SH0ES anchor calibrators
+    for sh0es_name, canon_name in [
+        ("MW", "MW"), ("LMC", "LMC"), ("SMC", "SMC"), ("M31", "M31"), ("N4258", "NGC 4258")
+    ]:
+        host_sigma[sh0es_name] = ANCHOR_SIGMA[canon_name]
+        host_S[sh0es_name] = ANCHOR_SCREENING[canon_name]
 
     return host_sigma, host_z, host_z_cmb, host_S
 
@@ -454,21 +466,31 @@ def fit_model(cz_obs, d_obs, X, sigma_mu, sigma_v,
     delta_a = res.x[-2]
     sigma_int_v = res.x[-1]
 
-    # Approximate Hessian for uncertainties
+    # Approximate Hessian for uncertainties (masking parameters pinned against optimizer bounds)
     try:
         with np.errstate(divide='ignore', invalid='ignore', over='ignore'):
-            hess = optimize.approx_fprime(
-                res.x,
-                lambda x: optimize.approx_fprime(
-                    x,
-                    lambda p: _neg_logL(p, model_type, cz_obs, d_obs, X, sigma_mu, sigma_v,
-                                       dmu_obs, dmu_err, X_t, dmu_anc, dmu_anc_err, X_anc, sigma_int_guess),
-                    1e-5,
-                ),
-                1e-5,
-            )
-            cov = np.linalg.pinv(hess, rcond=1e-12)
-            se = np.sqrt(np.maximum(np.diag(cov), 0))
+            at_bound = np.array([
+                (lo is not None and abs(val - lo) < 1e-5) or (hi is not None and abs(val - hi) < 1e-5)
+                for val, (lo, hi) in zip(res.x, bounds)
+            ], dtype=bool)
+            free_idx = np.where(~at_bound)[0]
+            se = np.zeros(len(res.x))
+            if len(free_idx) > 0:
+                def _sub_nll(x_sub):
+                    x_full = res.x.copy()
+                    x_full[free_idx] = x_sub
+                    return _neg_logL(
+                        x_full, model_type, cz_obs, d_obs, X, sigma_mu, sigma_v,
+                        dmu_obs, dmu_err, X_t, dmu_anc, dmu_anc_err, X_anc, sigma_int_guess
+                    )
+                hess_sub = optimize.approx_fprime(
+                    res.x[free_idx],
+                    lambda xs: optimize.approx_fprime(xs, _sub_nll, 1e-4),
+                    1e-4,
+                )
+                hess_sub = 0.5 * (hess_sub + hess_sub.T)
+                cov_sub = np.linalg.pinv(hess_sub, rcond=1e-12)
+                se[free_idx] = np.sqrt(np.maximum(np.diag(cov_sub), 0.0))
     except Exception:
         se = np.full(len(res.x), np.nan)
 
@@ -571,13 +593,29 @@ def run():
     L, y, C, q = load_sh0es_data()
     host_sigma, host_z, host_z_cmb, host_S = load_host_metadata()
 
-    # Reference dispersion weighted by anchor prior usage
-    sigma_ref = np.sqrt(
-        (30.0 ** 2 * 0.20 + 24.0 ** 2 * 0.25 + 115.0 ** 2 * 0.55) /
-        (0.20 + 0.25 + 0.55)
-    )
+    # Reference dispersion weighted by anchor prior usage (screened active endpoint)
+    sigma_ref = compute_anchor_sigma_ref(screened=True)
 
     df_hosts = compute_host_covariates(L, y, C, q, host_sigma, host_z, sigma_ref, host_z_cmb=host_z_cmb)
+    # Extract pure unshrunk Cepheid-only host moduli (excluding SN calibrator and Hubble-flow rows)
+    # for the TRGB differential and independent geometric-anchor blocks so SN Hubble-flow shrinkage
+    # does not damp mu_Cep - mu_TRGB.
+    mb_cols = np.where(q == "MB")[0]
+    if len(mb_cols) > 0:
+        cep_only_rows = np.abs(L[:, mb_cols[0]]) < 0.01
+        keep_cols = np.any(np.abs(L[cep_only_rows]) > 1e-12, axis=0)
+        df_hosts_cep_only = compute_host_covariates(
+            L[cep_only_rows][:, keep_cols],
+            y[cep_only_rows],
+            C[np.ix_(cep_only_rows, cep_only_rows)],
+            q[keep_cols],
+            host_sigma,
+            host_z,
+            sigma_ref,
+            host_z_cmb=host_z_cmb,
+        )
+    else:
+        df_hosts_cep_only = df_hosts
     from scripts.utils.sample_selection import hubble_flow_mask
     df_primary = df_hosts[
         (~df_hosts["is_anchor"])
@@ -601,7 +639,7 @@ def run():
     # to maximise the TRGB overlap sample.  Two additional calibrators
     # (N4424, N4536) fall below the Hubble-flow redshift cut but still
     # provide valuable differential-modulus constraints on kappa_Cep.
-    df_trgb = match_trgb_hosts(df_hosts[~df_hosts["is_anchor"]])
+    df_trgb = match_trgb_hosts(df_hosts_cep_only[~df_hosts_cep_only["is_anchor"]])
     if len(df_trgb) == 0:
         print_status("No TRGB hosts matched; using redshift and anchor blocks only.", "WARNING")
         dmu_obs = np.array([])
@@ -617,8 +655,8 @@ def run():
         dmu_obs = df_trgb["mu_cep"].values - df_trgb["mu_trgb"].values
         dmu_err = np.sqrt(df_trgb["mu_cep_err"].values ** 2 + df_trgb["mu_trgb_err"].values ** 2)
 
-    # Match anchors
-    df_anchors = match_anchor_hosts(df_hosts)
+    # Match anchors (using unshrunk Cepheid-only moduli)
+    df_anchors = match_anchor_hosts(df_hosts_cep_only)
     independent = df_anchors[df_anchors["independent"]] if len(df_anchors) else df_anchors
     if len(independent) == 0:
         print_status("No independent geometric anchors matched.", "WARNING")

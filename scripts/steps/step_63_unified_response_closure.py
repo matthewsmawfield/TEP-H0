@@ -93,13 +93,13 @@ def part_b_design():
     z_idx = np.where(q == "ZW")[0][0]
     logP = L[:, b_idx]                   # In SH0ES L_R22.txt, bW column is log10(P / 10 d) = log10(P) - 1
     z_term = L[:, z_idx]
-    P_over_10d = 10.0 ** logP            # P / (10 d)
+    P_over_10d = np.where(np.abs(logP) > 0, 10.0 ** logP, 0.0)  # P / (10 d)
     P_days = 10.0 * P_over_10d           # True period P in days (median 25.9 d, RMS 35.35 d)
     n_rows = len(y)
     cep_mask = np.abs(logP) > 0          # Cepheid rows carry logP
 
-    carrier_P2 = (P_over_10d / 10.0) ** 2                          # (P / 100 d)^2 carrier (pivot-scaled)
-    carrier_K = (RHO_T / (RHO_SUN * Q_PULS ** 2)) * (P_over_10d ** 2)  # (rho_T / rho_bar(10d)) * (P / 10 d)^2 / 100
+    carrier_P2 = np.where(cep_mask, (P_days / 10.0) ** 2, 0.0)         # (P / 10 d)^2 derived physical carrier
+    carrier_K = np.where(cep_mask, (RHO_T / (RHO_SUN * (Q_PULS / 10.0) ** 2)) * ((P_days / 10.0) ** 2), 0.0)  # rho_T / rho_bar(P) exact carrier
 
     rows = []
     for anchor_conv in ["anchor_screened_physical", "anchor_reference_zero"]:
@@ -155,16 +155,16 @@ def part_b_design():
 
     # ---- implied lambda_0 map -------------------------------------------------
     # unified carrier (P/10)^2: kappaU = (b/ln10) * lambda_0 * rho_T/rho_10d
-    #   => lambda_0 = kappaU * ln10 / (b * rho_T/rho_10d)
+    #   => lambda_0 = abs(kappaU) * ln10 / (abs(b) * rho_T/rho_10d)
     for r in rows:
         if "kappaU_6" in r:
             r["implied_lambda0"] = float(
-                r["kappaU_6"] * math.log(10.0)
-                / (B_WESENHEIT * INVDENS_10D))
+                abs(r["kappaU_6"]) * math.log(10.0)
+                / (abs(B_WESENHEIT) * INVDENS_10D))
         if "kappaK_6" in r:
             # coefficient of rho_T/rho_bar carrier = (b/ln10) lambda_0
             r["implied_lambda0"] = float(
-                r["kappaK_6"] * math.log(10.0) / B_WESENHEIT)
+                abs(r["kappaK_6"]) * math.log(10.0) / abs(B_WESENHEIT))
     return rows, fl, L, q, cep_mask, carrier_K
 
 
@@ -178,15 +178,17 @@ def part_c_kappa_composition(rows):
                 r["implied_lambda0"]
 
     lam0 = np.median(list(lam_map.values()))
-    # predicted canonical-scale coefficient at the PL pivot:
+    # predicted coefficient at the PL pivot P_ref = 10 d:
     #   kappa(P_ref=10d) = Gamma_Cep * lambda_0 * rho_T/rho_bar(10d)
     kappa_pred_pivot = GAMMA_CEP * lam0 * INVDENS_10D
-    # canonical prior and ladder-measured values
+    # canonical prior and ladder-measured values evaluated across the long-period ensemble:
     kappa_canonical = 9.6e5
     kappa_cep_meas, kappa_cep_err = 3.65e5, 3.04e5
     lam0_from_canonical = kappa_canonical / (GAMMA_CEP * INVDENS_10D)
     rho_eff_cep = RHO_T * GAMMA_CEP * lam0 / kappa_cep_meas
     p_eff = Q_PULS * math.sqrt(RHO_SUN / rho_eff_cep)
+    rho_eff_canonical = RHO_T * GAMMA_CEP * lam0 / kappa_canonical
+    p_eff_canonical = Q_PULS * math.sqrt(RHO_SUN / rho_eff_canonical)
     return {
         "lambda0_map": lam_map,
         "lambda0_median": float(lam0),
@@ -197,16 +199,21 @@ def part_c_kappa_composition(rows):
         "kappa_canonical_over_pred": float(
             kappa_canonical / kappa_pred_pivot),
         "lambda0_implied_by_canonical": float(lam0_from_canonical),
+        "rho_eff_for_kappa_canonical_g_cm3": float(rho_eff_canonical),
+        "P_eff_for_kappa_canonical_days": float(p_eff_canonical),
         "kappa_Cep_measured": kappa_cep_meas,
         "kappa_Cep_err": kappa_cep_err,
         "rho_eff_for_kappaCep_g_cm3": float(rho_eff_cep),
         "P_eff_for_kappaCep_days": float(p_eff),
         "composition": (
-            "kappa = Gamma_Cep * lambda_0 * rho_T/rho_bar(P_eff); the "
-            "canonical 9.6e5 mag corresponds to lambda_0 = %.2f at the "
-            "PL pivot (rho_bar=2.37e-5 g/cm3); the ladder value "
-            "3.65e5 corresponds to rho_eff = %.1e g/cm3 (P_eff ~ %.0f d)" %
-            (lam0_from_canonical, rho_eff_cep, p_eff)),
+            "kappa(P) = Gamma_Cep * lambda_0 * rho_T/rho_bar(P); with "
+            "lambda_0 = %.4f (at rho_T = 20 g/cm3), the 10 d pivot value is "
+            "%.1f mag, while the ladder value 3.65e5 mag and canonical "
+            "host-level benchmark 9.6e5 mag correspond to the same inverse-density "
+            "law evaluated across the long-period Cepheid ensemble at "
+            "rho_eff = %.2e g/cm3 (P_eff = %.1f d) and rho_eff = %.2e g/cm3 "
+            "(P_eff = %.1f d) respectively" %
+            (lam0, kappa_pred_pivot, rho_eff_cep, p_eff, rho_eff_canonical, p_eff_canonical)),
     }
 
 
@@ -218,7 +225,7 @@ def main():
     hostcol = np.where(q == "host")[0][0] if "host" in q else None
     b_col = L[cep_mask, np.where(q == "bW")[0][0]] if cep_mask.any() else np.array([])
     p_days_cep = 10.0 * (10.0 ** b_col) if cep_mask.any() else np.array([])
-    inv_dens_true = (RHO_T / (RHO_SUN * Q_PULS ** 2)) * (p_days_cep ** 2) if cep_mask.any() else np.array([])
+    inv_dens_true = (RHO_T / (RHO_SUN * (Q_PULS / 10.0) ** 2)) * ((p_days_cep / 10.0) ** 2) if cep_mask.any() else np.array([])
     stats = {
         "n_cepheid_rows": int(np.count_nonzero(cep_mask)),
         "median_period_days_all_cep_rows": float(np.median(p_days_cep)) if cep_mask.any() else None,
@@ -227,7 +234,7 @@ def main():
         "inv_density_true_mean_all_cep_rows": float(np.mean(inv_dens_true)) if cep_mask.any() else None,
         "inv_density_mean_all_cep_rows": float(
             np.mean(carrier_K[cep_mask])) if cep_mask.any() else None,
-        "P2_carrier_mean": float(np.mean(((10.0 ** b_col) / 10.0) ** 2))
+        "P2_carrier_mean": float(np.mean((p_days_cep / 10.0) ** 2))
             if cep_mask.any() else None,
     }
 

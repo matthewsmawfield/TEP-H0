@@ -1,13 +1,17 @@
-[01:46:07] [INFO] 
-[01:46:07] [INFO] ================================================================================
-[01:46:07] [INFO]    >>> STEP 09: Velocity-dispersion errors-in-variables audit
-[01:46:07] [INFO] ================================================================================
-[01:46:07] [INFO] 
-[01:46:07] [INFO] Method-specific bias and scatter:
-[01:46:07] [INFO]   HI linewidth proxy: N=19, bias=+0.00 km/s, scatter=8.00 km/s
-[01:46:07] [INFO]   stellar absorption: N=18, bias=+0.00 km/s, scatter=14.00 km/s
-[01:46:07] [INFO] OLS slope: 0.1133
-[01:46:07] [INFO] Linear-sigma ODR: 0.0872 ± 0.0306 (2.85 sigma; fixed observational errors)
-[01:46:07] [INFO] TEP-endpoint ODR: Gamma=4.132e+07 ± 1.737e+07 (2.38 sigma; fixed observational errors)
-[01:46:07] [INFO] Stellar-only: N=18, r=0.556, p=0.017
-[01:46:07] [SUCCESS] Step 09 complete
+[14:10:52] [INFO] 
+[14:10:52] [INFO] ================================================================================
+[14:10:52] [INFO]    >>> STEP 09: Velocity-dispersion errors-in-variables audit
+[14:10:52] [INFO] ================================================================================
+[14:10:52] [INFO] 
+[14:10:52] [INFO] Method-specific bias and scatter:
+[14:10:52] [INFO]   HI linewidth proxy: N=19, bias=+0.00 km/s, scatter=8.00 km/s
+[14:10:52] [INFO]   stellar absorption: N=18, bias=+0.00 km/s, scatter=14.00 km/s
+[14:10:54] [INFO] OLS slope: 0.1133
+[14:10:54] [INFO] Linear-sigma ODR: 0.0872 ± 0.0306 (2.85 sigma; fixed observational errors)
+[14:10:54] [INFO] TEP-endpoint ODR: Gamma=4.132e+07 ± 1.737e+07 (2.38 sigma; fixed observational errors)
+[14:10:54] [INFO] Stellar-only: N=18, r=0.556, p=0.017
+[14:11:03] [INFO] Hierarchical EIV (5%/10%, method-specific): Gamma_X=3.848e+07 +/- 1.885e+07 (LRT=2.22 sigma)
+[14:11:03] [INFO]   Injection gamma_0.0e+00: exact_mean=-1.055e+06 (ratio=None), eiv_mean=-2.764e+05 (ratio=None)
+[14:11:03] [INFO]   Injection gamma_2.0e+07: exact_mean=1.265e+07 (ratio=0.6325411279631955), eiv_mean=1.895e+07 (ratio=0.9474624349221338)
+[14:11:03] [INFO]   Injection gamma_4.0e+07: exact_mean=2.843e+07 (ratio=0.7107259549086175), eiv_mean=4.117e+07 (ratio=1.0291905673438506)
+[14:11:03] [SUCCESS] Step 09 complete

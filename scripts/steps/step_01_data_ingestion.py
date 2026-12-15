@@ -535,35 +535,60 @@ class Step1DataIngestion:
         # SINGLE SOURCE OF TRUTH: master literature CSV with full provenance
         sigma_csv_path = self.raw_dir / "external" / "velocity_dispersions_literature.csv"
         MEASURED_SIGMA = {}
+        SIGMA_METADATA = {}
         if sigma_csv_path.exists():
             sigma_df = pd.read_csv(sigma_csv_path, comment='#')
             for _, row in sigma_df.iterrows():
-                MEASURED_SIGMA[row['galaxy']] = row['sigma_kms']
-            print_status(f"Loaded {len(MEASURED_SIGMA)} catalog kinematic scales: {sigma_csv_path}", "INFO")
+                gname = str(row['galaxy']).strip()
+                MEASURED_SIGMA[gname] = float(row['sigma_kms'])
+                SIGMA_METADATA[gname] = {
+                    'sigma_err_kms': float(row['error_kms']) if pd.notna(row.get('error_kms', np.nan)) else np.nan,
+                    'sigma_method': str(row['method']).strip() if pd.notna(row.get('method', np.nan)) else '',
+                    'sigma_traceability': str(row['traceability_confidence']).strip() if pd.notna(row.get('traceability_confidence', np.nan)) else '',
+                    'sigma_source_bibcode': str(row['source_bibcode']).strip() if pd.notna(row.get('source_bibcode', np.nan)) else '',
+                }
+            print_status(
+                f"Loaded {len(MEASURED_SIGMA)} catalog kinematic scales with uncertainties and provenance: {sigma_csv_path}",
+                "INFO",
+            )
         else:
             raise FileNotFoundError(
                 f"Literature velocity dispersion CSV not found at {sigma_csv_path}. "
                 "Pipeline cannot proceed without traceable data."
             )
         
-        def get_measured_sigma(name):
-            """Get the catalog-derived potential-equivalent scale."""
-            # Normalize name for lookup
+        def _resolve_sigma_key(name):
             name = str(name).strip()
-            # Try direct lookup
             if name in MEASURED_SIGMA:
-                return MEASURED_SIGMA[name]
-            # Try without leading zeros in NGC numbers
+                return name
             if name.startswith("NGC "):
                 num = name[4:].lstrip("0")
                 alt = f"NGC {num}"
                 if alt in MEASURED_SIGMA:
-                    return MEASURED_SIGMA[alt]
-            return np.nan
+                    return alt
+                alt4 = f"NGC {num.zfill(4)}"
+                if alt4 in MEASURED_SIGMA:
+                    return alt4
+            return None
+
+        def get_measured_sigma(name):
+            """Get the catalog-derived potential-equivalent scale."""
+            key = _resolve_sigma_key(name)
+            return MEASURED_SIGMA[key] if key is not None else np.nan
+
+        def get_sigma_meta(name, field, default=np.nan):
+            key = _resolve_sigma_key(name)
+            if key is None:
+                return default
+            return SIGMA_METADATA[key].get(field, default)
         
         # Keep the historical column name for pipeline compatibility.  The
         # source table defines this value as u_phi, not as stellar sigma.
         final_df['sigma_measured'] = final_df['normalized_name'].apply(get_measured_sigma)
+        final_df['sigma_err_kms'] = final_df['normalized_name'].apply(lambda n: get_sigma_meta(n, 'sigma_err_kms', np.nan))
+        final_df['sigma_method'] = final_df['normalized_name'].apply(lambda n: get_sigma_meta(n, 'sigma_method', ''))
+        final_df['sigma_traceability'] = final_df['normalized_name'].apply(lambda n: get_sigma_meta(n, 'sigma_traceability', ''))
+        final_df['sigma_source_bibcode'] = final_df['normalized_name'].apply(lambda n: get_sigma_meta(n, 'sigma_source_bibcode', ''))
         
         # Count how many have measured values
         n_measured = final_df['sigma_measured'].notna().sum()

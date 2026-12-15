@@ -3,9 +3,9 @@
     {
       "channel": "velocity_endpoint_GammaX",
       "source": "step_39",
-      "estimate": 38455272.51961872,
-      "error": 16527158.446145171,
-      "z": 2.326792754176572,
+      "estimate": 38455274.262364864,
+      "error": 16527158.446278831,
+      "z": 2.3267928596051703,
       "independent_noise": "peculiar velocity + redshift residuals",
       "primary": true
     },
@@ -33,12 +33,12 @@
     {
       "channel": "within_host_period_kappaP2",
       "source": "step_62",
-      "estimate": -1110140.17411097,
-      "error": 487231.42363459343,
-      "z": 2.2784658793754984,
+      "estimate": -11101.392959179524,
+      "error": 4872.27872872249,
+      "z": 2.278480681685119,
       "independent_noise": "Cepheid photometric residuals (design matrix)",
       "fit_corr_with": {
-        "within_host_metallicity_kappaZ_P2fit": -0.17722766811123028
+        "within_host_metallicity_kappaZ_P2fit": -0.17716786818278932
       },
       "primary": false,
       "variant_of": "within_host_period_kappaP",
@@ -47,9 +47,9 @@
     {
       "channel": "within_host_metallicity_kappaZ_P2fit",
       "source": "step_62",
-      "estimate": -1274410.827434644,
-      "error": 1366088.3996099653,
-      "z": 0.9328904540866491,
+      "estimate": -1274599.4101149826,
+      "error": 1366073.45479821,
+      "z": 0.9330387071339884,
       "independent_noise": "same fit as kappa_P2 (corr carried explicitly)",
       "primary": false,
       "variant_of": "within_host_metallicity_kappaZ"
@@ -78,7 +78,7 @@
   "sign_concordance_p": 0.125,
   "fitted_correlations": {
     "within_host_period_kappaP--within_host_metallicity_kappaZ": -0.1719957818021084,
-    "within_host_period_kappaP2--within_host_metallicity_kappaZ_P2fit": -0.17722766811123028
+    "within_host_period_kappaP2--within_host_metallicity_kappaZ_P2fit": -0.17716786818278932
   },
   "sensitivity": {
     "primary_rho0": {
@@ -89,9 +89,9 @@
         "cepheid_trgb_differential"
       ],
       "shared_rho": 0.0,
-      "stouffer_Z": 2.871368982723428,
-      "p_two_sided": 0.004086981613493634,
-      "p_one_sided": 0.002043490806746817
+      "stouffer_Z": 2.8713690378619137,
+      "p_two_sided": 0.004086980900528836,
+      "p_one_sided": 0.002043490450264418
     },
     "primary_rho_shared_0.1": {
       "channels": [
@@ -101,9 +101,9 @@
         "cepheid_trgb_differential"
       ],
       "shared_rho": 0.1,
-      "stouffer_Z": 2.5444019517363925,
-      "p_two_sided": 0.010946503864777135,
-      "p_one_sided": 0.0054732519323885676
+      "stouffer_Z": 2.5444020005961776,
+      "p_two_sided": 0.010946502333392116,
+      "p_one_sided": 0.005473251166696058
     },
     "primary_rho_shared_0.3": {
       "channels": [
@@ -113,9 +113,9 @@
         "cepheid_trgb_differential"
       ],
       "shared_rho": 0.3,
-      "stouffer_Z": 2.1280688144519524,
-      "p_two_sided": 0.03333137849887291,
-      "p_one_sided": 0.016665689249436455
+      "stouffer_Z": 2.128068855316952,
+      "p_two_sided": 0.03333137511119699,
+      "p_one_sided": 0.016665687555598496
     },
     "derived_carrier_rho0": {
       "channels": [
@@ -125,9 +125,9 @@
         "cepheid_trgb_differential"
       ],
       "shared_rho": 0.0,
-      "stouffer_Z": 3.314067045248975,
-      "p_two_sided": 0.0009194945668413723,
-      "p_one_sided": 0.00045974728342068616
+      "stouffer_Z": 3.3188508188940147,
+      "p_two_sided": 0.0009038870407926947,
+      "p_one_sided": 0.00045194352039634733
     },
     "derived_carrier_rho_shared_0.1": {
       "channels": [
@@ -137,9 +137,9 @@
         "cepheid_trgb_differential"
       ],
       "shared_rho": 0.1,
-      "stouffer_Z": 2.9366893314139273,
-      "p_two_sided": 0.0033173625064810697,
-      "p_one_sided": 0.0016586812532405348
+      "stouffer_Z": 2.940032672213954,
+      "p_two_sided": 0.0032817763983754578,
+      "p_one_sided": 0.0016408881991877289
     },
     "derived_carrier_rho_shared_0.3": {
       "channels": [
@@ -149,9 +149,9 @@
         "cepheid_trgb_differential"
       ],
       "shared_rho": 0.3,
-      "stouffer_Z": 2.4561673440200207,
-      "p_two_sided": 0.01404277476425575,
-      "p_one_sided": 0.007021387382127875
+      "stouffer_Z": 2.4581414409450506,
+      "p_two_sided": 0.013965815832117645,
+      "p_one_sided": 0.0069829079160588226
     },
     "velocity_plus_period_only": {
       "channels": [
@@ -159,9 +159,9 @@
         "within_host_period_kappaP"
       ],
       "shared_rho": 0.0,
-      "stouffer_Z": 2.522277559147121,
-      "p_two_sided": 0.011659766708912,
-      "p_one_sided": 0.005829883354456
+      "stouffer_Z": 2.5222776336963975,
+      "p_two_sided": 0.011659764237655246,
+      "p_one_sided": 0.005829882118827623
     },
     "derived_velocity_plus_period": {
       "channels": [
@@ -169,9 +169,9 @@
         "within_host_period_kappaP2"
       ],
       "shared_rho": 0.0,
-      "stouffer_Z": 3.2564096089025627,
-      "p_two_sided": 0.0011283084982638414,
-      "p_one_sided": 0.0005641542491319207
+      "stouffer_Z": 3.2564201502653494,
+      "p_two_sided": 0.001128266603878103,
+      "p_one_sided": 0.0005641333019390515
     },
     "drop_metallicity": {
       "channels": [
@@ -180,9 +180,9 @@
         "cepheid_trgb_differential"
       ],
       "shared_rho": 0.0,
-      "stouffer_Z": 2.6787411433265573,
-      "p_two_sided": 0.0073899499022516135,
-      "p_one_sided": 0.0036949749511258068
+      "stouffer_Z": 2.520489289878455,
+      "p_two_sided": 0.011719180461022605,
+      "p_one_sided": 0.005859590230511302
     },
     "with_hfsn_consistency": {
       "channels": [
@@ -193,28 +193,248 @@
         "hfsn_environment_contrast"
       ],
       "shared_rho": 0.0,
-      "stouffer_Z": 2.9780002735115083,
-      "p_two_sided": 0.002901357257764303,
-      "p_one_sided": 0.0014506786288821516
+      "stouffer_Z": 2.862401202225763,
+      "p_two_sided": 0.004204443188488227,
+      "p_one_sided": 0.0021022215942441136
     }
   },
   "rho_crit": {
     "primary": {
       "rho_crit_2sigma": 0.39,
-      "Z_at_rho1": 1.4856985897457295,
+      "Z_at_rho1": 1.4856986182753862,
       "note": "shared inter-channel correlation at which the Stouffer combination first falls below 2 sigma; None means the combination remains >= 2 sigma for every admissible shared correlation rho <= 1"
     },
     "derived_carrier": {
       "rho_crit_2sigma": 0.64,
-      "Z_at_rho1": 1.7147586273566198,
+      "Z_at_rho1": 1.715452614544526,
       "note": "shared inter-channel correlation at which the Stouffer combination first falls below 2 sigma; None means the combination remains >= 2 sigma for every admissible shared correlation rho <= 1"
     }
   },
+  "eiv_channels": [
+    {
+      "channel": "velocity_endpoint_GammaX",
+      "source": "step_39_eiv",
+      "estimate": 38478092.31621033,
+      "error": 18854303.031266686,
+      "z": 2.21842152327848,
+      "z_wald": 2.040812235403287,
+      "independent_noise": "peculiar velocity + redshift residuals (marginalized over latent sigma_*)",
+      "primary": true
+    },
+    {
+      "channel": "within_host_period_kappaP",
+      "source": "step_52_eiv",
+      "estimate": -439659.0431458721,
+      "error": 376005.79033615254,
+      "z": 1.1700090439887694,
+      "z_wald": 1.1692879589774747,
+      "independent_noise": "Cepheid photometric residuals (exact full-covariance EIV marginalization)",
+      "fit_corr_with": {
+        "within_host_metallicity_kappaZ": -0.2105577139179225
+      },
+      "primary": true
+    },
+    {
+      "channel": "within_host_metallicity_kappaZ",
+      "source": "step_52_eiv",
+      "estimate": -1487594.4346208307,
+      "error": 1646285.3612360004,
+      "z": 0.9195559830148814,
+      "z_wald": 0.9036066709018007,
+      "independent_noise": "same EIV fit as kappa_P (corr carried explicitly)",
+      "primary": true
+    },
+    {
+      "channel": "within_host_period_kappaP2",
+      "source": "step_62_eiv",
+      "estimate": -11132.382951120479,
+      "error": 5209.264791350752,
+      "z": 2.1814455298932955,
+      "z_wald": 2.137035339344667,
+      "independent_noise": "Cepheid photometric residuals (exact full-covariance EIV marginalization)",
+      "fit_corr_with": {
+        "within_host_metallicity_kappaZ_P2fit": -0.15503520777164442
+      },
+      "primary": false,
+      "variant_of": "within_host_period_kappaP"
+    },
+    {
+      "channel": "within_host_metallicity_kappaZ_P2fit",
+      "source": "step_62_eiv",
+      "estimate": -1442290.0903749021,
+      "error": 1621686.8340734758,
+      "z": 0.8981035489358914,
+      "z_wald": 0.8893764567059157,
+      "independent_noise": "same EIV fit as kappa_P2 (corr carried explicitly)",
+      "primary": false,
+      "variant_of": "within_host_metallicity_kappaZ"
+    },
+    {
+      "channel": "cepheid_trgb_differential",
+      "source": "step_41_eiv",
+      "estimate": 274327.3845939159,
+      "error": 347065.17209405295,
+      "z": 0.8200335435773667,
+      "z_wald": 0.7904203782209945,
+      "independent_noise": "TRGB photometry (marginalized over latent sigma_*)",
+      "primary": true
+    },
+    {
+      "channel": "hfsn_environment_contrast",
+      "source": "step_65_eiv",
+      "estimate": -7.492772075497507e-09,
+      "error": 1.3106027579237853e-08,
+      "z": 0.5717042811177443,
+      "independent_noise": "HF host mass distribution + calibrator latent sigma_* bootstrap",
+      "primary": false
+    }
+  ],
+  "eiv_n_primary_in_predicted_direction": 4,
+  "eiv_fitted_correlations": {
+    "within_host_period_kappaP--within_host_metallicity_kappaZ": -0.2105577139179225,
+    "within_host_period_kappaP2--within_host_metallicity_kappaZ_P2fit": -0.15503520777164442
+  },
+  "eiv_sensitivity": {
+    "primary_rho0": {
+      "channels": [
+        "velocity_endpoint_GammaX",
+        "within_host_period_kappaP",
+        "within_host_metallicity_kappaZ",
+        "cepheid_trgb_differential"
+      ],
+      "shared_rho": 0.0,
+      "stouffer_Z": 2.7106651515417277,
+      "p_two_sided": 0.006714839934141459,
+      "p_one_sided": 0.0033574199670707294
+    },
+    "primary_rho_shared_0.1": {
+      "channels": [
+        "velocity_endpoint_GammaX",
+        "within_host_period_kappaP",
+        "within_host_metallicity_kappaZ",
+        "cepheid_trgb_differential"
+      ],
+      "shared_rho": 0.1,
+      "stouffer_Z": 2.3964582672761274,
+      "p_two_sided": 0.016554378505131417,
+      "p_one_sided": 0.008277189252565709
+    },
+    "primary_rho_shared_0.3": {
+      "channels": [
+        "velocity_endpoint_GammaX",
+        "within_host_period_kappaP",
+        "within_host_metallicity_kappaZ",
+        "cepheid_trgb_differential"
+      ],
+      "shared_rho": 0.3,
+      "stouffer_Z": 1.999279831652662,
+      "p_two_sided": 0.045578085090790976,
+      "p_one_sided": 0.022789042545395488
+    },
+    "derived_carrier_rho0": {
+      "channels": [
+        "velocity_endpoint_GammaX",
+        "within_host_period_kappaP2",
+        "within_host_metallicity_kappaZ_P2fit",
+        "cepheid_trgb_differential"
+      ],
+      "shared_rho": 0.0,
+      "stouffer_Z": 3.184936131171848,
+      "p_two_sided": 0.0014478595911207037,
+      "p_one_sided": 0.0007239297955603519
+    },
+    "derived_carrier_rho_shared_0.1": {
+      "channels": [
+        "velocity_endpoint_GammaX",
+        "within_host_period_kappaP2",
+        "within_host_metallicity_kappaZ_P2fit",
+        "cepheid_trgb_differential"
+      ],
+      "shared_rho": 0.1,
+      "stouffer_Z": 2.8250530386464323,
+      "p_two_sided": 0.004727279022481046,
+      "p_one_sided": 0.002363639511240523
+    },
+    "derived_carrier_rho_shared_0.3": {
+      "channels": [
+        "velocity_endpoint_GammaX",
+        "within_host_period_kappaP2",
+        "within_host_metallicity_kappaZ_P2fit",
+        "cepheid_trgb_differential"
+      ],
+      "shared_rho": 0.3,
+      "stouffer_Z": 2.36536950597619,
+      "p_two_sided": 0.01801208974242874,
+      "p_one_sided": 0.00900604487121437
+    },
+    "velocity_plus_period_only": {
+      "channels": [
+        "velocity_endpoint_GammaX",
+        "within_host_period_kappaP"
+      ],
+      "shared_rho": 0.0,
+      "stouffer_Z": 2.3959822316944517,
+      "p_two_sided": 0.016575893831875188,
+      "p_one_sided": 0.008287946915937594
+    },
+    "derived_velocity_plus_period": {
+      "channels": [
+        "velocity_endpoint_GammaX",
+        "within_host_period_kappaP2"
+      ],
+      "shared_rho": 0.0,
+      "stouffer_Z": 3.1111758296170335,
+      "p_two_sided": 0.0018634394708316737,
+      "p_one_sided": 0.0009317197354158369
+    },
+    "drop_metallicity": {
+      "channels": [
+        "velocity_endpoint_GammaX",
+        "within_host_period_kappaP",
+        "cepheid_trgb_differential"
+      ],
+      "shared_rho": 0.0,
+      "stouffer_Z": 2.4297578872710184,
+      "p_two_sided": 0.015108911938931602,
+      "p_one_sided": 0.007554455969465801
+    },
+    "with_hfsn_consistency": {
+      "channels": [
+        "velocity_endpoint_GammaX",
+        "within_host_period_kappaP",
+        "within_host_metallicity_kappaZ",
+        "cepheid_trgb_differential",
+        "hfsn_environment_contrast"
+      ],
+      "shared_rho": 0.0,
+      "stouffer_Z": 2.6636306702396704,
+      "p_two_sided": 0.007730238237855902,
+      "p_one_sided": 0.003865119118927951
+    }
+  },
+  "eiv_rho_crit": {
+    "primary": {
+      "rho_crit_2sigma": 0.3,
+      "Z_at_rho1": 1.3916104136147363
+    },
+    "derived_carrier": {
+      "rho_crit_2sigma": 0.5700000000000001,
+      "Z_at_rho1": 1.6535188864736923
+    }
+  },
+  "headline_eiv": {
+    "combination": "primary_rho0",
+    "Z": 2.7106651515417277,
+    "p_two_sided": 0.006714839934141459,
+    "Z_derived_carrier": 3.184936131171848,
+    "p_derived_carrier": 0.0014478595911207037,
+    "note": "Uniform hierarchical latent-variable EIV Stouffer combination (5% stellar / 10% HI systematic floors, exact nonlinear sigma^2 marginalization via Gauss-Legendre quadrature and exact 3,490-row SH0ES Schur/QR Gram marginalization)."
+  },
   "headline": {
     "combination": "primary_rho0",
-    "Z": 2.871368982723428,
-    "Z_derived_carrier": 3.314067045248975,
-    "p_derived_carrier": 0.0009194945668413723,
+    "Z": 2.8713690378619137,
+    "Z_derived_carrier": 3.3188508188940147,
+    "p_derived_carrier": 0.0009038870407926947,
     "note": "Stouffer combination of the four independent-noise primary channels; two-sided z per channel in the predicted direction; fitted kappa_P-kappa_Z correlation (-0.17) carried explicitly. The derived-carrier variant substitutes the theory-predicted X*(P/10d)^2 term (step_62, fitted jointly with kappa_Z) for the ad hoc linear-in-logP placeholder. The HF-SN contrast is a derived consistency channel and is excluded from the headline."
   }
 }

@@ -36,6 +36,15 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from scripts.utils.logger import TEPLogger, set_step_logger, print_status
 from scripts.utils.tep_correction import C_SQUARED_KM_S, compute_anchor_sigma_ref
+from scripts.utils.sigma_eiv import (
+    CANONICAL_F_SYS_HI,
+    CANONICAL_F_SYS_STELLAR,
+    build_posterior_quadrature,
+    compute_total_sigma_error,
+    fit_method_priors,
+    fit_velocity_eiv,
+    run_injection_recovery_eiv,
+)
 
 
 LN10_OVER_5 = np.log(10.0) / 5.0
@@ -148,6 +157,57 @@ class Step09HierarchicalSigma:
                 f"Stellar-only: N={len(stellar)}, r={r_raw:.3f}, p={p_raw:.3f}", "INFO"
             )
 
+        # Full hierarchical latent-variable EIV measurement model (nonlinear sigma^2)
+        hosts_proc = pd.read_csv(self.root / "data" / "processed" / "hosts_processed.csv")
+        err_cat_arr = merged["sigma_measured_error_kms"].values.astype(float)
+        methods_arr = merged["sigma_method"].fillna("").values.astype(str)
+        err_tot_canon = compute_total_sigma_error(
+            sigma_vals, err_cat_arr, methods_arr, CANONICAL_F_SYS_STELLAR, CANONICAL_F_SYS_HI
+        )
+        mu_i, tau_i, prior_info = fit_method_priors(
+            sigma_vals, err_tot_canon, methods_arr, prior_mode="method_specific"
+        )
+        u_nodes, log_w = build_posterior_quadrature(sigma_vals, err_tot_canon, mu_i, tau_i)
+        post_w = np.exp(log_w)
+        sigma_post_mean = np.sum(post_w * np.exp(u_nodes), axis=1)
+        sigma_post_sd = np.sqrt(np.sum(post_w * (np.exp(u_nodes) - sigma_post_mean[:, None]) ** 2, axis=1))
+        X_nodes_raw = (S_total[:, None] * np.exp(2.0 * u_nodes) - sigma_ref_active ** 2) / C_SQUARED_KM_S
+        X_nodes_c = X_nodes_raw - float(np.mean(x_tep))
+
+        # Run injection-recovery on the canonical velocity-space EIV model
+        d_mpc = strat["distance_mpc"].values.astype(float) if "distance_mpc" in strat.columns else (
+            10.0 ** ((strat["value"].values.astype(float) - 25.0) / 5.0)
+        )
+        mu_err_arr = strat["error"].fillna(0.05).values.astype(float)
+        cz_arr = strat["velocity"].values.astype(float)
+        eiv_vel_canon = fit_velocity_eiv(
+            cz_arr, d_mpc, X_nodes_c, log_w, mu_err_arr, SIGMA_V_PRIMARY, compute_profile=True
+        )
+        inj_rec = run_injection_recovery_eiv(
+            sigma_vals,
+            err_cat_arr,
+            methods_arr,
+            S_total,
+            d_mpc,
+            mu_err_arr,
+            sigma_ref_active,
+            sigma_v=SIGMA_V_PRIMARY,
+            gammas_true=(0.0, 2.0e7, 4.0e7),
+            n_trials=120,
+            seed=10301,
+        )
+        print_status(
+            f"Hierarchical EIV (5%/10%, method-specific): Gamma_X={eiv_vel_canon['Gamma_X']:.3e} "
+            f"+/- {eiv_vel_canon['Gamma_X_err']:.3e} (LRT={eiv_vel_canon['Gamma_X_lrt_sig']:.2f} sigma)",
+            "INFO",
+        )
+        for ck, cv in inj_rec["cases"].items():
+            print_status(
+                f"  Injection {ck}: exact_mean={cv['exact_mean']:.3e} (ratio={cv['exact_recovery_ratio']}), "
+                f"eiv_mean={cv['eiv_mean']:.3e} (ratio={cv['eiv_recovery_ratio']})",
+                "INFO",
+            )
+
         # Save results
         out = {
             "method_parameters": method_results,
@@ -163,11 +223,27 @@ class Step09HierarchicalSigma:
             "tep_endpoint_significance": float(abs(gamma_odr / gamma_odr_err)) if gamma_odr_err else None,
             "sigma_ref_active_response_kms": float(sigma_ref_active),
             "peculiar_velocity_kms": SIGMA_V_PRIMARY,
+            "hosts_processed_has_error_columns": bool(
+                {"sigma_err_kms", "sigma_method", "sigma_traceability"}.issubset(hosts_proc.columns)
+            ),
+            "hierarchical_latent_model": {
+                "f_sys_stellar": CANONICAL_F_SYS_STELLAR,
+                "f_sys_hi_proxy": CANONICAL_F_SYS_HI,
+                "empirical_bayes_priors": prior_info,
+                "catalog_fractional_error_median": float(np.median(err_cat_arr / sigma_vals)),
+                "catalog_fractional_error_max": float(np.max(err_cat_arr / sigma_vals)),
+                "n_hosts_frac_err_gt_20pct": int(np.sum((err_cat_arr / sigma_vals) > 0.20)),
+                "posterior_sigma_mean_shift_rms_kms": float(np.sqrt(np.mean((sigma_post_mean - sigma_vals) ** 2))),
+                "velocity_eiv_canonical_sv250": eiv_vel_canon,
+                "injection_recovery": inj_rec,
+            },
             "description": (
-                "Errors-in-variables audit for velocity dispersion. H0 errors include "
-                "distance-modulus uncertainty and an adopted 250 km/s peculiar-velocity "
-                "term. Primary ODR errors use the supplied observational covariance; the "
-                "residual-rescaled SciPy errors are retained as a diagnostic only."
+                "Errors-in-variables measurement model for velocity dispersion. "
+                "Retains the historical ODR diagnostic alongside the full empirical-Bayes "
+                "hierarchical latent-variable EIV likelihood with exact 64-point Gauss-Legendre "
+                "integration over the nonlinear X_i = (S_i sigma_i^2 - sigma_ref^2)/c^2 map, "
+                "separate stellar-absorption (5% systematic floor) and HI-linewidth-proxy "
+                "(10% systematic floor) error models, and injection-recovery validation."
             ),
         }
 

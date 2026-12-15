@@ -1,0 +1,445 @@
+{
+  "canonical_sv250": {
+    "n_hosts": 37,
+    "H_app": 68.51390825317068,
+    "Gamma_X": 38478092.31621033,
+    "Gamma_X_err": 18854303.031266686,
+    "Gamma_X_profile_low": 20557383.600781225,
+    "Gamma_X_profile_high": 58265989.663314596,
+    "Gamma_X_sig_wald": 2.040812235403287,
+    "Gamma_X_lrt_sig": 2.21842152327848,
+    "delta_2logL_vs_null": 4.92139405494521,
+    "sigma_int_v": 0.01,
+    "kappa_equiv": 1219520.502709077,
+    "kappa_equiv_err": 597566.2442400472,
+    "logL": -218.42540772290434,
+    "logL_null": -220.88610475037694,
+    "AIC": 442.8508154458087,
+    "BIC": 447.6835691837413,
+    "status": "converged",
+    "sigma_v": 250.0,
+    "f_sys_stellar": 0.05,
+    "f_sys_hi": 0.1,
+    "prior_mode": "method_specific",
+    "priors": {
+      "prior_mode": "method_specific",
+      "shared": {
+        "mu_ln_sigma": 4.507817562335665,
+        "median_sigma_kms": 90.72360368372952,
+        "tau_ln_sigma": 0.37685220517403256
+      },
+      "stellar_absorption": {
+        "n_hosts": 18,
+        "mu_ln_sigma": 4.676898157945509,
+        "median_sigma_kms": 107.43630474323597,
+        "tau_ln_sigma": 0.35682673938009696
+      },
+      "hi_linewidth_proxy": {
+        "n_hosts": 19,
+        "mu_ln_sigma": 4.374740931500802,
+        "median_sigma_kms": 79.41926185788328,
+        "tau_ln_sigma": 0.34034425988106104
+      }
+    }
+  },
+  "by_sigma_v": [
+    {
+      "n_hosts": 37,
+      "H_app": 68.51104134470339,
+      "Gamma_X": 40172384.14049811,
+      "Gamma_X_err": 16649272.313588431,
+      "Gamma_X_profile_low": 24370450.550176922,
+      "Gamma_X_profile_high": 57668995.177353784,
+      "Gamma_X_sig_wald": 2.412861258068985,
+      "Gamma_X_lrt_sig": 2.6083053802901044,
+      "delta_2logL_vs_null": 6.803256956850305,
+      "sigma_int_v": 127.67674196072072,
+      "kappa_equiv": 1273272.4838713054,
+      "kappa_equiv_err": 527702.3200622427,
+      "logL": -216.95831453039992,
+      "logL_null": -220.35994300882507,
+      "AIC": 439.91662906079983,
+      "BIC": 444.7493827987325,
+      "status": "converged",
+      "sigma_v": 150.0,
+      "f_sys_stellar": 0.05,
+      "f_sys_hi": 0.1,
+      "prior_mode": "method_specific",
+      "priors": {
+        "prior_mode": "method_specific",
+        "shared": {
+          "mu_ln_sigma": 4.507817562335665,
+          "median_sigma_kms": 90.72360368372952,
+          "tau_ln_sigma": 0.37685220517403256
+        },
+        "stellar_absorption": {
+          "n_hosts": 18,
+          "mu_ln_sigma": 4.676898157945509,
+          "median_sigma_kms": 107.43630474323597,
+          "tau_ln_sigma": 0.35682673938009696
+        },
+        "hi_linewidth_proxy": {
+          "n_hosts": 19,
+          "mu_ln_sigma": 4.374740931500802,
+          "median_sigma_kms": 79.41926185788328,
+          "tau_ln_sigma": 0.34034425988106104
+        }
+      }
+    },
+    {
+      "n_hosts": 37,
+      "H_app": 68.51103791698715,
+      "Gamma_X": 40172901.80578601,
+      "Gamma_X_err": 16649272.345079234,
+      "Gamma_X_profile_low": 24370450.488166343,
+      "Gamma_X_profile_high": 57668995.17832481,
+      "Gamma_X_sig_wald": 2.4128923458723586,
+      "Gamma_X_lrt_sig": 2.608305379112659,
+      "delta_2logL_vs_null": 6.8032569507080325,
+      "sigma_int_v": 75.10101769857813,
+      "kappa_equiv": 1273288.955090267,
+      "kappa_equiv_err": 527702.3474621373,
+      "logL": -216.95831453333284,
+      "logL_null": -220.35994300868686,
+      "AIC": 439.9166290666657,
+      "BIC": 444.7493828045983,
+      "status": "converged",
+      "sigma_v": 182.1,
+      "f_sys_stellar": 0.05,
+      "f_sys_hi": 0.1,
+      "prior_mode": "method_specific",
+      "priors": {
+        "prior_mode": "method_specific",
+        "shared": {
+          "mu_ln_sigma": 4.507817562335665,
+          "median_sigma_kms": 90.72360368372952,
+          "tau_ln_sigma": 0.37685220517403256
+        },
+        "stellar_absorption": {
+          "n_hosts": 18,
+          "mu_ln_sigma": 4.676898157945509,
+          "median_sigma_kms": 107.43630474323597,
+          "tau_ln_sigma": 0.35682673938009696
+        },
+        "hi_linewidth_proxy": {
+          "n_hosts": 19,
+          "mu_ln_sigma": 4.374740931500802,
+          "median_sigma_kms": 79.41926185788328,
+          "tau_ln_sigma": 0.34034425988106104
+        }
+      }
+    },
+    {
+      "n_hosts": 37,
+      "H_app": 68.51390825317068,
+      "Gamma_X": 38478092.31621033,
+      "Gamma_X_err": 18854303.031266686,
+      "Gamma_X_profile_low": 20557383.600781225,
+      "Gamma_X_profile_high": 58265989.663314596,
+      "Gamma_X_sig_wald": 2.040812235403287,
+      "Gamma_X_lrt_sig": 2.21842152327848,
+      "delta_2logL_vs_null": 4.92139405494521,
+      "sigma_int_v": 0.01,
+      "kappa_equiv": 1219520.502709077,
+      "kappa_equiv_err": 597566.2442400472,
+      "logL": -218.42540772290434,
+      "logL_null": -220.88610475037694,
+      "AIC": 442.8508154458087,
+      "BIC": 447.6835691837413,
+      "status": "converged",
+      "sigma_v": 250.0,
+      "f_sys_stellar": 0.05,
+      "f_sys_hi": 0.1,
+      "prior_mode": "method_specific",
+      "priors": {
+        "prior_mode": "method_specific",
+        "shared": {
+          "mu_ln_sigma": 4.507817562335665,
+          "median_sigma_kms": 90.72360368372952,
+          "tau_ln_sigma": 0.37685220517403256
+        },
+        "stellar_absorption": {
+          "n_hosts": 18,
+          "mu_ln_sigma": 4.676898157945509,
+          "median_sigma_kms": 107.43630474323597,
+          "tau_ln_sigma": 0.35682673938009696
+        },
+        "hi_linewidth_proxy": {
+          "n_hosts": 19,
+          "mu_ln_sigma": 4.374740931500802,
+          "median_sigma_kms": 79.41926185788328,
+          "tau_ln_sigma": 0.34034425988106104
+        }
+      }
+    },
+    {
+      "n_hosts": 37,
+      "H_app": 68.38624430479574,
+      "Gamma_X": 36871766.435397945,
+      "Gamma_X_err": 32185973.78210805,
+      "Gamma_X_profile_low": 5658553.124503545,
+      "Gamma_X_profile_high": 70030500.68871965,
+      "Gamma_X_sig_wald": 1.1455849273044114,
+      "Gamma_X_lrt_sig": 1.183360443045164,
+      "delta_2logL_vs_null": 1.400341938164047,
+      "sigma_int_v": 0.01,
+      "kappa_equiv": 1170791.3531227433,
+      "kappa_equiv_err": 1022003.1053285967,
+      "logL": -233.82888026149507,
+      "logL_null": -234.5290512305771,
+      "AIC": 473.65776052299015,
+      "BIC": 478.4905142609228,
+      "status": "converged",
+      "sigma_v": 500.0,
+      "f_sys_stellar": 0.05,
+      "f_sys_hi": 0.1,
+      "prior_mode": "method_specific",
+      "priors": {
+        "prior_mode": "method_specific",
+        "shared": {
+          "mu_ln_sigma": 4.507817562335665,
+          "median_sigma_kms": 90.72360368372952,
+          "tau_ln_sigma": 0.37685220517403256
+        },
+        "stellar_absorption": {
+          "n_hosts": 18,
+          "mu_ln_sigma": 4.676898157945509,
+          "median_sigma_kms": 107.43630474323597,
+          "tau_ln_sigma": 0.35682673938009696
+        },
+        "hi_linewidth_proxy": {
+          "n_hosts": 19,
+          "mu_ln_sigma": 4.374740931500802,
+          "median_sigma_kms": 79.41926185788328,
+          "tau_ln_sigma": 0.34034425988106104
+        }
+      }
+    }
+  ],
+  "error_floor_and_prior_sensitivity_sv250": {
+    "catalog_only_0_0_method": {
+      "n_hosts": 37,
+      "H_app": 68.43103420089145,
+      "Gamma_X": 38452520.10750344,
+      "Gamma_X_err": 18062626.454344075,
+      "Gamma_X_profile_low": 21070971.34346772,
+      "Gamma_X_profile_high": 57196224.25215587,
+      "Gamma_X_sig_wald": 2.128844340810446,
+      "Gamma_X_lrt_sig": 2.275603374000852,
+      "delta_2logL_vs_null": 5.178370715764061,
+      "sigma_int_v": 0.01,
+      "kappa_equiv": 1220185.950203353,
+      "kappa_equiv_err": 573168.2334927463,
+      "logL": -218.2969193925068,
+      "logL_null": -220.88610475038882,
+      "AIC": 442.5938387850136,
+      "BIC": 447.42659252294624,
+      "status": "converged",
+      "sigma_v": 250.0,
+      "f_sys_stellar": 0.0,
+      "f_sys_hi": 0.0,
+      "prior_mode": "method_specific",
+      "priors": {
+        "prior_mode": "method_specific",
+        "shared": {
+          "mu_ln_sigma": 4.536008736259106,
+          "median_sigma_kms": 93.31760069020474,
+          "tau_ln_sigma": 0.35954923702637465
+        },
+        "stellar_absorption": {
+          "n_hosts": 18,
+          "mu_ln_sigma": 4.663538145549817,
+          "median_sigma_kms": 106.01049997241154,
+          "tau_ln_sigma": 0.3688107246734573
+        },
+        "hi_linewidth_proxy": {
+          "n_hosts": 19,
+          "mu_ln_sigma": 4.415747777023286,
+          "median_sigma_kms": 82.74369160936611,
+          "tau_ln_sigma": 0.3960607537517389
+        }
+      }
+    },
+    "canonical_5_10_method": {
+      "n_hosts": 37,
+      "H_app": 68.51390825317068,
+      "Gamma_X": 38478092.31621033,
+      "Gamma_X_err": 18854303.031266686,
+      "Gamma_X_profile_low": 20557383.600781225,
+      "Gamma_X_profile_high": 58265989.663314596,
+      "Gamma_X_sig_wald": 2.040812235403287,
+      "Gamma_X_lrt_sig": 2.21842152327848,
+      "delta_2logL_vs_null": 4.92139405494521,
+      "sigma_int_v": 0.01,
+      "kappa_equiv": 1219520.502709077,
+      "kappa_equiv_err": 597566.2442400472,
+      "logL": -218.42540772290434,
+      "logL_null": -220.88610475037694,
+      "AIC": 442.8508154458087,
+      "BIC": 447.6835691837413,
+      "status": "converged",
+      "sigma_v": 250.0,
+      "f_sys_stellar": 0.05,
+      "f_sys_hi": 0.1,
+      "prior_mode": "method_specific",
+      "priors": {
+        "prior_mode": "method_specific",
+        "shared": {
+          "mu_ln_sigma": 4.507817562335665,
+          "median_sigma_kms": 90.72360368372952,
+          "tau_ln_sigma": 0.37685220517403256
+        },
+        "stellar_absorption": {
+          "n_hosts": 18,
+          "mu_ln_sigma": 4.676898157945509,
+          "median_sigma_kms": 107.43630474323597,
+          "tau_ln_sigma": 0.35682673938009696
+        },
+        "hi_linewidth_proxy": {
+          "n_hosts": 19,
+          "mu_ln_sigma": 4.374740931500802,
+          "median_sigma_kms": 79.41926185788328,
+          "tau_ln_sigma": 0.34034425988106104
+        }
+      }
+    },
+    "canonical_5_10_shared": {
+      "n_hosts": 37,
+      "H_app": 68.5820257533163,
+      "Gamma_X": 39338379.64337231,
+      "Gamma_X_err": 19053396.75629296,
+      "Gamma_X_profile_low": 21229664.286247525,
+      "Gamma_X_profile_high": 59336457.798833445,
+      "Gamma_X_sig_wald": 2.064638665039063,
+      "Gamma_X_lrt_sig": 2.246538244517518,
+      "delta_2logL_vs_null": 5.046934084079851,
+      "sigma_int_v": 0.01,
+      "kappa_equiv": 1245548.01483869,
+      "kappa_equiv_err": 603276.513188386,
+      "logL": -218.3626377083266,
+      "logL_null": -220.8861047503665,
+      "AIC": 442.7252754166532,
+      "BIC": 447.5580291545858,
+      "status": "converged",
+      "sigma_v": 250.0,
+      "f_sys_stellar": 0.05,
+      "f_sys_hi": 0.1,
+      "prior_mode": "shared",
+      "priors": {
+        "prior_mode": "shared",
+        "shared": {
+          "mu_ln_sigma": 4.507817562335665,
+          "median_sigma_kms": 90.72360368372952,
+          "tau_ln_sigma": 0.37685220517403256
+        }
+      }
+    },
+    "elevated_5_15_method": {
+      "n_hosts": 37,
+      "H_app": 68.5839082635872,
+      "Gamma_X": 37852497.379136086,
+      "Gamma_X_err": 18839702.13012062,
+      "Gamma_X_profile_low": 19957112.25497371,
+      "Gamma_X_profile_high": 57636516.51521495,
+      "Gamma_X_sig_wald": 2.0091876781118585,
+      "Gamma_X_lrt_sig": 2.183416911877385,
+      "delta_2logL_vs_null": 4.767309411072176,
+      "sigma_int_v": 0.01,
+      "kappa_equiv": 1198468.5004269448,
+      "kappa_equiv_err": 596494.0525382925,
+      "logL": -218.5024500448244,
+      "logL_null": -220.8861047503605,
+      "AIC": 443.0049000896488,
+      "BIC": 447.83765382758145,
+      "status": "converged",
+      "sigma_v": 250.0,
+      "f_sys_stellar": 0.05,
+      "f_sys_hi": 0.15,
+      "prior_mode": "method_specific",
+      "priors": {
+        "prior_mode": "method_specific",
+        "shared": {
+          "mu_ln_sigma": 4.505959105638855,
+          "median_sigma_kms": 90.55515437126449,
+          "tau_ln_sigma": 0.37678944452768304
+        },
+        "stellar_absorption": {
+          "n_hosts": 18,
+          "mu_ln_sigma": 4.676898157945509,
+          "median_sigma_kms": 107.43630474323597,
+          "tau_ln_sigma": 0.35682673938009696
+        },
+        "hi_linewidth_proxy": {
+          "n_hosts": 19,
+          "mu_ln_sigma": 4.354965776446619,
+          "median_sigma_kms": 77.86416050297484,
+          "tau_ln_sigma": 0.32585788043984787
+        }
+      }
+    }
+  },
+  "method_subsets_sv250": {
+    "stellar_absorption_only": {
+      "n_hosts": 18,
+      "H_app": 69.04308289292975,
+      "Gamma_X": 33412065.734656222,
+      "Gamma_X_err": 20456209.214238353,
+      "Gamma_X_profile_low": 13919524.4259395,
+      "Gamma_X_profile_high": 54831942.85441621,
+      "Gamma_X_sig_wald": 1.6333459139340474,
+      "Gamma_X_lrt_sig": 1.738255074496222,
+      "delta_2logL_vs_null": 3.021530704011866,
+      "sigma_int_v": 0.01,
+      "kappa_equiv": 1050842.1097050882,
+      "kappa_equiv_err": 643367.7647462006,
+      "logL": -106.27898211636654,
+      "logL_null": -107.78974746837247,
+      "AIC": 218.55796423273307,
+      "BIC": 221.22907950642156,
+      "status": "converged",
+      "sigma_v": 250.0,
+      "f_sys_stellar": 0.05,
+      "f_sys_hi": 0.1,
+      "prior_mode": "shared",
+      "priors": {
+        "prior_mode": "shared",
+        "shared": {
+          "mu_ln_sigma": 4.676898157945509,
+          "median_sigma_kms": 107.43630474323597,
+          "tau_ln_sigma": 0.35682673938009696
+        }
+      }
+    },
+    "hi_linewidth_proxy_only": {
+      "n_hosts": 19,
+      "H_app": 67.91841140539616,
+      "Gamma_X": 87963775.15607356,
+      "Gamma_X_err": 61210167.6885132,
+      "Gamma_X_profile_low": 30421847.465354722,
+      "Gamma_X_profile_high": 152842182.84238112,
+      "Gamma_X_sig_wald": 1.4370778332728043,
+      "Gamma_X_lrt_sig": 1.5693656585833475,
+      "delta_2logL_vs_null": 2.462908570340744,
+      "sigma_int_v": 0.01,
+      "kappa_equiv": 2812358.3404827625,
+      "kappa_equiv_err": 1956997.9268818668,
+      "logL": -111.72904665934627,
+      "logL_null": -112.96050094451664,
+      "AIC": 229.45809331869253,
+      "BIC": 232.29141025619185,
+      "status": "converged",
+      "sigma_v": 250.0,
+      "f_sys_stellar": 0.05,
+      "f_sys_hi": 0.1,
+      "prior_mode": "shared",
+      "priors": {
+        "prior_mode": "shared",
+        "shared": {
+          "mu_ln_sigma": 4.374740931500802,
+          "median_sigma_kms": 79.41926185788328,
+          "tau_ln_sigma": 0.34034425988106104
+        }
+      }
+    }
+  }
+}

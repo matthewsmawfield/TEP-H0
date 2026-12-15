@@ -34,6 +34,15 @@ from scipy import optimize, stats
 BASE_DIR = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(BASE_DIR))
 from core.constants import KAPPA_GAL, KAPPA_GAL_UNCERTAINTY
+from scripts.utils.sigma_eiv import (
+    CANONICAL_F_SYS_HI,
+    CANONICAL_F_SYS_STELLAR,
+    build_posterior_quadrature,
+    compute_total_sigma_error,
+    fit_differential_kappa_eiv,
+    fit_method_priors,
+    load_host_sigma_uncertainty_maps,
+)
 DATA_DIR = BASE_DIR / "data"
 SH0ES_DIR = DATA_DIR / "raw" / "external" / "Cepheid-Distance-Ladder-Data" / "SH0ES2022"
 HOSTS_PATH = DATA_DIR / "processed" / "hosts_processed.csv"
@@ -701,8 +710,45 @@ def run():
     # ========================================================================
     # Save
     # ========================================================================
+    # Hierarchical EIV marginalization for TRGB-Cepheid differential kappa
+    err_map, meth_map, _ = load_host_sigma_uncertainty_maps(BASE_DIR)
+    all_hosts_pri = df_primary["host"].values
+    all_sig_pri = df_primary["sigma"].values.astype(float)
+    all_ec_pri = np.array([err_map.get(h, 0.10 * s) for h, s in zip(all_hosts_pri, all_sig_pri)], dtype=float)
+    all_mt_pri = np.array([meth_map.get(h, "stellar absorption") for h in all_hosts_pri], dtype=str)
+    all_et_pri = compute_total_sigma_error(
+        all_sig_pri, all_ec_pri, all_mt_pri, CANONICAL_F_SYS_STELLAR, CANONICAL_F_SYS_HI
+    )
+    _, _, pri_info = fit_method_priors(all_sig_pri, all_et_pri, all_mt_pri, prior_mode="method_specific")
+    mu_st = pri_info["stellar_absorption"]["mu_ln_sigma"]
+    tau_st = pri_info["stellar_absorption"]["tau_ln_sigma"]
+    mu_hi = pri_info["hi_linewidth_proxy"]["mu_ln_sigma"]
+    tau_hi = pri_info["hi_linewidth_proxy"]["tau_ln_sigma"]
+
+    m_hosts = df_merged_primary["host"].values
+    m_sigs = df_merged_primary["sigma"].values.astype(float)
+    m_S = np.array([host_S.get(h, 1.0) for h in m_hosts], dtype=float)
+    m_ec = np.array([err_map.get(h, 0.10 * s) for h, s in zip(m_hosts, m_sigs)], dtype=float)
+    m_mt = np.array([meth_map.get(h, "stellar absorption") for h in m_hosts], dtype=str)
+    m_et = compute_total_sigma_error(m_sigs, m_ec, m_mt, CANONICAL_F_SYS_STELLAR, CANONICAL_F_SYS_HI)
+    m_is_hi = np.char.find(m_mt, "HI") >= 0
+    m_mu = np.where(m_is_hi, mu_hi, mu_st)
+    m_tau = np.where(m_is_hi, tau_hi, tau_st)
+    u_n, lw_n = build_posterior_quadrature(m_sigs, m_et, m_mu, m_tau)
+    X_ex_m = (m_S * m_sigs ** 2 - sigma_ref ** 2) / (C_KM_S ** 2)
+    X_n_m = (m_S[:, None] * np.exp(2.0 * u_n) - sigma_ref ** 2) / (C_KM_S ** 2) - float(np.mean(X_ex_m))
+    dmu_m = df_merged_primary["mu_cep"].values - df_merged_primary["mu_ext"].values
+    dmu_err_m = np.sqrt(df_merged_primary["mu_cep_err"].values ** 2 + df_merged_primary["mu_ext_err"].values ** 2)
+    diff_result_eiv = fit_differential_kappa_eiv(dmu_m, dmu_err_m, X_n_m, lw_n)
+    print_status(
+        f"  EIV TRGB differential: kappa_Cep={diff_result_eiv['kappa_Cep']:+.3e} +/- {diff_result_eiv['kappa_Cep_err']:.3e} "
+        f"(Wald={diff_result_eiv['kappa_Cep_sig_wald']:.2f}σ, LRT={diff_result_eiv['kappa_Cep_lrt_sig']:+.2f}σ)",
+        "INFO",
+    )
+
     out = {
         "differential_kappa": diff_result,
+        "differential_kappa_eiv": diff_result_eiv,
         "velocity_beta": velocity_results,
         "joint_model": joint_results,
         "N_merged_hosts": len(df_merged_primary),

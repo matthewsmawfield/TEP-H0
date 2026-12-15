@@ -87,11 +87,16 @@ ANCHOR_WEIGHTS = {
     "NGC 4258": 0.55,
 }
 
-# Canonical TEP environmental screening factors for geometric calibrators.
-# These are now derived from the continuous N_mb formula, not hand-tuned.
-ANCHOR_SCREENING = {
-    name: group_screening_factor(nmb)
-    for name, nmb in ANCHOR_NMB.items()
+# Representative local stellar mass densities at Cepheid disk locations (M_sun/pc^3),
+# matching the exponential thin-disk evaluation applied to the 37 SH0ES SN Ia hosts:
+# MW solar neighbourhood (Bovy & Rix 2013), LMC bar/disk, SMC diffuse disk,
+# M31 PHAT Cepheid ring (Dalcanton et al. 2012), NGC 4258 outer Cepheid annulus.
+ANCHOR_RHO_LOCAL = {
+    "MW": 0.095,
+    "LMC": 0.080,
+    "M31": 0.450,
+    "SMC": 0.050,
+    "NGC 4258": 0.350,
 }
 
 
@@ -115,6 +120,19 @@ def total_screening_factor(rho_local: float, n_mb: float, rho_half: float = 0.5,
     s_group = group_screening_factor(n_mb_effective)
         
     return float(s_local * s_group)
+
+
+# Canonical TEP environmental screening factors for geometric calibrators,
+# evaluated with the exact same two-factor S_local * S_group law as the 37 SN hosts.
+ANCHOR_SCREENING_GROUP_ONLY = {
+    name: group_screening_factor(nmb)
+    for name, nmb in ANCHOR_NMB.items()
+}
+
+ANCHOR_SCREENING = {
+    name: total_screening_factor(ANCHOR_RHO_LOCAL[name], nmb, anchor_name=name)
+    for name, nmb in ANCHOR_NMB.items()
+}
 
 
 def compute_anchor_sigma_ref(

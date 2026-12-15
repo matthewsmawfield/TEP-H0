@@ -47,7 +47,7 @@ def load_citation_metadata():
             # Parse manually if yaml not available
             with open(citation_file, 'r') as f:
                 content = f.read()
-            version_match = re.search(r'version:\s*"?([^"\n]+)"?', content)
+            version_match = re.search(r'^version:\s*"?([^"\n]+)"?', content, re.MULTILINE)
             version_str = version_match.group(1).strip() if version_match else 'v0.1'
         
         # Parse version string like 'v0.1 (Sintra)'
@@ -100,7 +100,7 @@ def copy_pdf_to_docs(source_pdf: Path, docs_dir: Path):
     
     # Load metadata from CITATION.cff
     metadata = load_citation_metadata()
-    # Format: E11-TEP-H0-v0.5-KingstonUponHull.pdf
+    # Format: E11-TEP-H0-v0.13-KingstonUponHull.pdf
     codename_clean = ''.join(word.capitalize() for word in metadata['codename'].split())
     target_name = f"E11-TEP-H0-v{metadata['version']}-{codename_clean}.pdf"
     target_path = docs_dir / target_name
@@ -119,7 +119,7 @@ def copy_pdf_to_root(source_pdf: Path, base_dir: Path):
     """Copy PDF to the project root directory."""
     # Load metadata from CITATION.cff
     metadata = load_citation_metadata()
-    # Format: E11-TEP-H0-v0.5-KingstonUponHull.pdf
+    # Format: E11-TEP-H0-v0.13-KingstonUponHull.pdf
     codename_clean = ''.join(word.capitalize() for word in metadata['codename'].split())
     target_name = f"E11-TEP-H0-v{metadata['version']}-{codename_clean}.pdf"
     target_path = base_dir / target_name

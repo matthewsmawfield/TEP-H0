@@ -97,6 +97,16 @@ sys.path.insert(0, str(BASE_DIR))
 from core.constants import KAPPA_GAL, KAPPA_GAL_UNCERTAINTY, PHI_REF_0
 from scripts.utils.sample_selection import hubble_flow_mask, Z_CUT
 from scripts.utils.tep_correction import build_host_screening_map
+from scripts.utils.sigma_eiv import (
+    CANONICAL_F_SYS_HI,
+    CANONICAL_F_SYS_STELLAR,
+    build_posterior_quadrature,
+    compute_total_sigma_error,
+    fit_ladder_joint_eiv,
+    fit_method_priors,
+    fit_velocity_eiv,
+    load_host_sigma_uncertainty_maps,
+)
 from scripts.steps.step_39_environment_slope_decomposition import (
     C_KM_S,
     LN10_OVER_5,
@@ -847,6 +857,88 @@ def run(reuse_ladder_from=None, output_dir=None):
                 f"dchi2={r['delta_chi2']:.1f}", "INFO")
 
     # ------------------------------------------------------------------
+    # Hierarchical EIV bounded-response & full-ladder marginalization
+    # ------------------------------------------------------------------
+    print_status("Hierarchical EIV bounded-response & ladder marginalization (sv=250)", "SECTION")
+    err_map, meth_map, _ = load_host_sigma_uncertainty_maps(BASE_DIR)
+    hosts_all = df_all["host"].values
+    ec_all = np.array([err_map.get(h, 0.10 * s) for h, s in zip(hosts_all, sig_all)], dtype=float)
+    mt_all = np.array([meth_map.get(h, "stellar absorption") for h in hosts_all], dtype=str)
+    et_all = compute_total_sigma_error(sig_all, ec_all, mt_all, CANONICAL_F_SYS_STELLAR, CANONICAL_F_SYS_HI)
+    mu_all, tau_all, eiv_priors = fit_method_priors(sig_all, et_all, mt_all, prior_mode="method_specific")
+    u_all, lw_all = build_posterior_quadrature(sig_all, et_all, mu_all, tau_all)
+    s_nodes = np.exp(u_all)
+
+    eiv_bounded_sv250 = {}
+    regs_exact_all = build_regressors(sig_all, S_all, sigma_ref)
+    for mname, g_nodes_raw in [
+        ("linear_X", (S_all[:, None] * s_nodes ** 2 - sigma_ref ** 2) / (C_KM_S ** 2)),
+        ("unscreened_X", (s_nodes ** 2 - sigma_ref ** 2) / (C_KM_S ** 2)),
+        ("log_sigma", np.log10(np.maximum(S_all[:, None] * s_nodes ** 2, 1.0) / (sigma_ref ** 2))),
+        ("sigma_grad", (S_all[:, None] * s_nodes - sigma_ref) / C_KM_S),
+    ]:
+        g_nodes_c = g_nodes_raw - float(np.mean(regs_exact_all[mname]))
+        eiv_bounded_sv250[mname] = fit_velocity_eiv(
+            cz_hd, d_all, g_nodes_c, lw_all, muerr_all, 250.0, compute_profile=True
+        )
+    # Profile sA_sigma over SA_GRID under exact EIV marginalization
+    best_sa_eiv = None
+    for sT in SA_GRID:
+        g_ex = build_sA(sig_all, sT)
+        if np.ptp(g_ex) < 1e-9:
+            continue
+        g_n = np.minimum(1.0, (s_nodes / sT) ** (2.0 / 3.0)) - float(np.mean(g_ex))
+        r_sa = fit_velocity_eiv(cz_hd, d_all, g_n, lw_all, muerr_all, 250.0, compute_profile=False)
+        if best_sa_eiv is None or r_sa["logL"] > best_sa_eiv["logL"]:
+            best_sa_eiv = dict(r_sa, sigma_T=float(sT))
+    if best_sa_eiv is not None:
+        sT_opt = best_sa_eiv["sigma_T"]
+        g_n_opt = np.minimum(1.0, (s_nodes / sT_opt) ** (2.0 / 3.0)) - float(np.mean(build_sA(sig_all, sT_opt)))
+        best_sa_eiv = dict(
+            fit_velocity_eiv(cz_hd, d_all, g_n_opt, lw_all, muerr_all, 250.0, compute_profile=True),
+            sigma_T=sT_opt,
+            AIC_shape_penalized=float(-2.0 * best_sa_eiv["logL"] + 8.0),
+            BIC_shape_penalized=float(-2.0 * best_sa_eiv["logL"] + 4.0 * np.log(len(cz_hd))),
+        )
+        eiv_bounded_sv250["sA_sigma"] = best_sa_eiv
+    for mname, mres in eiv_bounded_sv250.items():
+        print_status(
+            f"  EIV {mname:14s}: amp={mres['Gamma_X']:+.3e} +/- {mres['Gamma_X_err']:.3e} "
+            f"(LRT={mres['Gamma_X_lrt_sig']:.2f}σ, d2ll={mres['delta_2logL_vs_null']:.2f})",
+            "INFO",
+        )
+
+    # Full-covariance 3,490-row SH0ES EIV marginalization for kappaP + kappaZ
+    from scripts.steps.step_34_full_ladder_likelihood import FullLadderLikelihood
+    fl_eiv = FullLadderLikelihood()
+    L_fl, y_fl, C_fl, q_fl, y_src_fl = fl_eiv.load_sh0es_data()
+    h_sig_fl, h_scr_fl = fl_eiv.load_host_metadata()
+    sref_fl = fl_eiv.calculate_effective_sigma_ref()
+    b_idx_fl = np.where(q_fl == "bW")[0][0]
+    z_idx_fl = np.where(q_fl == "ZW")[0][0]
+    logP_fl = L_fl[:, b_idx_fl]
+    cep_fl = np.abs(logP_fl) > 0
+    carr_logP_fl = np.where(cep_fl, logP_fl, 0.0)
+    z_term_fl = L_fl[:, z_idx_fl]
+    kappaP_kappaZ_eiv = []
+    for aconv in ("anchor_screened_physical", "anchor_reference_zero"):
+        res_eiv_lad = fit_ladder_joint_eiv(
+            L_fl, y_fl, C_fl, q_fl, y_src_fl,
+            carr_logP_fl, z_term_fl,
+            h_sig_fl, h_scr_fl, sref_fl, BASE_DIR,
+            anchor_convention=aconv, n_mc=12000, seed=10352, fit_z=True,
+        )
+        kappaP_kappaZ_eiv.append(res_eiv_lad)
+        print_status(
+            f"  EIV ladder [{aconv}]: kappaP={res_eiv_lad['kappaP_eiv']:+.2e} "
+            f"(LRT={res_eiv_lad['kappaP_eiv_lrt_sig']:+.2f}σ), "
+            f"kappaZ={res_eiv_lad['kappaZ_eiv']:+.2e} "
+            f"(LRT={res_eiv_lad['kappaZ_eiv_lrt_sig']:+.2f}σ), "
+            f"corr={res_eiv_lad['corr_kappaP_kappaZ_eiv']:+.3f}",
+            "INFO",
+        )
+
+    # ------------------------------------------------------------------
     # Save master JSON
     # ------------------------------------------------------------------
     out = {
@@ -856,6 +948,9 @@ def run(reuse_ladder_from=None, output_dir=None):
         "statistical_tests": stat_tests,
         "extrapolation": strat,
         "kappaP_kappaZ_disentanglement": df_ladder.to_dict("records"),
+        "eiv_bounded_response_sv250": eiv_bounded_sv250,
+        "kappaP_kappaZ_eiv": kappaP_kappaZ_eiv,
+        "eiv_priors": eiv_priors,
         "injection_tests": injections,
         "ladder_provenance": ladder_provenance,
         "host_optimizer_source_sha256": hashlib.sha256(

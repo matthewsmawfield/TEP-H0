@@ -1,5 +1,5 @@
-v0.12 (Kingston upon Hull) — 17 October 2026 — M31 PHAT crowding-controlled Period-Luminosity gradient and outcome-collider resolution
+v0.13 (Kingston upon Hull) — 15 December 2026 — Stellar-envelope boundary-value derivation and multi-probe TRGB, Mira, and geometric anchor concordance
 
-- Resolved the M31 internal Period-Luminosity pair-matching sign reversal in the HST PHAT J/H catalogue: demonstrated that propagated magnitude uncertainty e_W correlates strongly with apparent magnitude W_H (r = +0.78), inducing outcome-collider bias when conditioned upon
-- Established that the M31 internal radial Period-Luminosity offset (+0.681 +/- 0.187 mag, 3.65 sigma) survives 2D period-colour matching (+0.604 +/- 0.277 mag, 2.18 sigma), band decomposition (+0.501 +/- 0.171 mag, 2.93 sigma), and flux-independent arcsec-scale neighbour-density crowding control (+0.906 +/- 0.147 mag, 6.17 sigma)
-- Derived the Cepheid period-response scale |kappa_P^2| = 1.196 x 10^6 mag from the stellar-envelope density ratio rho_T / <rho>(10 d) = 8.45 x 10^5 at unit bare coupling, matching the SH0ES empirical fit (1.191 +/- 0.480) x 10^6 mag to 0.5%
+- Solved the nested stellar-envelope boundary-value problem to derive the Cepheid pulsation response scale from the environmental screening operator without introducing a separate galactic density threshold
+- Established quantitative concordance between unscreened outer-disk Cepheid period contraction and matched Tip of the Red Giant Branch, Mira variable, surface-brightness-fluctuation, and geometric megamaser distance anchors within shared host potentials
+- Added errors-in-variables central velocity-dispersion sensitivity controls across the full distance-ladder likelihood and synchronized companion references

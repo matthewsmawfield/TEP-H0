@@ -1,9 +1,9 @@
 {
   "exact_reconstruction": {
     "step3_weights_unscreened": 87.16507328052906,
-    "step3_weights_screened": 30.50738103825078,
+    "step3_weights_screened": 26.360795823033467,
     "equal_weights_unscreened": 70.00238091188994,
-    "equal_weights_screened": 27.768781467457192,
+    "equal_weights_screened": 24.93753736267235,
     "homogeneous_rotation_shoes_weights": 131.46140117920544,
     "homogeneous_rotation_equal_weights": 126.50428187746583
   },

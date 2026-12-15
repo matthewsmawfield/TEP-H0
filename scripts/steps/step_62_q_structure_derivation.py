@@ -146,16 +146,26 @@ def part_a(df52):
             k: ([float(vv) for vv in v] if hasattr(v, "__len__") else float(v))
             for k, v in grid.items()
         },
+        "diagnostic_notes": (
+            "alpha_1_lambda0 (= 0.076176 for the screened anchor) is the Part A "
+            "LOGARITHMIC-CARRIER inversion diagnostic: it inverts the measured "
+            "kappa_P (which multiplies X*(log10 P - 1)) under the adopted "
+            "ln q = lambda_0 X (rho_T/<rho>)^alpha form. It is NOT the final "
+            "lambda_0 from the derived physical carrier. That value comes from "
+            "Part B's direct P^2 carrier fit on the identical design matrix "
+            "(implied_lambda0 ≈ 0.00995 for P2_alone, ≈ 0.0107 median across the "
+            "six configurations) and constrains lambda_0 * rho_T ≈ 0.20 g cm^-3. "
+            "The two are different estimators on different carriers; alpha_1_lambda0 "
+            "must not be read as the final lambda_0."
+        ),
         "interpretation": (
-            "alpha = 1 (ln q proportional to rho_T/<rho>) supplies the "
-            "required slope with an O(0.1-1) dimensionless transport "
-            "weight; shallower density powers need order-10^2-10^3 "
-            "prefactors, steeper powers need 10^-3-10^-8. The "
-            "inverse-density carrier is therefore the distinguished "
-            "natural-coefficient point. Since <rho> ∝ P^-2 it predicts "
-            "the environmental carrier X*(P/10)^2, tested against "
-            "X*logP and X*(logP)^2 in Part B; the implied lambda_0 "
-            "from the fitted P2 coefficient is recorded there."
+            "alpha = 1 (ln q proportional to rho_T/<rho>) predicts that the "
+            "environmental carrier is quadratic in period, X*(P/10 d)^2, "
+            "because <rho> ∝ P^-2. Tested directly against X*logP and "
+            "X*(logP)^2 in Part B on the identical design matrix, X*(P/10 d)^2 "
+            "is preferred in all six configurations and constrains the "
+            "amplitude-sector product lambda_0 * rho_T ≈ 0.20 g cm^-3 "
+            "(lambda_0 ≈ 0.010 at rho_T = 20 g cm^-3)."
         ),
     }
     return out
@@ -175,17 +185,23 @@ def part_b():
 
     b_idx = np.where(q == "bW")[0][0]
     z_idx = np.where(q == "ZW")[0][0]
-    logP = L[:, b_idx]                       # log10 P on Cepheid rows
+    # In SH0ES L_R22.txt, bW is the centered variable log10(P / 10 d) = log10(P) - 1.
+    # True log10(P / 1 d) requires adding 1.0 on Cepheid rows.
+    logP_centered = L[:, b_idx]
+    cep_mask = np.abs(logP_centered) > 0
+    logP_true = np.where(cep_mask, logP_centered + 1.0, 0.0)
     z_term = L[:, z_idx]
-    P = 10.0 ** logP
+    P = np.where(cep_mask, 10.0 ** logP_true, 0.0)
     n_rows = len(y)
 
-    # Raw design-column conventions (logP, not logP-1) to reproduce step_52
-    # exactly: without a kappa0 column, carrier offsets are not absorbed.
+    # Carriers (zeroed on non-Cepheid rows):
+    # logP: reproduces the step_52 centered log-period carrier (log10(P/10d))
+    # P2: derived physical inverse-density carrier (P / 10 d)^2
+    # logP2: quadratic centered log-period carrier (log10(P/10d))^2
     carriers = {
-        "logP": logP,                                # step_52 fitted form
-        "P2": (P / 10.0) ** 2,                       # derived form ∝ rho^-1
-        "logP2": logP ** 2,                          # prior quadratic alt
+        "logP": np.where(cep_mask, logP_centered, 0.0),
+        "P2": np.where(cep_mask, (P / 10.0) ** 2, 0.0),
+        "logP2": np.where(cep_mask, logP_centered ** 2, 0.0),
     }
 
     rows = []
@@ -248,15 +264,16 @@ def part_b():
             ))
 
     # implied transport weight lambda_0 for the derived carrier:
-    #   ln q = lambda_0 X rho_T/<rho> = lambda_0 X [rho_T/(rho_sun Q^2)] (P/10)^2 * (100/100)
-    # with carrier (P/10)^2 the fitted kappa_P2 satisfies
-    #   kappa_P2 = (b/ln10) lambda_0 [rho_T/(rho_sun Q^2)] * 100
-    pref = (RHO_T / (RHO_SUN * Q_PULS ** 2)) * 100.0
+    #   ln q = lambda_0 X rho_T/<rho> = lambda_0 X [rho_T/rho_env(10d)] * (P/10 d)^2
+    # With carrier (P/10 d)^2, the fitted kappa_P2 satisfies:
+    #   |kappa_P2| = (|b|/ln10) * lambda_0 * [rho_T / rho_env(10d)]
+    # where rho_env(10d) = rho_sun * (Q/10d)^2.
+    pref = RHO_T / (RHO_SUN * (Q_PULS / 10.0) ** 2)
     for r in rows:
         for k in list(r):
             if k.startswith("kappa_P2") and k.endswith("_6"):
                 r["implied_lambda0"] = float(
-                    r[k] * math.log(10.0) / (B_WESENHEIT * pref)
+                    abs(r[k]) * math.log(10.0) / (abs(B_WESENHEIT) * pref)
                 )
     return rows
 
@@ -307,16 +324,22 @@ def part_c_and_d(pa, pb):
         kappa_fit_abs = abs(float(p2_alone_row["kappa_P2_6"]))
         kappa_fit_err = float(p2_alone_row["kappa_P2_6_err"])
     else:
-        kappa_fit_abs = 1190696.0941992064
-        kappa_fit_err = 479518.49196748843
+        kappa_fit_abs = 11906.960941992064
+        kappa_fit_err = 4795.184919674884
 
-    rho_T_from_cepheids = (kappa_fit_abs / gamma_w) * rho_env_10d
-    rho_T_from_cepheids_err = (kappa_fit_err / gamma_w) * rho_env_10d
+    # Constrained product lambda_0 * rho_T from the fitted P^2 carrier:
+    lambda0_rho_T_product = (kappa_fit_abs / gamma_w) * rho_env_10d
+    lambda0_rho_T_product_err = (kappa_fit_err / gamma_w) * rho_env_10d
 
-    # Implied lambda_0 across the GNSS [8, 20, 70] g/cm^3 systematic band:
-    lambda0_at_rhoT_8 = float(kappa_fit_abs / (gamma_w * (8.0 / rho_env_10d)))
-    lambda0_at_rhoT_20 = float(kappa_fit_abs / (gamma_w * (20.0 / rho_env_10d)))
-    lambda0_at_rhoT_70 = float(kappa_fit_abs / (gamma_w * (70.0 / rho_env_10d)))
+    # Conditional inversions:
+    # 1. At fixed unit transport lambda_0 = 1.0:
+    rho_T_from_cepheids = lambda0_rho_T_product / lambda0_unit_transport_benchmark
+    rho_T_from_cepheids_err = lambda0_rho_T_product_err / lambda0_unit_transport_benchmark
+
+    # 2. Implied lambda_0 across the GNSS [8, 20, 70] g/cm^3 systematic band:
+    lambda0_at_rhoT_8 = float(lambda0_rho_T_product / 8.0)
+    lambda0_at_rhoT_20 = float(lambda0_rho_T_product / 20.0)
+    lambda0_at_rhoT_70 = float(lambda0_rho_T_product / 70.0)
 
     return {
         "part_C_scale_separation_and_indicator_hierarchy": {
@@ -351,6 +374,8 @@ def part_c_and_d(pa, pb):
             "kappa_P2_pred_at_lambda1_rhoT20_mag": kappa_P2_pred_at_lambda1,
             "kappa_P2_fitted_abs_mag": kappa_fit_abs,
             "kappa_P2_fitted_err_mag": kappa_fit_err,
+            "lambda0_rho_T_product_g_cm3": lambda0_rho_T_product,
+            "lambda0_rho_T_product_err_g_cm3": lambda0_rho_T_product_err,
             "rho_T_inferred_from_SH0ES_Cepheids_at_lambda1_g_cm3": rho_T_from_cepheids,
             "rho_T_inferred_from_SH0ES_Cepheids_err_g_cm3": rho_T_from_cepheids_err,
             "rho_T_GNSS_25yr_g_cm3": 20.0,
@@ -365,6 +390,64 @@ def part_c_and_d(pa, pb):
     }
 
 
+def part_b_eiv():
+    """Exact full-covariance 3,490-row SH0ES EIV marginalization over latent
+    host velocity dispersions for the competing period carriers (logP, P2, logP2).
+    """
+    from scripts.steps.step_34_full_ladder_likelihood import FullLadderLikelihood
+    from scripts.utils.sigma_eiv import fit_ladder_joint_eiv
+
+    fl = FullLadderLikelihood()
+    L, y, C, q, y_source = fl.load_sh0es_data()
+    host_sigma, host_screening = fl.load_host_metadata()
+    sigma_ref = fl.calculate_effective_sigma_ref()
+
+    b_idx = np.where(q == "bW")[0][0]
+    z_idx = np.where(q == "ZW")[0][0]
+    logP_centered = L[:, b_idx]
+    cep_mask = np.abs(logP_centered) > 0
+    logP_true = np.where(cep_mask, logP_centered + 1.0, 0.0)
+    z_term = L[:, z_idx]
+    P = np.where(cep_mask, 10.0 ** logP_true, 0.0)
+
+    carriers = {
+        "logP": np.where(cep_mask, logP_centered, 0.0),
+        "P2": np.where(cep_mask, (P / 10.0) ** 2, 0.0),
+        "logP2": np.where(cep_mask, logP_centered ** 2, 0.0),
+    }
+
+    pref = RHO_T / (RHO_SUN * (Q_PULS / 10.0) ** 2)
+    rows = []
+    for aconv in ("anchor_screened_physical", "anchor_reference_zero"):
+        for cname, carr in carriers.items():
+            r_alone = fit_ladder_joint_eiv(
+                L, y, C, q, y_source, carr, z_term,
+                host_sigma, host_screening, sigma_ref, BASE_DIR,
+                anchor_convention=aconv, n_mc=12000, seed=10362, fit_z=False,
+            )
+            r_alone["carrier"] = cname
+            r_alone["model"] = f"{cname}_alone"
+            if cname == "P2":
+                r_alone["implied_lambda0"] = float(
+                    abs(r_alone["kappaP_eiv"]) * math.log(10.0) / (abs(B_WESENHEIT) * pref)
+                )
+            rows.append(r_alone)
+
+            r_joint = fit_ladder_joint_eiv(
+                L, y, C, q, y_source, carr, z_term,
+                host_sigma, host_screening, sigma_ref, BASE_DIR,
+                anchor_convention=aconv, n_mc=12000, seed=10362, fit_z=True,
+            )
+            r_joint["carrier"] = cname
+            r_joint["model"] = f"{cname}_plus_kappaZ"
+            if cname == "P2":
+                r_joint["implied_lambda0"] = float(
+                    abs(r_joint["kappaP_eiv"]) * math.log(10.0) / (abs(B_WESENHEIT) * pref)
+                )
+            rows.append(r_joint)
+    return rows
+
+
 def main():
     df52 = pd.read_csv(STEP52_CSV)
     pa = part_a(df52)
@@ -375,6 +458,13 @@ def main():
         pb = {"error": str(exc)}
         pb_status = f"failed: {exc}"
 
+    try:
+        pb_eiv = part_b_eiv()
+        pb_eiv_status = "ok"
+    except Exception as exc:  # pragma: no cover
+        pb_eiv = {"error": str(exc)}
+        pb_eiv_status = f"failed: {exc}"
+
     cd = part_c_and_d(pa, pb if isinstance(pb, list) else [])
 
     out = {
@@ -382,6 +472,8 @@ def main():
         "part_A_inversion": pa,
         "part_B_carrier_discrimination": pb,
         "part_B_status": pb_status,
+        "part_B_eiv_carrier_discrimination": pb_eiv,
+        "part_B_eiv_status": pb_eiv_status,
         **cd,
         "adopted_inputs": {
             "Q_pulsation_d": Q_PULS,

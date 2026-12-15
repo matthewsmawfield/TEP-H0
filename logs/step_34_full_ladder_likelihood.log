@@ -1,13 +1,13 @@
-[22:29:07] [INFO] Loading SH0ES Data...
-[22:29:07] [INFO] Design matrix shape: (3490, 46)
-[22:29:08] [INFO] Data vector length: 3490
-[22:29:08] [INFO] Covariance matrix shape: (3490, 3490)
-[22:29:08] [INFO] Number of parameters: 46
-[22:29:08] [INFO] Loading Host Metadata...
-[22:29:08] [INFO] Loaded 42 hosts
-[22:29:08] [INFO] Mapped M1337 -> Mrk1337
-[22:29:08] [INFO] Mapped N105A -> N105
-[22:29:08] [INFO] Mapped N976A -> N976
-[22:29:08] [INFO] Created 122 name mappings
-[22:29:08] [INFO] Calculating Effective Calibrator Sigma...
-[22:29:08] [SUCCESS] Anchor active-response scale: 30.51 km/s
+[10:32:31] [INFO] Loading SH0ES Data...
+[10:32:31] [INFO] Design matrix shape: (3490, 46)
+[10:32:31] [INFO] Data vector length: 3490
+[10:32:31] [INFO] Covariance matrix shape: (3490, 3490)
+[10:32:31] [INFO] Number of parameters: 46
+[10:32:31] [INFO] Loading Host Metadata...
+[10:32:31] [INFO] Loaded 42 hosts
+[10:32:31] [INFO] Mapped M1337 -> Mrk1337
+[10:32:31] [INFO] Mapped N105A -> N105
+[10:32:31] [INFO] Mapped N976A -> N976
+[10:32:31] [INFO] Created 122 name mappings
+[10:32:31] [INFO] Calculating Effective Calibrator Sigma...
+[10:32:31] [SUCCESS] Anchor active-response scale: 26.36 km/s

@@ -2,7 +2,7 @@ import re
 from pathlib import Path
 
 files_to_sync = [
-    "manuscripts/E11-TEP-H0-v0.12-KingstonUponHull.md",
+    "manuscripts/E11-TEP-H0-v0.13-KingstonUponHull.md",
     "site/components/4_results.html",
     "site/components/5_discussion.html",
     "site/components/6_conclusion.html",
