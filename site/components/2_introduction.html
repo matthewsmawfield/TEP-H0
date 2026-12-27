@@ -2,108 +2,108 @@
 
 <h3>1.1 The Hubble Tension and Distance Ladder Systematics</h3>
 <p>
-    The discrepancy between the local expansion rate of the Universe measured via the classical distance ladder and the value inferred from early-universe cosmological observations has emerged as one of the most pressing foundational problems in modern physics. The SH0ES collaboration reports a local Hubble constant of $H_0 = 73.04 \pm 1.04\ {\rm km\,s^{-1}\,Mpc^{-1}}$ using Cepheid-calibrated Type Ia supernovae (Riess et al. 2022; hereafter R22), whereas cosmic microwave background (CMB) measurements by the Planck satellite under flat $\Lambda$CDM establish $H_0 = 67.4 \pm 0.5\ {\rm km\,s^{-1}\,Mpc^{-1}}$ (Planck Collaboration VI 2020). This exceeds $5\sigma$ in statistical significance, resisting resolution through conventional astrophysical systematics, photometric crowding, or standard cosmological parameters.
+ The discrepancy between the local expansion rate of the Universe measured via the classical distance ladder and the value inferred from early-universe cosmological observations has emerged as one of the most pressing foundational problems in modern physics. The SH0ES collaboration reports a local Hubble constant of $H_0 = 73.04 \pm 1.04\ {\rm km\,s^{-1}\,Mpc^{-1}}$ using Cepheid-calibrated Type Ia supernovae (Riess et al. 2022; hereafter R22), whereas cosmic microwave background (CMB) measurements by the Planck satellite under flat $\Lambda$CDM establish $H_0 = 67.4 \pm 0.5\ {\rm km\,s^{-1}\,Mpc^{-1}}$ (Planck Collaboration VI 2020). This exceeds $5\sigma$ in statistical significance, resisting resolution through conventional astrophysical systematics, photometric crowding, or standard cosmological parameters.
 </p>
 
 <p>
-    The standard distance ladder relies on the assumption that stellar standard candles calibrated in nearby anchor galaxies (the Milky Way, Large Magellanic Cloud, Small Magellanic Cloud, and NGC 4258) behave identically in distant host galaxies. However, the anchor galaxies possess predominantly shallow gravitational potential wells, whereas the SN Ia host galaxies sample substantially deeper galactic potential wells. If stellar pulsation clocks respond dynamically to the local gravitational potential, an environmental gradient between calibrators and hosts will introduce a systematic bias into the inferred distance scale.
+ The standard distance ladder relies on the assumption that stellar standard candles calibrated in nearby anchor galaxies (the Milky Way, Large Magellanic Cloud, Small Magellanic Cloud, and NGC 4258) behave identically in distant host galaxies. However, the anchor galaxies possess predominantly shallow gravitational potential wells, whereas the SN Ia host galaxies sample substantially deeper galactic potential wells. If stellar pulsation clocks respond dynamically to the local gravitational potential, an environmental gradient between calibrators and hosts will introduce a systematic bias into the inferred distance scale.
 </p>
 
 <h3>1.2 The Temporal Equivalence Principle</h3>
 <p>
-    The physical intuition is direct. Classical Cepheids are dynamical acoustic clocks: their pulsation periods tick in local proper time, set by the mean density of the pulsation envelope. If an SN Ia host galaxy samples a deeper temporal environment than the nearby anchor galaxies used to calibrate the Period&ndash;Luminosity relation, its Cepheid pulsation response is shifted. Read through a universal Leavitt law, the shifted periods mimic a fainter intrinsic luminosity, so the host distance is underestimated and the local Hubble constant is inflated. The covariant framework below supplies the mechanism that generates and propagates this environmental clock offset.
+ The physical intuition is direct. Classical Cepheids are dynamical acoustic clocks: their pulsation periods tick in local proper time, set by the mean density of the pulsation envelope. If an SN Ia host galaxy samples a deeper temporal environment than the nearby anchor galaxies used to calibrate the Period&ndash;Luminosity relation, its Cepheid pulsation response is shifted. Read through a universal Leavitt law, the shifted periods mimic a fainter intrinsic luminosity, so the host distance is underestimated and the local Hubble constant is inflated. The covariant framework below supplies the mechanism that generates and propagates this environmental clock offset.
 </p>
 
 <p>
-    The Temporal Equivalence Principle (TEP) provides a covariant scalar-tensor framework that elevates proper time from a fixed background coordinate parameter to a dynamical physical field. The canonical scalar comparison baseline is formulated on a two-metric spacetime:
-</p>
-
-<div class="equation">
-    \begin{equation}
-    S = \int d^4x\sqrt{-g}\left[\frac{M_{\rm Pl}^2}{2}R - \frac{1}{2}(\nabla\phi)^2 - V(\phi)\right] + S_m[\tilde g_{\mu\nu}, \Psi_m] ,
-    \end{equation}
-</div>
-
-<p>
-    where gravity is governed by the metric $g_{\mu\nu}$, while all non-gravitational matter fields, atomic transitions, and stellar clocks couple universally to the canonical causal matter metric $\tilde g_{\mu\nu} = -A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu + A_{\rm loc}^{-2}(u_{\rm grav}(\mathbf x))A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu} + B_{\rm eff}(u_{\rm grav},\xi_{\rm grav})\bigl[\nabla_\mu\phi\nabla_\nu\phi-(U\cdot\nabla\phi)^2U_\mu U_\nu\bigr]$ ($U_\mu\equiv-\nabla_\mu\theta/\sqrt{-(\nabla\theta)^2}$, $\Pi_{\mu\nu}=g_{\mu\nu}+U_\mu U_\nu$, written in conformal–disformal shorthand as $\tilde g_{\mu\nu} = A^2(\phi)g_{\mu\nu} + B(\phi)\nabla_\mu\phi\nabla_\nu\phi$; Smawfield 2025, Paper 0, §2.2, Step 86). The operative weak-field screening realization replaces the canonical scalar term by the two-branch chronometric kinetic sector $\Lambda_T^4\mathcal{P}(\xi) = \Lambda_T^4(\varepsilon_{\rm reg}\xi + \frac{2k}{3}\xi^{3/2} + \xi^2)$ with derived cosmic-drift scale $\Lambda_T = \sqrt{M_{\rm Pl}H_{\rm drift}/c} = 1.91\text{ meV}$ and $k\simeq16$ (Paper 0, §2.2); the canonical form displayed is a comparison baseline — the physical branch carries no canonical small-$|X|$ term. In gravitational bound states, the conformal factor satisfies $A(\phi) &lt; 1$, slowing the rate of proper time relative to cosmic background time.
-</p>
-
-<p>
-    The absolute matter-clock rate relative to cosmic time is defined as
+ The Temporal Equivalence Principle (TEP) provides a covariant scalar-tensor framework that elevates proper time from a fixed background coordinate parameter to a dynamical physical field. The canonical scalar comparison baseline is formulated on a two-metric spacetime:
 </p>
 
 <div class="equation">
-    \begin{equation}
-    r_j \equiv \frac{(d\tilde\tau/dt)_j}{(d\tilde\tau/dt)_{\rm cosmic}} .
-    \end{equation}
+ \begin{equation}
+ S = \int d^4x\sqrt{-g}\left[\frac{M_{\rm Pl}^2}{2}R - \frac{1}{2}(\nabla\phi)^2 - V(\phi)\right] + S_m[\tilde g_{\mu\nu}, \Psi_m] ,
+ \end{equation}
 </div>
 
 <p>
-    Throughout the TEP framework, the physical rate ordering across galactic environments is strictly bounded:
+ where gravity is governed by the metric $g_{\mu\nu}$, while all non-gravitational matter fields, atomic transitions, and stellar clocks couple universally to the canonical causal matter metric $\tilde g_{\mu\nu} = -A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu + A_{\rm loc}^{-2}(u_{\rm grav}(\mathbf x))A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu} + B_{\rm eff}(u_{\rm grav},\xi_{\rm grav})\bigl[\nabla_\mu\phi\nabla_\nu\phi-(U\cdot\nabla\phi)^2U_\mu U_\nu\bigr]$ ($U_\mu\equiv-\nabla_\mu\theta/\sqrt{-(\nabla\theta)^2}$, $\Pi_{\mu\nu}=g_{\mu\nu}+U_\mu U_\nu$, written in conformal–disformal shorthand as $\tilde g_{\mu\nu} = A^2(\phi)g_{\mu\nu} + B(\phi)\nabla_\mu\phi\nabla_\nu\phi$; Smawfield 2025, Paper 0, §2.2, Step 86). The operative weak-field screening realization replaces the canonical scalar term by the two-branch chronometric kinetic sector $\Lambda_T^4\mathcal{P}(\xi) = \Lambda_T^4(\varepsilon_{\rm reg}\xi + \frac{2k}{3}\xi^{3/2} + \xi^2)$ with derived cosmic-drift scale $\Lambda_T = \sqrt{M_{\rm Pl}H_{\rm drift}/c} = 1.91\text{ meV}$ and $k\simeq16.03$ (Paper 0, §2.2); the canonical form displayed is a comparison baseline — the physical branch carries no canonical small-$|X|$ term. In gravitational bound states, the conformal factor satisfies $A(\phi) &lt; 1$, slowing the rate of proper time relative to cosmic background time.
+</p>
+
+<p>
+ The absolute matter-clock rate relative to cosmic time is defined as
 </p>
 
 <div class="equation">
-    \begin{equation}
-    0 &lt; r_{\rm core} &lt; r_{\rm disk} &lt; r_{\rm cosmic} \equiv 1 .
-    \label{eq:rate_hierarchy}
-    \end{equation}
+ \begin{equation}
+ r_j \equiv \frac{(d\tilde\tau/dt)_j}{(d\tilde\tau/dt)_{\rm cosmic}} .
+ \end{equation}
 </div>
 
 <p>
-    Within matter-hosted environments the ordering is monotone — clocks in active-shear galactic disks are simply less slowed than clocks in dense nuclear cores — while the unsourced void sector may exceed the ambient only within the bounded spatial contrast established by the eternal-slice construction (Paper 0 &sect;8). Environmental screening $S(\rho)$ suppresses the observable scalar-charge sector in high-density regimes while preserving dynamical time-rate variations on galactic and cosmological scales. Microscopically this follows from the chronometric kinetic completion $\Lambda_T^4\mathcal{P}(\xi) - V(\phi) = \Lambda_T^4(\varepsilon_{\rm reg}\xi + \frac{2k}{3}\xi^{3/2} + \xi^2) - V(\phi)$, $k\simeq16$, of the universal action (Paper 0 §2.2, v0.19): where the ambient clock-rate landscape is already steep, the field is kinematically stiff, so the observable Temporal Shear — the slope of that landscape, which Einstein-frame analyses parameterize as a fifth force — is pinned rather than newly carved (the $k_{\rm rec} \geq 4$ recovery steepness of constraint F4 is a consistency check on the derived response, realized by the hierarchical $s^4$ deep-interior asymptote). The field amplitude $A(\phi)$ continues to vary inside screened matter, preserving the clock-rate channel: what is pinned is the gradient, not the field amplitude. The quartic self-interaction $V = \lambda\phi^4/4$ is the matter-hosting weak-field amplitude-sector branch of the unified potential (Paper 0 §2), whose radial ODE closure $\nabla^2\phi = V_{,\phi} + \rho_* A_{,\phi}$ yields $m_{\rm eff} \propto \rho^{1/3}$; the disk-acceleration suppression factor $S_{\rm local}(\xi_{\rm disk})$ used in this paper is the direct zero-parameter projection of the kinetic invariant $\xi_{\rm disk} = g_{\rm disk}^2/(2g_t^2)$ onto each Cepheid host galaxy's vertical disk gravity $g_{\rm disk} = 4\pi G\rho_* z_d$, not an independent chameleon potential or free density parameter.
+ Throughout the TEP framework, the physical rate ordering across galactic environments is strictly bounded:
+</p>
+
+<div class="equation">
+ \begin{equation}
+ 0 &lt; r_{\rm core} &lt; r_{\rm disk} &lt; r_{\rm cosmic} \equiv 1 .
+ \label{eq:rate_hierarchy}
+ \end{equation}
+</div>
+
+<p>
+ Within matter-hosted environments the ordering is monotone — clocks in active-shear galactic disks are simply less slowed than clocks in dense nuclear cores — while the unsourced void sector may exceed the ambient only within the bounded spatial contrast established by the eternal-slice construction (Paper 0 &sect;8). Environmental screening $S(\rho)$ suppresses the observable scalar-charge sector in high-density regimes while preserving dynamical time-rate variations on galactic and cosmological scales. Microscopically this follows from the chronometric kinetic completion $\Lambda_T^4\mathcal{P}(\xi) - V(\phi) = \Lambda_T^4(\varepsilon_{\rm reg}\xi + \frac{2k}{3}\xi^{3/2} + \xi^2) - V(\phi)$, $k\simeq16.03$, of the universal action (Paper 0 §2.2): where the ambient clock-rate landscape is already steep, the field is kinematically stiff, so the observable Temporal Shear — the slope of that landscape, which Einstein-frame analyses parameterize as a fifth force — is pinned rather than newly carved (the $k_{\rm rec} \geq 4$ recovery steepness of constraint F4 is a consistency check on the derived response, realized by the hierarchical $s^4$ deep-interior asymptote). The field amplitude $A(\phi)$ continues to vary inside screened matter, preserving the clock-rate channel: what is pinned is the gradient, not the field amplitude. The quartic self-interaction $V = \lambda\phi^4/4$ is the matter-hosting weak-field amplitude-sector branch of the unified potential (Paper 0 §2), whose radial ODE closure $\nabla^2\phi = V_{,\phi} + \rho_* A_{,\phi}$ yields $m_{\rm eff} \propto \rho^{1/3}$; the disk-acceleration suppression factor $S_{\rm local}(\xi_{\rm disk})$ used in this paper is the direct zero-parameter projection of the kinetic invariant $\xi_{\rm disk} = g_{\rm disk}^2/(2g_t^2)$ onto each Cepheid host galaxy's vertical disk gravity $g_{\rm disk} = 4\pi G\rho_* z_d$, not an independent chameleon potential or free density parameter.
 </p>
 
 <table class="data-table">
-    <caption><strong>Table 1.</strong> Absolute and relative clock-rate hierarchies in the TEP framework.</caption>
-    <thead>
-        <tr><th>Regime</th><th>Absolute Rate</th><th>Physical Interpretation</th></tr>
-    </thead>
-    <tbody>
-        <tr><td>Cosmic background</td><td>$r_{\rm cosmic} = 1$</td><td>Unscreened cosmological reference</td></tr>
-        <tr><td>Galactic disk</td><td>$0 &lt; r_{\rm disk} &lt; 1$</td><td>Moderate potential depth; active scalar shear</td></tr>
-        <tr><td>Galactic core</td><td>$0 &lt; r_{\rm core} &lt; r_{\rm disk}$</td><td>Deep potential depth; strongly screened</td></tr>
-    </tbody>
+ <caption><strong>Table 1.</strong> Absolute and relative clock-rate hierarchies in the TEP framework.</caption>
+ <thead>
+ <tr><th>Regime</th><th>Absolute Rate</th><th>Physical Interpretation</th></tr>
+ </thead>
+ <tbody>
+ <tr><td>Cosmic background</td><td>$r_{\rm cosmic} = 1$</td><td>Unscreened cosmological reference</td></tr>
+ <tr><td>Galactic disk</td><td>$0 &lt; r_{\rm disk} &lt; 1$</td><td>Moderate potential depth; active scalar shear</td></tr>
+ <tr><td>Galactic core</td><td>$0 &lt; r_{\rm core} &lt; r_{\rm disk}$</td><td>Deep potential depth; strongly screened</td></tr>
+ </tbody>
 </table>
 
 <h3>1.3 Stellar Pulsation Physics and the Observing Chain</h3>
 <p>
-    Classical Cepheid variables are dynamical pulsation clocks whose pulsation periods $P_{\rm local}$ are governed by hydrodynamic acoustic transit times across the stellar envelope in local matter-frame proper time. When observed in the heliocentric telescope frame and corrected for the systemic redshift $z_{\rm spec}$ of the host galaxy, the inferred rest-frame period is:
+ Classical Cepheid variables are dynamical pulsation clocks whose pulsation periods $P_{\rm local}$ are governed by hydrodynamic acoustic transit times across the stellar envelope in local matter-frame proper time. When observed in the heliocentric telescope frame and corrected for the systemic redshift $z_{\rm spec}$ of the host galaxy, the inferred rest-frame period is:
 </p>
 
 <div class="equation">
-    \begin{equation}
-    P_{\rm rest}^{\rm inf} = \frac{P_{\rm obs}}{1 + z_{\rm spec}} = P_{\rm local}\cdot q_i ,
-    \qquad
-    q_i \equiv \frac{r_{\rm spec,i}}{r_{\rm Cep,i}} .
-    \label{eq:intro_period_ratio}
-    \end{equation}
+ \begin{equation}
+ P_{\rm rest}^{\rm inf} = \frac{P_{\rm obs}}{1 + z_{\rm spec}} = P_{\rm local}\cdot q_i ,
+ \qquad
+ q_i \equiv \frac{r_{\rm spec,i}}{r_{\rm Cep,i}} .
+ \label{eq:intro_period_ratio}
+ \end{equation}
 </div>
 
 <p>
-    Under the TEP core&ndash;disk tracer closure the observing-chain ratio $q_i = r_{\rm spec}/r_{\rm Cep}$ supplies a bounded bare-clock contribution, while the dominant observed response is carried by the amplitude-sector response of the pulsation envelope — a mechanical inverse-density transport $\delta\ln P_{\rm amp} = -\lambda_0\,X_i\,\rho_T/\bar\rho(P)$ that converts the order-$10^{-7}$ environmental field increment into a magnitude-level period shift (§3.8, Appendix C.3). Because the fundamental-mode Cepheid mean density scales as $\bar\rho(P) = \rho_\odot(Q/P)^2$, this stellar-structure relation predicts an environment-coupled period-quadratic carrier $X_i\cdot(P/10\,{\rm d})^2$ (with $\rho_T/\bar\rho(10\,{\rm d}) = 8.45\times 10^5$ at $\rho_T = 20\ {\rm g\,cm^{-3}}$ and the unit-transport benchmark $\lambda_0 = 1$, with bare coupling $|\beta_A| = 1$ fixed independently by Paper 0; Step 62), which operates within the 41 host and anchor period distributions as the primary matrix-level discriminant of the clock bias, immune to latent-modulus absorption and separating the pulsation-envelope response from host-metallicity confounding. Through the Leavitt Period&ndash;Luminosity law ($M_W = \alpha + \beta \log P$), this period response alters the inferred host distance modulus by $\Delta \mu_i = \kappa_{\rm Cep} X_i$, where $X_i$ is the environmental potential coordinate.
+ Under the TEP core&ndash;disk tracer closure the observing-chain ratio $q_i = r_{\rm spec}/r_{\rm Cep}$ supplies a bounded bare-clock contribution, while the dominant observed response is carried by the amplitude-sector response of the pulsation envelope — a mechanical inverse-density transport $\delta\ln P_{\rm amp} = -\lambda_0\,X_i\,\rho_T/\bar\rho(P)$ that converts the order-$10^{-7}$ environmental field increment into a magnitude-level period shift (§3.8, Appendix C.3). Because the fundamental-mode Cepheid mean density scales as $\bar\rho(P) = \rho_\odot(Q/P)^2$, this stellar-structure relation predicts an environment-coupled period-quadratic carrier $X_i\cdot(P/10\,{\rm d})^2$ (with $\rho_T/\bar\rho(10\,{\rm d}) = 8.45\times 10^5$ at $\rho_T = 20\ {\rm g\,cm^{-3}}$ and the unit-transport benchmark $\lambda_0 = 1$, with bare coupling $|\beta_A| = 1$ fixed independently by Paper 0; Step 62), which operates within the 41 host and anchor period distributions as the primary matrix-level discriminant of the clock bias, immune to latent-modulus absorption and separating the pulsation-envelope response from host-metallicity confounding. Through the Leavitt Period&ndash;Luminosity law ($M_W = \alpha + \beta \log P$), this period response alters the inferred host distance modulus by $\Delta \mu_i = \kappa_{\rm Cep} X_i$, where $X_i$ is the environmental potential coordinate.
 </p>
 
 <h3>1.4 Scope and Structure of this Study</h3>
 <p>
-    This paper presents a comprehensive empirical test of the TEP framework across multiple independent observational tiers using public astronomical data:
+ This paper presents a comprehensive empirical test of the TEP framework across multiple independent observational tiers using public astronomical data:
 </p>
 
 <p>
-    1. Single-galaxy differential tests in M31 and the LMC, isolating the potential-clock coupling free from host-to-host peculiar velocity uncertainties.
+ 1. Single-galaxy differential tests in M31 and the LMC, isolating the potential-clock coupling free from host-to-host peculiar velocity uncertainties.
 </p>
 
 <p>
-    2. Homogeneous, exact-identifier inner-potential reconstruction for all 37 distinct R22 SN Ia host galaxies from fully provenanced stellar-absorption dispersions and calibrated H&nbsp;I linewidth proxies, with continuous screening.
+ 2. Homogeneous, exact-identifier inner-potential reconstruction for all 37 distinct R22 SN Ia host galaxies from fully provenanced stellar-absorption dispersions and calibrated H&nbsp;I linewidth proxies, with continuous screening.
 </p>
 
 <p>
-    3. Generative endpoint likelihood evaluation across flow-velocity models and peculiar velocity dispersions.
+ 3. Generative endpoint likelihood evaluation across flow-velocity models and peculiar velocity dispersions.
 </p>
 
 <p>
-    4. Mathematical resolution of the latent-modulus parameter absorption in standard distance-ladder design matrices using the TEP-native generative ladder and the within-host period-quadratic discriminant $X_i\cdot(P/10\,{\rm d})^2$ derived from the Cepheid period&ndash;mean-density relation.
+ 4. Mathematical resolution of the latent-modulus parameter absorption in standard distance-ladder design matrices using the TEP-native generative ladder and the within-host period-quadratic discriminant $X_i\cdot(P/10\,{\rm d})^2$ derived from the Cepheid period&ndash;mean-density relation.
 </p>
 
 <p>
-    5. Complete computational reproducibility: the resolution of the design matrix degeneracy and the full-ladder generative likelihoods are accompanied by an open-source, end-to-end Python pipeline, ensuring transparent verification of all statistical claims.
+ 5. Complete computational reproducibility: the resolution of the design matrix degeneracy and the full-ladder generative likelihoods are accompanied by an open-source, end-to-end Python pipeline, ensuring transparent verification of all statistical claims.
 </p>

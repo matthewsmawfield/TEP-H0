@@ -1,575 +1,570 @@
 <h2>Appendix C: Cepheid Period Transport and the Distance-Ladder Bias</h2>
 
 <p>
-    This appendix formalizes the restricted Cepheid-channel realization of the
-    TEP endpoint response. The derivation uses only the clock differential
-    between the Cepheid and the spectroscopic tracer within the same host. It
-    does not compare absolute host and calibrator clock rates, and it does not
-    identify the ladder-level coefficient $\kappa_{\rm Cep}$ with the
-    microscopic conformal offset $\Delta\ln A$.
+ This appendix formalizes the restricted Cepheid-channel realization of the
+ TEP endpoint response. The derivation uses only the clock differential
+ between the Cepheid and the spectroscopic tracer within the same host. It
+ does not compare absolute host and calibrator clock rates, and it does not
+ identify the ladder-level coefficient $\kappa_{\rm Cep}$ with the
+ microscopic conformal offset $\Delta\ln A$.
 </p>
 
 <h3>C.1 Observing-Chain Core&ndash;Disk Differential</h3>
 
 <p>
-    Under TEP, the scalar field strictly slows proper time in every
-    gravitational environment: $0 &lt; r &lt; 1$, where
+ Under TEP, the scalar field strictly slows proper time in every
+ gravitational environment: $0 &lt; r &lt; 1$, where
 </p>
 
 <div class="equation">
-    \begin{equation}
-    r_j\equiv
-    \frac{(d\tilde\tau/dt)_j}{(d\tilde\tau/dt)_{\rm cosmic}} .
-    \end{equation}
+ \begin{equation}
+ r_j\equiv
+ \frac{(d\tilde\tau/dt)_j}{(d\tilde\tau/dt)_{\rm cosmic}} .
+ \end{equation}
 </div>
 
 <p>
-    Let $r_{{\rm Cep},i}$ be the rate at the Cepheid location in host $i$, and
-    let $r_{{\rm spec},i}$ be the rate associated with the spectral tracer used
-    to infer that host's systemic redshift. In the proposed core&ndash;disk closure,
-    outer-disk Cepheids occupy a less-slowed active-shear environment while
-    the systemic-redshift tracer — an aperture-weighted composite ranging
-    from integrated disk emission to more central optical apertures —
-    receives greater weight from a deeper, more strongly slowed region. The
-    same-host hierarchy is
+ Let $r_{{\rm Cep},i}$ be the rate at the Cepheid location in host $i$, and
+ let $r_{{\rm spec},i}$ be the rate associated with the spectral tracer used
+ to infer that host's systemic redshift. In the proposed core&ndash;disk closure,
+ outer-disk Cepheids occupy a less-slowed active-shear environment while
+ the systemic-redshift tracer — an aperture-weighted composite ranging
+ from integrated disk emission to more central optical apertures —
+ receives greater weight from a deeper, more strongly slowed region. The
+ same-host hierarchy is
 </p>
 
 <div class="equation">
-    \begin{equation}
-    0 &lt; r_{{\rm spec},i} &lt; r_{{\rm Cep},i} &lt; r_{\rm cosmic} \equiv 1 .
-    \end{equation}
+ \begin{equation}
+ 0 &lt; r_{{\rm spec},i} &lt; r_{{\rm Cep},i} &lt; r_{\rm cosmic} \equiv 1 .
+ \end{equation}
 </div>
 
 <p>
-    This ordering does not assert that an SN host clock runs faster than a
-    Milky Way, LMC, or NGC 4258 clock. No such absolute host&ndash;calibrator ordering
-    is needed. The observable is the differential sampled by two tracers in the
-    same host.
+ This ordering does not assert that an SN host clock runs faster than a
+ Milky Way, LMC, or NGC 4258 clock. No such absolute host&ndash;calibrator ordering
+ is needed. The observable is the differential sampled by two tracers in the
+ same host.
 </p>
 
 <p>
-    Let $P_{{\rm local},i}$ be the Cepheid period in local matter-frame proper
-    time and let $(1+z_{{\rm path},i})$ collect the common propagation redshift
-    between the host and observer. Endpoint clock bookkeeping gives
+ Let $P_{{\rm local},i}$ be the Cepheid period in local matter-frame proper
+ time and let $(1+z_{{\rm path},i})$ collect the common propagation redshift
+ between the host and observer. Endpoint clock bookkeeping gives
 </p>
 
 <div class="equation">
-    \begin{equation}
-    P_{{\rm obs},i}
-      =(1+z_{{\rm path},i})\frac{P_{{\rm local},i}}{r_{{\rm Cep},i}},
-    \qquad
-    1+z_{{\rm spec},i}
-      =\frac{1+z_{{\rm path},i}}{r_{{\rm spec},i}} .
-    \end{equation}
+ \begin{equation}
+ P_{{\rm obs},i}
+ =(1+z_{{\rm path},i})\frac{P_{{\rm local},i}}{r_{{\rm Cep},i}},
+ \qquad
+ 1+z_{{\rm spec},i}
+ =\frac{1+z_{{\rm path},i}}{r_{{\rm spec},i}} .
+ \end{equation}
 </div>
 
 <p>
-    The period entered into the P&ndash;L fit after the standard spectroscopic
-    $(1+z)$ correction is therefore
+ The period entered into the P&ndash;L fit after the standard spectroscopic
+ $(1+z)$ correction is therefore
 </p>
 
 <div class="equation">
-    \begin{equation}
-    P_{{\rm rest},i}^{\rm inf}
-      \equiv\frac{P_{{\rm obs},i}}{1+z_{{\rm spec},i}}
-      =P_{{\rm local},i}\,q_i,
-    \qquad
-    q_i\equiv\frac{r_{{\rm spec},i}}{r_{{\rm Cep},i}} .
-    \label{eq:pipeline_period_ratio}
-    \end{equation}
+ \begin{equation}
+ P_{{\rm rest},i}^{\rm inf}
+ \equiv\frac{P_{{\rm obs},i}}{1+z_{{\rm spec},i}}
+ =P_{{\rm local},i}\,q_i,
+ \qquad
+ q_i\equiv\frac{r_{{\rm spec},i}}{r_{{\rm Cep},i}} .
+ \label{eq:pipeline_period_ratio}
+ \end{equation}
 </div>
 
 <p>
-    If both tracers sample the same TEP rate, $q_i=1$ and the response cancels.
-    In the proposed core&ndash;disk regime, $0 &lt; q_i &lt; 1$, so the inferred rest-frame
-    period is contracted even though both clocks remain slower than cosmic
-    time. The contraction is produced by the observing-chain division, not by
-    an absolute clock acceleration. The metric factor $r_{\rm Cep}$ entering
-    $q_i$ supplies the bare proper-time contribution at the envelope
-    location, while the physical pulsation period also carries the separate
-    amplitude-sector response of the envelope to the ambient field. The geometric factor $q_i$
-    itself supplies only the bounded bare-clock contribution; the dominant
-    observed Cepheid response is the separate amplitude-sector response
-    encoded in $\kappa_{\rm Cep}$ and derived in Section 3.8 and Appendix
-    C.3, which separates the two contributions, bounding the first and
-    identifying the second as the carrier the ladder measures.
+ If both tracers sample the same TEP rate, $q_i=1$ and the response cancels.
+ In the proposed core&ndash;disk regime, $0 &lt; q_i &lt; 1$, so the inferred rest-frame
+ period is contracted even though both clocks remain slower than cosmic
+ time. The contraction is produced by the observing-chain division, not by
+ an absolute clock acceleration. The metric factor $r_{\rm Cep}$ entering
+ $q_i$ supplies the bare proper-time contribution at the envelope
+ location, while the physical pulsation period also carries the separate
+ amplitude-sector response of the envelope to the ambient field. The geometric factor $q_i$
+ itself supplies only the bounded bare-clock contribution; the dominant
+ observed Cepheid response is the separate amplitude-sector response
+ encoded in $\kappa_{\rm Cep}$ and derived in Section 3.8 and Appendix
+ C.3, which separates the two contributions, bounding the first and
+ identifying the second as the carrier the ladder measures.
 </p>
 
 <p>
-    The P&ndash;L zero point is itself calibrated with an anchor ensemble. Let
-    $q_{\rm ref}$ denote the correspondingly weighted pipeline differential for
-    that ensemble. The environmental period residual relevant to applying the
-    calibrated P&ndash;L relation is
+ The P&ndash;L zero point is itself calibrated with an anchor ensemble. Let
+ $q_{\rm ref}$ denote the correspondingly weighted pipeline differential for
+ that ensemble. The environmental period residual relevant to applying the
+ calibrated P&ndash;L relation is
 </p>
 
 <div class="equation">
-    \begin{equation}
-    \delta\ln P_{{\rm rest},i}^{\rm inf}
-      =\ln\!\left(\frac{q_i}{q_{\rm ref}}\right)
-      +\delta\ln P_{{\rm amp},i},
-    \label{eq:calibrated_period_residual}
-    \end{equation}
+ \begin{equation}
+ \delta\ln P_{{\rm rest},i}^{\rm inf}
+ =\ln\!\left(\frac{q_i}{q_{\rm ref}}\right)
+ +\delta\ln P_{{\rm amp},i},
+ \label{eq:calibrated_period_residual}
+ \end{equation}
 </div>
 
 <p>
-    where the first term is the bounded geometric clock-ratio contribution
-    and $\delta\ln P_{{\rm amp},i}$ is the amplitude-sector
-    pulsation-envelope response identified in Appendix C.3, which carries the
-    dominant measured effect. The geometric term alone requires a larger
-    core&ndash;disk differential in the target host than in the calibration
-    ensemble, $q_i &lt; q_{\rm ref}$ — a testable tracer/aperture condition that
-    cannot be inferred merely from the host's total velocity dispersion or
-    from a comparison of absolute host and calibrator clock rates.
+ where the first term is the bounded geometric clock-ratio contribution
+ and $\delta\ln P_{{\rm amp},i}$ is the amplitude-sector
+ pulsation-envelope response identified in Appendix C.3, which carries the
+ dominant measured effect. The geometric term alone requires a larger
+ core&ndash;disk differential in the target host than in the calibration
+ ensemble, $q_i &lt; q_{\rm ref}$ — a testable tracer/aperture condition that
+ cannot be inferred merely from the host's total velocity dispersion or
+ from a comparison of absolute host and calibrator clock rates.
 </p>
 
 <h3>C.2 Period&ndash;Luminosity Inference Bias</h3>
 
 <p>
-    The calibrated Cepheid Wesenheit relation is
+ The calibrated Cepheid Wesenheit relation is
 </p>
 
 <div class="equation">
-    \begin{equation}
-    M_W=a+b\log_{10}P,\qquad b\approx-3.26 .
-    \end{equation}
+ \begin{equation}
+ M_W=a+b\log_{10}P,\qquad b\approx-3.26 .
+ \end{equation}
 </div>
 
 <p>
-    The observer inserts the pipeline-inferred rest-frame period
-    $P_{{\rm rest},i}^{\rm inf}$ into this relation. Relative to the anchor
-    calibration, the inferred-magnitude shift is
+ The observer inserts the pipeline-inferred rest-frame period
+ $P_{{\rm rest},i}^{\rm inf}$ into this relation. Relative to the anchor
+ calibration, the inferred-magnitude shift is
 </p>
 
 <div class="equation">
-    \begin{equation}
-    \delta M_{P,i}
-      =b\,\delta\log_{10}P_{{\rm rest},i}^{\rm inf}
-      =\frac{b}{\ln10}\,\delta\ln P_{{\rm rest},i}^{\rm inf}.
-    \label{eq:pipeline_magnitude_shift}
-    \end{equation}
+ \begin{equation}
+ \delta M_{P,i}
+ =b\,\delta\log_{10}P_{{\rm rest},i}^{\rm inf}
+ =\frac{b}{\ln10}\,\delta\ln P_{{\rm rest},i}^{\rm inf}.
+ \label{eq:pipeline_magnitude_shift}
+ \end{equation}
 </div>
 
 <p>
-    For $b &lt; 0$ and $\delta\ln P_{{\rm rest},i}^{\rm inf} &lt; 0$, the shift
-    $\delta M_{P,i} > 0$: the Cepheid is inferred to be intrinsically dimmer
-    than it would be under the calibration-ensemble pipeline differential. Since $\mu_{\rm obs}=m-M_{\rm inf}$, the conditional
-    Cepheid-channel correction is
+ For $b &lt; 0$ and $\delta\ln P_{{\rm rest},i}^{\rm inf} &lt; 0$, the shift
+ $\delta M_{P,i} > 0$: the Cepheid is inferred to be intrinsically dimmer
+ than it would be under the calibration-ensemble pipeline differential. Since $\mu_{\rm obs}=m-M_{\rm inf}$, the conditional
+ Cepheid-channel correction is
 </p>
 
 <div class="equation">
-    \begin{equation}
-    \mu_{{\rm corr},i}=\mu_{{\rm obs},i}+\delta M_{P,i} .
-    \end{equation}
+ \begin{equation}
+ \mu_{{\rm corr},i}=\mu_{{\rm obs},i}+\delta M_{P,i} .
+ \end{equation}
 </div>
 
 <p>
-    The same equations also expose the falsification condition: if host-specific
-    spectroscopy shows $q_i\simeq q_{\rm ref}$, the geometric aperture term
-    cancels; the amplitude-sector prediction remains independently testable
-    through the period&ndash;environment carrier.
+ The same equations also expose the falsification condition: if host-specific
+ spectroscopy shows $q_i\simeq q_{\rm ref}$, the geometric aperture term
+ cancels; the amplitude-sector prediction remains independently testable
+ through the period&ndash;environment carrier.
 </p>
 
 <h3>C.3 The Ladder-Level Response Coefficient ($\kappa_{\rm Cep}$)</h3>
 
 <p>
-    The ladder-level coefficient decomposes as
-    $\kappa_{\rm Cep} = \Gamma_{\rm PL}\,\lambda_{\rm Cep}$, where
-    $\Gamma_{\rm PL} = -b/\ln 10 \simeq 1.416$ is the Leavitt
-    period-to-magnitude projector fixed by the Wesenheit P&ndash;L slope
-    $b \simeq -3.26$ and $\lambda_{\rm Cep}$ is the composite
-    stellar/amplitude transfer factor carrying the envelope's mechanical
-    response. It is one observable response coefficient, not an independent
-    coupling; Paper 0 §7 explicitly distinguishes this composite
-    ladder-level slope from the dimensionless
-    $\kappa_X = |\beta_A|\,S_X(\mathcal E)\,\Gamma_X$ of its transfer map,
-    and the microscopic reduction of $\lambda_{\rm Cep}$ to that map is the
-    registered Gate-A closure debt.
+ The ladder-level coefficient decomposes as
+ $\kappa_{\rm Cep} = \Gamma_{\rm PL}\,\lambda_{\rm Cep}$, where
+ $\Gamma_{\rm PL} = -b/\ln 10 \simeq 1.416$ is the Leavitt
+ period-to-magnitude projector fixed by the Wesenheit P&ndash;L slope
+ $b \simeq -3.26$ and $\lambda_{\rm Cep}$ is the composite
+ stellar/amplitude transfer factor carrying the envelope's mechanical
+ response. It is one observable response coefficient, not an independent
+ coupling; Paper 0 §7 explicitly distinguishes this composite
+ ladder-level slope from the dimensionless
+ $\kappa_X = |\beta_A|\,S_X(\mathcal E)\,\Gamma_X$ of its transfer map,
+ and the microscopic reduction of $\lambda_{\rm Cep}$ to that map is the
+ registered Gate-A closure debt.
 </p>
 
 <p>
-    The present data do not measure $q_i$ for each spectral aperture, and the
-    geometric term is bounded small by the spectroscopic constraints of
-    Appendix C.3. The restricted Cepheid closure therefore parameterizes the
-    first-order environmental dependence of the dominant amplitude-sector
-    response directly, with
-</p>
-
-<div class="equation">
-    \begin{equation}
-    \delta\ln P_{{\rm amp},i}
-      =-\lambda_{\rm Cep}X_i,
-    \qquad
-    X_i=\frac{S(\mathcal E_i) \sigma_{*,i}^2-U_{\rm ref}}{c^2},
-    \qquad \lambda_{\rm Cep}>0 .
-    \end{equation}
-</div>
-
-<p>
-    Combining this transfer with Equation&nbsp;($\ref{eq:pipeline_magnitude_shift}$)
-    gives
+ The present data do not measure $q_i$ for each spectral aperture, and the
+ geometric term is bounded small by the spectroscopic constraints of
+ Appendix C.3. The restricted Cepheid closure therefore parameterizes the
+ first-order environmental dependence of the dominant amplitude-sector
+ response directly, with
 </p>
 
 <div class="equation">
-    \begin{equation}
-    \mu_{{\rm corr},i}=\mu_{{\rm obs},i}+\kappa_{\rm Cep}X_i,
-    \qquad
-    \kappa_{\rm Cep}\equiv-\frac{b}{\ln10}\lambda_{\rm Cep}>0 .
-    \end{equation}
+ \begin{equation}
+ \delta\ln P_{{\rm amp},i}
+ =-\lambda_{\rm Cep}X_i,
+ \qquad
+ X_i=\frac{S(\mathcal E_i) \sigma_{*,i}^2-U_{\rm ref}}{c^2},
+ \qquad \lambda_{\rm Cep}>0 .
+ \end{equation}
 </div>
 
 <p>
-    The earlier derivation of $0.960\times 10^6\ {\rm mag}$ as a
-    single-rate target &ndash; $0.288\ {\rm mag}$ divided by
-    $X=3\times 10^{-7}$, assigning the whole host potential to one
-    clock &ndash; is superseded: it identified the measured response with the
-    bare metric clock ratio alone. The bound on that geometric sub-term
-    is nevertheless computed explicitly, because it is a required
-    consistency condition of the response-sector identification and
-    because it fixes which sector of the theory the ladder actually
-    measures. The clocks the ladder divides share each galactic
-    potential, so the common metric rate cancels in the nested ratio
-    $q=r_{\rm spec}/r_{\rm Cep}$ of the spectroscopic-aperture rate to
-    the Cepheid rate, compared with the same ratio in the anchor. On a
-    uniform $10^{11}\,M_\odot$, $30\,\mathrm{kpc}$ host with the Cepheid
-    at $8\,\mathrm{kpc}$, against a $10^{10}\,M_\odot$,
-    $4.5\,\mathrm{kpc}$ anchor, that geometric ratio differs by
-    $\Delta\ln q = 2.4\times 10^{-10}$, a bare clock-channel coefficient
-    $\kappa_{\rm nested}=-7.5\times 10^{-4}\ {\rm mag}$ through the
-    Leavitt projector at $X=\sigma_*^2/c^2$ for
-    $200\ {\rm km\,s^{-1}}$. Alternative reference-clock
-    conventions &ndash; the volume-mean light depth or the direct
-    Cepheid-to-Cepheid baseline comparison &ndash; leave
-    $|\kappa_{\rm nested}|$ of order unity at most and of the same sign,
-    opposite to the measured positive response.
+ Combining this transfer with Equation&nbsp;($\ref{eq:pipeline_magnitude_shift}$)
+ gives
+</p>
+
+<div class="equation">
+ \begin{equation}
+ \mu_{{\rm corr},i}=\mu_{{\rm obs},i}+\kappa_{\rm Cep}X_i,
+ \qquad
+ \kappa_{\rm Cep}\equiv-\frac{b}{\ln10}\lambda_{\rm Cep}>0 .
+ \end{equation}
+</div>
+
+<p>
+ The earlier derivation of $0.960\times 10^6\ {\rm mag}$ as a
+ single-rate target &ndash; $0.288\ {\rm mag}$ divided by
+ $X=3\times 10^{-7}$, assigning the whole host potential to one
+ clock &ndash; is superseded: it identified the measured response with the
+ bare metric clock ratio alone. The bound on that geometric sub-term
+ is nevertheless computed explicitly, because it is a required
+ consistency condition of the response-sector identification and
+ because it fixes which sector of the theory the ladder actually
+ measures. The clocks the ladder divides share each galactic
+ potential, so the common metric rate cancels in the nested ratio
+ $q=r_{\rm spec}/r_{\rm Cep}$ of the spectroscopic-aperture rate to
+ the Cepheid rate, compared with the same ratio in the anchor. On a
+ uniform $10^{11}\,M_\odot$, $30\,\mathrm{kpc}$ host with the Cepheid
+ at $8\,\mathrm{kpc}$, against a $10^{10}\,M_\odot$,
+ $4.5\,\mathrm{kpc}$ anchor, that geometric ratio differs by
+ $\Delta\ln q = 2.4\times 10^{-10}$, a bare clock-channel coefficient
+ $\kappa_{\rm nested}=-7.5\times 10^{-4}\ {\rm mag}$ through the
+ Leavitt projector at $X=\sigma_*^2/c^2$ for
+ $200\ {\rm km\,s^{-1}}$. Alternative reference-clock
+ conventions &ndash; the volume-mean light depth or the direct
+ Cepheid-to-Cepheid baseline comparison &ndash; leave
+ $|\kappa_{\rm nested}|$ of order unity at most and of the same sign,
+ opposite to the measured positive response.
 </p>
 
 <p>
-    This is the outcome the mechanism itself requires, not a null
-    result against it. Spectroscopic weak-line equivalent widths cap
-    any literal core&ndash;disk clock-rate differential independently of
-    TEP, so a geometric channel large enough to carry the measured
-    response is already excluded; the calculation confirms that the
-    bare clock ratio lies more than eight orders of magnitude below
-    the empirical $\kappa_{\rm Cep}$ interval and carries the opposite
-    sign, supplying neither the amplitude nor the direction of the
-    observed term. The measured coefficient is thereby identified with
-    the amplitude sector &ndash; precisely the allocation the
-    response-sector decomposition
-    $\kappa_{\rm Cep}=\Gamma_{\rm PL}\,\lambda_{\rm Cep}$ specifies, with
-    the Leavitt projector $\Gamma_{\rm PL}=-b/\ln10\simeq1.416$ fixed by the
-    P&ndash;L slope rather than fitted. What closes the nine-decade gap between the geometric
-    scale and the measured response is not an asserted normalization
-    but a derived and fitted factor: the period&ndash;mean-density relation
-    places the pulsation envelope at
-    $\bar\rho\sim10^{-5}$&ndash;$10^{-4}\ {\rm g\,cm^{-3}}$, so the
-    inverse-density transport factor $\rho_T/\bar\rho\sim10^{5}$&ndash;$10^{6}$
-    converts the order-$10^{-7}$ field increment into the observed
-    magnitude-level response. The amplification is specific to the
-    pulsation mode: $\rho_T/\bar\rho(P)$ is the mechanical response of the
-    pulsation envelope, whose period is set by the mode's dynamical time,
-    and is not a rescaling of the universal conformal coupling — atomic
-    transitions carry no $\bar\rho$-dependent mechanical channel and do not
-    inherit it, so the spectroscopic bound on the bare clock differential
-    derived above is fully compatible with a magnitude-level Cepheid
-    response. The microphysical allocation of the transport factor remains
-    the identified open derivation: the inverse-density form has the
-    structure of a fixed perturbation normalized by the envelope's self
-    gravity — $\propto 1/\bar\rho$ — which is a gradient-type response, and
-    the same low envelope density $\bar\rho \ll \rho_T$ that supplies the
-    amplification leaves that channel unsuppressed by the deep-interior
-    screening which binds Solar-System tests ($S_\Sigma^{(\odot)} \sim
-    10^{-6}$ applies at stellar-core densities, not at
-    $\bar\rho \sim 10^{-5}$&ndash;$10^{-3}\ {\rm g\,cm^{-3}}$). The empirical
-    carrier, its sign, and its normalization are fixed by the data
-    independent of that allocation (Paper 0 registers the same open item as
-    ``$\kappa$ normalization open''). The period-quadratic carrier this
-    produces is the structure resolved at $2.3$&ndash;$2.8\sigma$ in the
-    within-host channel, constraining the amplitude-sector product
-    $\lambda_0 \rho_T = 0.226 \pm 0.084\ {\rm g\,cm^{-3}}$ ($\lambda_0\simeq0.0103$&ndash;$0.0129$ at $\rho_T = 20\ {\rm g\,cm^{-3}}$; Section 3.8). The same
-    physical object that bounds the geometric term thus supplies the
-    amplification: the pulsation period is the clock, and its
-    density-weighted coupling to the ambient field is the measured
-    response.
+ This is the outcome the mechanism itself requires, not a null
+ result against it. Spectroscopic weak-line equivalent widths cap
+ any literal core&ndash;disk clock-rate differential independently of
+ TEP, so a geometric channel large enough to carry the measured
+ response is already excluded; the calculation confirms that the
+ bare clock ratio lies more than eight orders of magnitude below
+ the empirical $\kappa_{\rm Cep}$ interval and carries the opposite
+ sign, supplying neither the amplitude nor the direction of the
+ observed term. The measured coefficient is thereby identified with
+ the amplitude sector &ndash; precisely the allocation the
+ response-sector decomposition
+ $\kappa_{\rm Cep}=\Gamma_{\rm PL}\,\lambda_{\rm Cep}$ specifies, with
+ the Leavitt projector $\Gamma_{\rm PL}=-b/\ln10\simeq1.416$ fixed by the
+ P&ndash;L slope rather than fitted. What closes the nine-decade gap between the geometric
+ scale and the measured response is not an asserted normalization
+ but a derived and fitted factor: the period&ndash;mean-density relation
+ places the pulsation envelope at
+ $\bar\rho\sim10^{-5}$&ndash;$10^{-4}\ {\rm g\,cm^{-3}}$, so the
+ inverse-density transport factor $\rho_T/\bar\rho\sim10^{5}$&ndash;$10^{6}$
+ converts the order-$10^{-7}$ field increment into the observed
+ magnitude-level response. The amplification is specific to the
+ pulsation mode: $\rho_T/\bar\rho(P)$ is the mechanical response of the
+ pulsation envelope, whose period is set by the mode's dynamical time,
+ and is not a rescaling of the universal conformal coupling — atomic
+ transitions carry no $\bar\rho$-dependent mechanical channel and do not
+ inherit it, so the spectroscopic bound on the bare clock differential
+ derived above is fully compatible with a magnitude-level Cepheid
+ response. The microphysical allocation of the transport factor remains
+ the identified open derivation: the inverse-density form has the
+ structure of a fixed perturbation normalized by the envelope's self
+ gravity — $\propto 1/\bar\rho$ — which is a gradient-type response, and
+ the same low envelope density $\bar\rho \ll \rho_T$ that supplies the
+ amplification leaves that channel unsuppressed by the deep-interior
+ screening which binds Solar-System tests ($S_\Sigma^{(\odot)} \sim
+ 10^{-6}$ applies at stellar-core densities, not at
+ $\bar\rho \sim 10^{-5}$&ndash;$10^{-3}\ {\rm g\,cm^{-3}}$). The empirical
+ carrier, its sign, and its normalization are fixed by the data
+ independent of that allocation (Paper 0 registers the same open item as
+ &ldquo;$\kappa$ normalization open&rdquo;). The period-quadratic carrier this
+ produces is the structure resolved at $2.4$&ndash;$3.2\sigma$ in the
+ within-host channel, constraining the six-model median amplitude-sector product
+ $\lambda_0 \rho_T = 0.233 \pm 0.086\ {\rm g\,cm^{-3}}$ ($\lambda_0\simeq 0.0102$&ndash;$0.0125$, median $0.0116$ at $\rho_T = 20\ {\rm g\,cm^{-3}}$; standalone screened $0.226 \pm 0.084\ {\rm g\,cm^{-3}}$; Section 3.8). The same
+ physical object that bounds the geometric term thus supplies the
+ amplification: the pulsation period is the clock, and its
+ density-weighted coupling to the ambient field is the measured
+ response.
 </p>
 
 <p>
-    The canonical coefficient remains
-    the prespecified transfer value used across the programme; the
-    empirical fits measure the response and do not impose it. Its
-    numerical provenance is itself empirical: the value was set to the
-    joint-fit/bootstrap coefficient on this same SH0ES sample, so the
-    benchmark&ndash;measured comparison is an estimator comparison on common
-    data rather than an independent theory&ndash;data test.
-    Numerically, the measured endpoint response under the
-    inner-potential coordinate is
-    $\kappa_{\rm Cep}^{\rm equiv} = (1.220 \pm 0.531)\times 10^6$ mag
-    (redshift-block WLS $(1.21\text{--}1.27)\times10^6$ mag at
-    $2.3$&ndash;$3.4\sigma$ across $\sigma_v$ variants), consistent with the
-    canonical benchmark $\kappa_{\rm gal} = 0.960\times10^6$ mag at
-    $0.5\sigma$ — closing the factor-of-two gap that separated the
-    earlier rotation-proxy measurement from the prespecified transfer
-    value. The residual theory item is the derivation of the response
-    product $S_{\rm Cep}\Gamma_{\rm PL}$ (Gate-A): the benchmark is a
-    declared theory normalization that the measured response now
-    reproduces within its uncertainty.
+ The canonical coefficient remains
+ the prespecified transfer value used across the programme; the
+ empirical fits measure the response and do not impose it. Its
+ numerical provenance is itself empirical: the value was set to the
+ joint-fit/bootstrap coefficient on this same SH0ES sample, so the
+ benchmark&ndash;measured comparison is an estimator comparison on common
+ data rather than an independent theory&ndash;data test.
+ Numerically, the measured endpoint response under the
+ inner-potential coordinate is
+ $\kappa_{\rm Cep}^{\rm equiv} = (1.220 \pm 0.531)\times 10^6$ mag
+ (redshift-block WLS $(1.21\text{--}1.27)\times10^6$ mag at
+ $2.3$&ndash;$3.4\sigma$ across $\sigma_v$ variants), consistent with the
+ canonical benchmark $\kappa_{\rm gal} = 0.960\times10^6$ mag at
+ $0.5\sigma$ — closing the factor-of-two gap that separated the
+ earlier rotation-proxy measurement from the prespecified transfer
+ value. The residual theory item is the derivation of the response
+ product $S_{\rm Cep}\Gamma_{\rm PL}$ (Gate-A): the benchmark is a
+ declared theory normalization that the measured response now
+ reproduces within its uncertainty.
 </p>
 
 <p>
-    $\kappa_{\rm Cep}$ is a ladder-level observable response. It absorbs the
-    core&ndash;disk transfer $\lambda_{\rm Cep}$, the P&ndash;L slope, aperture weighting,
-    and any additional measurement-chain response represented by this restricted
-    model. It is not the microscopic conformal coupling, a local clock-rate
-    ratio, or a comparison of absolute host and calibrator rates.
+ $\kappa_{\rm Cep}$ is a ladder-level observable response. It absorbs the
+ core&ndash;disk transfer $\lambda_{\rm Cep}$, the P&ndash;L slope, aperture weighting,
+ and any additional measurement-chain response represented by this restricted
+ model. It is not the microscopic conformal coupling, a local clock-rate
+ ratio, or a comparison of absolute host and calibrator rates.
 </p>
 
 <p>
-    The fitted coefficient does not determine $\Delta\ln A$. Computing a
-    literal geometric $\Delta\Theta$ directly from a coefficient of order
-    $10^6$ mag would incorrectly predict large atomic spectral shifts. A
-    microscopic interpretation requires spatially resolved estimates of
-    $r_{\rm spec}$ and $r_{\rm Cep}$, together with a derived TEP transfer
-    function. The remaining Gate-A task is the microscopic reduction of the
-    measured ladder-level Cepheid response to the Paper-0 transfer map; the
-    empirical carrier, sign, environmental ordering and normalization are
-    already fixed by the present analysis.
+ The fitted coefficient does not determine $\Delta\ln A$. Computing a
+ literal geometric $\Delta\Theta$ directly from a coefficient of order
+ $10^6$ mag would incorrectly predict large atomic spectral shifts. A
+ microscopic interpretation requires spatially resolved estimates of
+ $r_{\rm spec}$ and $r_{\rm Cep}$, together with a derived TEP transfer
+ function. The remaining Gate-A task is the microscopic reduction of the
+ measured ladder-level Cepheid response to the Paper-0 transfer map; the
+ empirical carrier, sign, environmental ordering and normalization are
+ already fixed by the present analysis.
 </p>
 
 <p>
-    Microscopically, $q_i$ is a pure clock ratio between the
-    spectroscopic aperture and the Cepheid field, $q_i = r_{\rm spec}/r_{\rm Cep}$,
-    under the universal matter metric
-    $\tilde g_{\mu\nu} = A^2(\phi)\,g_{\mu\nu} + B(\phi)\,\nabla_\mu\phi\,\nabla_\nu\phi$
-    (shown here in the isotropic conformal–disformal shorthand; see Section 1 and Paper 0, §2.2 for the resolved reciprocal causal-area $(A_{\rm loc}, A_{\rm sp})$ form);
-    no auxiliary transport factor is invoked (Paper 31, Section 4.5).
-    The spectroscopic bound is satisfied by construction: a bare
-    core&ndash;disk $\Delta\ln A$ large enough to deliver the measured
-    response would violate internal line-shift constraints by more
-    than an order of magnitude, but identifying $\kappa_{\rm Cep}$
-    with such a single-point clock shift is the category error
-    addressed above — the physical core-to-disk potential contrast
-    $\Delta\Phi/c^2 \sim 2\times10^{-7}$ corresponds to only
-    $\sim 70$&ndash;$150\ {\rm m\,s^{-1}}$ of differential line shift, well
-    inside spectroscopic tolerances, while $\kappa_{\rm Cep}$ is a
-    multi-stage ladder-level response across $X_i \sim 10^{-7}$. In the
-    restricted Cepheid closure used here, $\kappa_{\rm Cep}$ denotes the
-    ladder-level Cepheid-side response; a correlated SN-timescale
-    contribution of the same underlying temporal mechanism (the SN
-    light-curve stretch channel of Paper 31, Section 4.9) is a separate
-    cross-channel prediction rather than being assumed inside
-    $\kappa_{\rm Cep}$. The tracer-type and stretch-step tests provide a
-    direct empirical check of that separation.
+ Microscopically, $q_i$ is a pure clock ratio between the
+ spectroscopic aperture and the Cepheid field, $q_i = r_{\rm spec}/r_{\rm Cep}$,
+ under the universal matter metric
+ $\tilde g_{\mu\nu} = A^2(\phi)\,g_{\mu\nu} + B(\phi)\,\nabla_\mu\phi\,\nabla_\nu\phi$
+ (shown here in the isotropic conformal–disformal shorthand; see Section 1 and Paper 0, §2.2 for the resolved reciprocal causal-area $(A_{\rm loc}, A_{\rm sp})$ form);
+ no auxiliary transport factor is invoked (Paper 31, Section 4.5).
+ The spectroscopic bound is satisfied by construction: a bare
+ core&ndash;disk $\Delta\ln A$ large enough to deliver the measured
+ response would violate internal line-shift constraints by more
+ than an order of magnitude, but identifying $\kappa_{\rm Cep}$
+ with such a single-point clock shift is the category error
+ addressed above — the physical core-to-disk potential contrast
+ $\Delta\Phi/c^2 \sim 2\times10^{-7}$ corresponds to only
+ $\sim 70$&ndash;$150\ {\rm m\,s^{-1}}$ of differential line shift, well
+ inside spectroscopic tolerances, while $\kappa_{\rm Cep}$ is a
+ multi-stage ladder-level response across $X_i \sim 10^{-7}$. In the
+ restricted Cepheid closure used here, $\kappa_{\rm Cep}$ denotes the
+ ladder-level Cepheid-side response; a correlated SN-timescale
+ contribution of the same underlying temporal mechanism (the SN
+ light-curve stretch channel of Paper 31, Section 4.9) is a separate
+ cross-channel prediction rather than being assumed inside
+ $\kappa_{\rm Cep}$. The tracer-type and stretch-step tests provide a
+ direct empirical check of that separation.
 </p>
 
 <p>
-    The identification structure of the ladder likelihood supplies an
-    independent empirical constraint on the form of the period response.
-    Because the host
-    distance moduli $\mu_i$ are unconstrained, any host-uniform response
-    $\delta\ln P_{\rm amp} = {\rm const}$ (independent of Cepheid period) is absorbed
-    identically into $\hat{\mu}_i$ and cannot appear in the matrix
-    likelihood at all — verified numerically by injection, which returns a
-    period-coupled coefficient consistent with zero for a host-uniform
-    modulus shift while recovering period-coupled injections without
-    bias (recovery fractions $0.89$&ndash;$1.03$ across injected amplitudes
-    over 200 covariance-level draws). The residual the ladder can see is
-    therefore the within-host period dependence
-    $\delta\ln P_{{\rm amp},i} \equiv f(P_i)$, fitted as an environment-coupled
-    period term $\kappa_P$. The joint fit of the ad hoc
-    linear-in-$\log P$ carrier returns
-    $\kappa_P = (-4.20 \pm 3.38)\times10^5\ {\rm mag}$ ($1.24\sigma$)
-    against a simultaneous metallicity-coupled term, near-orthogonal to it
-    ($r = -0.17$), with the sign corresponding to the period response rising
-    with period — weaker contraction for longer-period, lower-density pulsators
-    in deeper potentials. The structure is resolved by the derived
-    carrier: the period-quadratic form predicted by the amplitude-sector
-    law reaches $2.3$&ndash;$2.8\sigma$ (Step 62), the direction a
-    screening-modulated envelope coupling predicts qualitatively.
+ The identification structure of the ladder likelihood supplies an
+ independent empirical constraint on the form of the period response.
+ Because the host
+ distance moduli $\mu_i$ are unconstrained, any host-uniform response
+ $\delta\ln P_{\rm amp} = {\rm const}$ (independent of Cepheid period) is absorbed
+ identically into $\hat{\mu}_i$ and cannot appear in the matrix
+ likelihood at all — verified numerically by injection, which returns a
+ period-coupled coefficient consistent with zero for a host-uniform
+ modulus shift while recovering period-coupled injections without
+ bias (recovery fractions $0.89$&ndash;$1.03$ across injected amplitudes
+ over 200 covariance-level draws). The residual the ladder can see is
+ therefore the within-host period dependence
+ $\delta\ln P_{{\rm amp},i} \equiv f(P_i)$, fitted as an environment-coupled
+ period term $\kappa_P$. The joint fit of the ad hoc
+ linear-in-$\log P$ carrier returns
+ $\kappa_P = (-4.20 \pm 3.38)\times10^5\ {\rm mag}$ ($1.24\sigma$)
+ against a simultaneous metallicity-coupled term, near-orthogonal to it
+ ($r = -0.17$), with the sign corresponding to the period response rising
+ with period — weaker contraction for longer-period, lower-density pulsators
+ in deeper potentials. The structure is resolved by the derived
+ carrier: the period-quadratic form predicted by the amplitude-sector
+ law reaches $2.3$&ndash;$2.8\sigma$ (Step 62), the direction a
+ screening-modulated envelope coupling predicts qualitatively.
 </p>
 
 <p>
-    The competing explanations of such a term — a global period&ndash;luminosity
-    shape systematic, a distance-correlated crowding artifact, and a host
-    mass or metallicity confound — are tested directly on the same design
-    matrix by a discriminating battery of model tests. Free quadratic and
-    10-day-break shape terms are individually weak and leave $\kappa_P$
-    sign-stable ($1.80\sigma$ with both free; $1.62\sigma$ under joint
-    $\kappa_Z$ control); replacing the environmental modulator by the
-    fitted modulus ($1.30\sigma$) or host mass ($0.23\sigma$) collapses
-    the carrier, and all $41$ leave-one-host-out refits retain the sign
-    (median $1.25\sigma$). The per-host slope decomposition shows the
-    anchor populations flat at the reference slope while the regression
-    of per-host slopes on $X_i$ returns $+1.12 \pm 0.30\times10^6$ mag
-    per unit $X$ — the sign implied by the mechanism. What remains open is sharper than
-    the original objection: a within-host decomposition
-    separates the conventional period&ndash;metallicity channel by
-    construction — the pure per-Cepheid interaction
-    $(\log_{10}P-1)^{\sim}\times[{\rm O/H}]^{\sim}$ is null
-    ($0.24\sigma$), the apparent PLZ signal lives entirely in the
-    host-mean-weighted pieces, and the per-host metallicity slopes
-    themselves order on $X_i$ at $0.96\sigma$ ($r=0.38$, $p=0.017$) — so $\kappa_Z$ is
-    environment-ordered within-host structure rather than a
-    conventional PLZ artefact; and the stellar-structure derivation of
-    $\delta\ln P_{\rm amp}(P)$ — the screening response of a pulsator's
-    envelope as a
-    function of its mean density — resolves the shape question in the
-    derived direction: the amplitude-sector form
-    $\delta\ln P_{\rm amp} = \lambda_0 X\,\rho_T/\bar\rho(P)$ with
-    $\bar\rho \propto P^{-2}$ predicts a carrier quadratic in period,
-    which the design matrix prefers over both the linear-$\log P$ and
-    quadratic-$\log P$ forms in every configuration tested
-    (Step 62; e.g. $\Delta\chi^2 = 7.04$ versus $3.38$ and $4.70$
-    jointly with $\kappa_Z$ under the screened convention), constraining the amplitude-sector product
-    $\lambda_0 \rho_T = 0.226 \pm 0.084\ {\rm g\,cm^{-3}}$ ($\lambda_0 \simeq 0.0103$&ndash;$0.0129$ at $\rho_T = 20\ {\rm g\,cm^{-3}}$). The unified-column closure test
-    (Step 63) confirms sufficiency: the single predicted column
-    carries the response with a residual
-    host-amplitude term consistent with zero
-    ($1.05$&ndash;$1.29\sigma$), and under
-    $\kappa(P) = \Gamma_{\rm PL}\lambda_0\rho_T/\bar\rho(P)$ the ladder-referenced
-    and canonical host-level coefficients correspond to the same law evaluated across the long-period Cepheid ensemble ($P_{\rm eff} \approx 53.4$ d and $86.6$ d).
+ The competing explanations of such a term — a global period&ndash;luminosity
+ shape systematic, a distance-correlated crowding artifact, and a host
+ mass or metallicity confound — are tested directly on the same design
+ matrix by a discriminating battery of model tests. Free quadratic and
+ 10-day-break shape terms are individually weak and leave $\kappa_P$
+ sign-stable ($1.80\sigma$ with both free; $1.62\sigma$ under joint
+ $\kappa_Z$ control); replacing the environmental modulator by the
+ fitted modulus ($1.30\sigma$) or host mass ($0.23\sigma$) collapses
+ the carrier, and all $41$ leave-one-host-out refits retain the sign
+ (median $1.25\sigma$). The per-host slope decomposition shows the
+ anchor populations flat at the reference slope while the regression
+ of per-host slopes on $X_i$ returns $+1.12 \pm 0.30\times10^6$ mag
+ per unit $X$ — the sign implied by the mechanism. What remains open is sharper than
+ the original objection: a within-host decomposition
+ separates the conventional period&ndash;metallicity channel by
+ construction — the pure per-Cepheid interaction
+ $(\log_{10}P-1)^{\sim}\times[{\rm O/H}]^{\sim}$ is null
+ ($0.24\sigma$), the apparent PLZ signal lives entirely in the
+ host-mean-weighted pieces, and the per-host metallicity slopes
+ themselves order on $X_i$ at $0.96\sigma$ ($r=0.38$, $p=0.017$) — so $\kappa_Z$ is
+ environment-ordered within-host structure rather than a
+ conventional PLZ artefact; and the stellar-structure derivation of
+ $\delta\ln P_{\rm amp}(P)$ — the screening response of a pulsator's
+ envelope as a
+ function of its mean density — resolves the shape question in the
+ derived direction: the amplitude-sector form
+ $\delta\ln P_{\rm amp} = \lambda_0 X\,\rho_T/\bar\rho(P)$ with
+ $\bar\rho \propto P^{-2}$ predicts a carrier quadratic in period,
+ which the design matrix prefers over both the linear-$\log P$ and
+ quadratic-$\log P$ forms in every configuration tested
+ (Step 62 on the exact 3,132-Cepheid mask; e.g. $\Delta\chi^2 = 10.09$ versus $5.70$ and $7.25$
+ jointly with $\kappa_Z$ under the screened convention), constraining the six-model median amplitude-sector product
+ $\lambda_0 \rho_T = 0.233 \pm 0.086\ {\rm g\,cm^{-3}}$ ($\lambda_0 \simeq 0.0102$&ndash;$0.0125$, median $0.0116$ at $\rho_T = 20\ {\rm g\,cm^{-3}}$; standalone screened $0.226 \pm 0.084\ {\rm g\,cm^{-3}}$; 10-day pivot unscreening magnitude $|\Delta\kappa_U(10\,{\rm d})| = 1.39\times 10^4$ mag). The unified-column closure test
+ (Step 63, evaluated on the exact 3,132-Cepheid mask with exact signed transfer $\ln q(X,P) = (-c_0 + \lambda_0\,\rho_T/\bar\rho(P)) X$ and no <code>abs()</code> sign stripping) confirms both signed channels jointly: positive core-disk contraction $\kappa_0 = (+4.72 \pm 3.98)\times 10^5$ mag (consistent with the canonical host-level benchmark $\kappa_{\rm gal} = +9.60\times 10^5$ mag at $1.23\sigma$) and negative long-period envelope unscreening $\kappa_U = (-1.582 \pm 0.537)\times 10^4$ mag ($2.95\sigma$ screened, $3.06\sigma$ reference-zero; $\Delta\chi^2 = 8.71$&ndash;$15.56$), so that $\kappa_{\rm eff}(P) = \kappa_0 + \kappa_U(P/10\,{\rm d})^2 = \kappa_0 - |\Delta\kappa_U(P)|$ declines with period (verified by the five-bin $\kappa_0(P)$ decline from $+7.79\times 10^5$ at $P &lt; 15$ d to $-1.29\times 10^5$ at $P \ge 60$ d, Spearman $\rho = -0.90$, $p = 0.037$). Forward Frisch&ndash;Waugh&ndash;Lovell GLS projection on the SH0ES design matrix and covariance yields $P_{\rm eff}^{\rm FWL} = 51.75$ d directly from the observed Cepheid ensemble: at this effective period, the negative unscreening subtraction has magnitude $|\Delta\kappa_U(P_{\rm eff}^{\rm FWL})| = 3.73\times 10^5$ mag at median $\lambda_0 = 0.0116$ (matching the $3.65\times 10^5$ mag ladder scale in magnitude at $P = 51.2$ d, while carrying the opposite negative sign) and equals $-4.24\times 10^5$ mag in the joint screened fit, subtracting directly from $\kappa_0 = +4.72\times 10^5$ mag to collapse the real-data single-column <code>col_0</code> fit to the observed near-null $+0.48\times 10^5$ mag (crossing zero at $P = 54.6$ d). End-to-end signed synthetic injection (true $H_0 = 68.69\ {\rm km\,s^{-1}\,Mpc^{-1}}$, $\kappa_0 = +9.60\times 10^5$, $\kappa_U = -1.58\times 10^4$; unaugmented $H_0 = 69.81\ {\rm km\,s^{-1}\,Mpc^{-1}}$) confirms that latent-modulus absorption ($82.6\%$ of <code>col_0</code> variance) and unmodeled $\kappa_U$ attenuation ($44\%$ reduction of synthetic $\kappa_0$ from $+9.60\times 10^5$ to $+5.37\times 10^5$ mag, $56\%$ retained, at $H_0 = 68.70\ {\rm km\,s^{-1}\,Mpc^{-1}}$) explain the real-data single-column collapse, while fitting <code>col_U</code> without <code>col_0</code> shifts synthetic $H_0$ upward to $70.43\ {\rm km\,s^{-1}\,Mpc^{-1}}$ (and real-data <code>col_U</code>-only from $73.04$ to $73.84$ screened / $73.92\ {\rm km\,s^{-1}\,Mpc^{-1}}$ reference-zero), with joint recovery restoring exact $H_0 = 68.69\ {\rm km\,s^{-1}\,Mpc^{-1}}$.
 </p>
 
 <h3>C.4 Coupled Velocity&ndash;Distance Allocation and Analytic Ratio</h3>
 
 <p>
-    A critical physical question in interpreting the combined endpoint response $\Gamma_X = \beta_X + (\ln 10/5) H_{\rm app} \kappa_{\rm Cep}$ is whether the allocation $\beta_X \approx 0$ is consistent with the observing-chain mechanism. In Equation&nbsp;($\ref{eq:spectral_redshift_relation}$), the host systemic redshift measured from the adopted systemic tracer — integrated disk H&nbsp;I emission or optical spectroscopy — relates to the cosmological path redshift by
+ A critical physical question in interpreting the combined endpoint response $\Gamma_X = \beta_X + (\ln 10/5) H_{\rm app} \kappa_{\rm Cep}$ is whether the allocation $\beta_X \approx 0$ is consistent with the observing-chain mechanism. In Equation&nbsp;($\ref{eq:spectral_redshift_relation}$), the host systemic redshift measured from the adopted systemic tracer — integrated disk H&nbsp;I emission or optical spectroscopy — relates to the cosmological path redshift by
 </p>
 
 <div class="equation">
-    \begin{equation}\label{eq:spectral_redshift_relation}
-    1 + z_{{\rm spec},i} = \frac{1 + z_{{\rm path},i}}{r_{{\rm spec},i}} \approx (1 + z_{{\rm path},i})\left(1 + \frac{\Phi_i}{c^2}\right) ,
-    \end{equation}
+ \begin{equation}\label{eq:spectral_redshift_relation}
+ 1 + z_{{\rm spec},i} = \frac{1 + z_{{\rm path},i}}{r_{{\rm spec},i}} \approx (1 + z_{{\rm path},i})\left(1 + \frac{\Phi_i}{c^2}\right) ,
+ \end{equation}
 </div>
 
 <p>
-    where $\Phi_i \sim \sigma_{*,i}^2$ is the effective potential depth of the spectroscopic aperture. Expanding to first order in the dimensionless potential coordinate $X_i \approx \Phi_i / c^2$ relative to the calibration reference yields an apparent velocity shift in the host velocity channel:
+ where $\Phi_i \sim \sigma_{*,i}^2$ is the effective potential depth of the spectroscopic aperture. Expanding to first order in the dimensionless potential coordinate $X_i \approx \Phi_i / c^2$ relative to the calibration reference yields an apparent velocity shift in the host velocity channel:
 </p>
 
 <div class="equation">
-    \begin{equation}
-    \Delta(c z)_i = c X_i .
-    \end{equation}
+ \begin{equation}
+ \Delta(c z)_i = c X_i .
+ \end{equation}
 </div>
 
 <p>
-    Dividing by host distance $d_i$, this direct gravitational redshift contributes to the linear expansion slope as
+ Dividing by host distance $d_i$, this direct gravitational redshift contributes to the linear expansion slope as
 </p>
 
 <div class="equation">
-    \begin{equation}
-    \beta_{X,{\rm grav}} \equiv \left\langle \frac{c}{d_i} \right\rangle \approx \frac{c}{\langle d \rangle} .
-    \end{equation}
+ \begin{equation}
+ \beta_{X,{\rm grav}} \equiv \left\langle \frac{c}{d_i} \right\rangle \approx \frac{c}{\langle d \rangle} .
+ \end{equation}
 </div>
 
 <p>
-    For the 33 Hubble-flow hosts with sample mean distance $\langle d \rangle = 31.2\ {\rm Mpc}$ (harmonic mean $\approx 26.3\ {\rm Mpc}$), the direct gravitational contribution evaluates to
+ For the 33 Hubble-flow hosts with sample mean distance $\langle d \rangle = 31.2\ {\rm Mpc}$ (harmonic mean $\approx 26.3\ {\rm Mpc}$), the direct gravitational contribution evaluates to
 </p>
 
 <div class="equation">
-    \begin{equation}
-    \beta_{X,{\rm grav}} \approx 9.60 \times 10^3\ {\rm km\,s^{-1}\,Mpc^{-1}} .
-    \end{equation}
+ \begin{equation}
+ \beta_{X,{\rm grav}} \approx 9.60 \times 10^3\ {\rm km\,s^{-1}\,Mpc^{-1}} .
+ \end{equation}
 </div>
 
 <p>
-    Conversely, the Cepheid distance-modulus response operates through the logarithmic Leavitt law, $\Delta \mu_i = \kappa_{\rm Cep} X_i$. Differentiating the distance modulus $\mu = 5 \log_{10} d + 25$ relates magnitude shifts to fractional distance changes:
+ Conversely, the Cepheid distance-modulus response operates through the logarithmic Leavitt law, $\Delta \mu_i = \kappa_{\rm Cep} X_i$. Differentiating the distance modulus $\mu = 5 \log_{10} d + 25$ relates magnitude shifts to fractional distance changes:
 </p>
 
 <div class="equation">
-    \begin{equation}
-    \frac{\Delta d_i}{d_i} = \frac{\ln 10}{5} \Delta \mu_i = \frac{\ln 10}{5} \kappa_{\rm Cep} X_i .
-    \end{equation}
+ \begin{equation}
+ \frac{\Delta d_i}{d_i} = \frac{\ln 10}{5} \Delta \mu_i = \frac{\ln 10}{5} \kappa_{\rm Cep} X_i .
+ \end{equation}
 </div>
 
 <p>
-    The corresponding apparent velocity shift across the Hubble flow is $\Delta(c z)_i \approx H_{\rm app} \Delta d_i = (\ln 10/5) H_{\rm app} d_i \kappa_{\rm Cep} X_i$. Dividing by $d_i$ defines the Cepheid distance-modulus contribution to the expansion slope:
+ The corresponding apparent velocity shift across the Hubble flow is $\Delta(c z)_i \approx H_{\rm app} \Delta d_i = (\ln 10/5) H_{\rm app} d_i \kappa_{\rm Cep} X_i$. Dividing by $d_i$ defines the Cepheid distance-modulus contribution to the expansion slope:
 </p>
 
 <div class="equation">
-    \begin{equation}
-    \Gamma_{X,{\rm Cep}} \equiv \left(\frac{\ln 10}{5}\right) H_{\rm app} \kappa_{\rm Cep} .
-    \end{equation}
+ \begin{equation}
+ \Gamma_{X,{\rm Cep}} \equiv \left(\frac{\ln 10}{5}\right) H_{\rm app} \kappa_{\rm Cep} .
+ \end{equation}
 </div>
 
 <p>
-    Evaluating at the empirical values $H_{\rm app} \approx 68.5\ {\rm km\,s^{-1}\,Mpc^{-1}}$ and $\kappa_{\rm Cep} \approx 1.220 \times 10^6\ {\rm mag}$ yields
+ Evaluating at the empirical values $H_{\rm app} \approx 68.5\ {\rm km\,s^{-1}\,Mpc^{-1}}$ and $\kappa_{\rm Cep} \approx 1.220 \times 10^6\ {\rm mag}$ yields
 </p>
 
 <div class="equation">
-    \begin{equation}
-    \Gamma_{X,{\rm Cep}} \approx 0.4605 \times 68.5 \times (1.22 \times 10^6) \approx 3.85 \times 10^7\ {\rm km\,s^{-1}\,Mpc^{-1}} .
-    \end{equation}
+ \begin{equation}
+ \Gamma_{X,{\rm Cep}} \approx 0.4605 \times 68.5 \times (1.22 \times 10^6) \approx 3.85 \times 10^7\ {\rm km\,s^{-1}\,Mpc^{-1}} .
+ \end{equation}
 </div>
 
 <p>
-    Taking the analytic ratio of the two channels yields
+ Taking the analytic ratio of the two channels yields
 </p>
 
 <div class="equation">
-    \begin{equation}
-    \frac{\beta_{X,{\rm grav}}}{\Gamma_{X,{\rm Cep}}}
-      = \frac{c / \langle d \rangle}{\left(\frac{\ln 10}{5}\right) H_{\rm app} \kappa_{\rm Cep}}
-      \approx \frac{9.60 \times 10^3}{3.85 \times 10^7}
-      \approx 2.5 \times 10^{-4} \approx 0.02\% \text{--} 0.03\% .
-    \end{equation}
+ \begin{equation}
+ \frac{\beta_{X,{\rm grav}}}{\Gamma_{X,{\rm Cep}}}
+ = \frac{c / \langle d \rangle}{\left(\frac{\ln 10}{5}\right) H_{\rm app} \kappa_{\rm Cep}}
+ \approx \frac{9.60 \times 10^3}{3.85 \times 10^7}
+ \approx 2.5 \times 10^{-4} \approx 0.02\% \text{--} 0.03\% .
+ \end{equation}
 </div>
 
 <p>
-    This analytic derivation reveals that the direct gravitational redshift contributes less than three parts in ten thousand to the combined endpoint response $\Gamma_X$, with $>99.97\%$ allocated to the Cepheid distance-modulus channel. The physical origin of this asymmetry is the dimensional lever arm between linear gravitational redshift ($\Delta(cz) = \Phi / c \sim 70\ {\rm m\,s^{-1}}$) and photometric distance modulus exponentiation ($\Delta \mu \sim 0.15\ {\rm mag}$, corresponding to a $\sim 7\%$ distance correction and an apparent expansion shift of $\sim 120\ {\rm km\,s^{-1}}$).
+ This analytic derivation reveals that the direct gravitational redshift contributes less than three parts in ten thousand to the combined endpoint response $\Gamma_X$, with $>99.97\%$ allocated to the Cepheid distance-modulus channel. The physical origin of this asymmetry is the dimensional lever arm between linear gravitational redshift ($\Delta(cz) = \Phi / c \sim 70\ {\rm m\,s^{-1}}$) and photometric distance modulus exponentiation ($\Delta \mu \sim 0.15\ {\rm mag}$, corresponding to a $\sim 7\%$ distance correction and an apparent expansion shift of $\sim 120\ {\rm km\,s^{-1}}$).
 </p>
 
 <p>
-    Hence, setting $\beta_X \approx 0$ is not an ad hoc closure that contradicts the observing-chain mechanism, but rather its rigorous leading-order consequence. Estimating the exact coupled model in the joint multi-block framework with $\beta_X = 9.597 \times 10^3\ {\rm km\,s^{-1}\,Mpc^{-1}}$ fixed from first principles recovers $H_{\rm app} = 68.82 \pm 1.45\ {\rm km\,s^{-1}\,Mpc^{-1}}$ and $\kappa_{\rm Cep} = (0.665 \pm 0.362) \times 10^6\ {\rm mag}$ at the canonical $\sigma_v = 250\ {\rm km/s}$ convention ($H_{\rm app} = 68.72 \pm 1.25$, $\kappa_{\rm Cep} = (0.746 \pm 0.343) \times 10^6\ {\rm mag}$ at the $\sigma_v = 150\ {\rm km/s}$ variant), matching the restricted Cepheid closure to within three decimal places at every $\sigma_v$.
+ Hence, setting $\beta_X \approx 0$ is not an ad hoc closure that contradicts the observing-chain mechanism, but rather its rigorous leading-order consequence. Estimating the exact coupled model in the joint multi-block framework with $\beta_X = 9.597 \times 10^3\ {\rm km\,s^{-1}\,Mpc^{-1}}$ fixed from first principles recovers $H_{\rm app} = 68.82 \pm 1.45\ {\rm km\,s^{-1}\,Mpc^{-1}}$ and $\kappa_{\rm Cep} = (0.665 \pm 0.362) \times 10^6\ {\rm mag}$ at the canonical $\sigma_v = 250\ {\rm km/s}$ convention ($H_{\rm app} = 68.72 \pm 1.25$, $\kappa_{\rm Cep} = (0.746 \pm 0.343) \times 10^6\ {\rm mag}$ at the $\sigma_v = 150\ {\rm km/s}$ variant), matching the restricted Cepheid closure to within three decimal places at every $\sigma_v$.
 </p>
 
 <h3>C.5 Spectroscopic-Tracer Provenance from NED</h3>
 
 <p>
-    The aperture condition $q_i = r_{\rm spec}/r_{\rm Cep}$ above is
-    testable only if the spectroscopic tracer that supplies each host's
-    systemic redshift is known. A full-provenance census of the NASA/IPAC
-    Extragalactic Database (NED) was therefore executed for all 40
-    catalogued systems — the 37 SN Ia hosts and the extragalactic anchors
-    LMC, NGC 4258 and M31 (Step 54). For each system, the NED preferred
-    redshift, its preferred-measurement refcode, and the verbatim
-    measurement metadata (spectral range, measurement technique, spatial
-    mode, spectrograph) were retrieved and archived; the tracer class is
-    assigned from the aggregated method fields of all NED rows bearing the
-    preferred refcode, or, where the preferred measurement carries no
-    method metadata, from the modal method fields among rows whose
-    redshift equals the preferred value. No class is inferred by name or
-    morphology: where NED supplies no method evidence, the system is
-    recorded as unclassified.
+ The aperture condition $q_i = r_{\rm spec}/r_{\rm Cep}$ above is
+ testable only if the spectroscopic tracer that supplies each host's
+ systemic redshift is known. A full-provenance census of the NASA/IPAC
+ Extragalactic Database (NED) was therefore executed for all 40
+ catalogued systems — the 37 SN Ia hosts and the extragalactic anchors
+ LMC, NGC 4258 and M31 (Step 54). For each system, the NED preferred
+ redshift, its preferred-measurement refcode, and the verbatim
+ measurement metadata (spectral range, measurement technique, spatial
+ mode, spectrograph) were retrieved and archived; the tracer class is
+ assigned from the aggregated method fields of all NED rows bearing the
+ preferred refcode, or, where the preferred measurement carries no
+ method metadata, from the modal method fields among rows whose
+ redshift equals the preferred value. No class is inferred by name or
+ morphology: where NED supplies no method evidence, the system is
+ recorded as unclassified.
 </p>
 
 <p>
-    The census classifies 33 of the 40 systems from direct NED metadata:
-    25 hosts adopt disk-integrated 21-cm H&nbsp;I line profiles as the
-    preferred systemic redshift (predominantly the Springob et al. 2005
-    H&nbsp;I archive and the Third Reference Catalogue), 4 adopt
-    integrated optical spectroscopy, 2 adopt nuclear/fibre optical
-    spectroscopy, and 2 adopt systemic optical determinations; 7 systems
-    carry a preferred refcode for which NED publishes no technique fields
-    and are retained as unclassified rather than assigned. The
-    disk-integrated character of the dominant H&nbsp;I tier is the
-    relevant aperture fact for the coupled model: a 21-cm systemic
-    redshift weights the extended disk rather than the deep core, so the
-    effective $r_{\rm spec}$ for these hosts approaches the outer-disk
-    value and the direct velocity-channel term is even smaller than the
-    core-weighted bound derived in C.4.
+ The census classifies 33 of the 40 systems from direct NED metadata:
+ 25 hosts adopt disk-integrated 21-cm H&nbsp;I line profiles as the
+ preferred systemic redshift (predominantly the Springob et al. 2005
+ H&nbsp;I archive and the Third Reference Catalogue), 4 adopt
+ integrated optical spectroscopy, 2 adopt nuclear/fibre optical
+ spectroscopy, and 2 adopt systemic optical determinations; 7 systems
+ carry a preferred refcode for which NED publishes no technique fields
+ and are retained as unclassified rather than assigned. The
+ disk-integrated character of the dominant H&nbsp;I tier is the
+ relevant aperture fact for the coupled model: a 21-cm systemic
+ redshift weights the extended disk rather than the deep core, so the
+ effective $r_{\rm spec}$ for these hosts approaches the outer-disk
+ value and the direct velocity-channel term is even smaller than the
+ core-weighted bound derived in C.4.
 </p>
 
 <p>
-    Conditioning the endpoint response on the measured tracer class
-    confirms that the signal is not an artifact of any single
-    spectroscopic aperture. Within the 25-host H&nbsp;I tier alone, the
-    generative likelihood returns $\Gamma_X = (2.97 \pm 2.00) \times
-    10^7\ {\rm km\,s^{-1}\,Mpc^{-1}}$ ($1.5\sigma$ at $n = 25$), against
-    $\Gamma_X = (2.97 \pm 3.27) \times 10^7$ in the unclassified tier
-    ($n = 7$) — statistically indistinguishable point estimates — while
-    the optical classes ($n \le 2$ each) carry insufficient leverage for
-    an independent fit. The full-sample value $\Gamma_X = (3.846 \pm
-    1.653) \times 10^7\ {\rm km\,s^{-1}\,Mpc^{-1}}$ is therefore recovered
-    across the measured aperture classes, and the per-host classification
-    table with verbatim NED fields is preserved at
-    <code>results/outputs/step_54_tracer_class_table.csv</code>.
+ Conditioning the endpoint response on the measured tracer class
+ confirms that the signal is not an artifact of any single
+ spectroscopic aperture. Within the 25-host H&nbsp;I tier alone, the
+ generative likelihood returns $\Gamma_X = (2.97 \pm 2.00) \times
+ 10^7\ {\rm km\,s^{-1}\,Mpc^{-1}}$ ($1.5\sigma$ at $n = 25$), against
+ $\Gamma_X = (2.97 \pm 3.27) \times 10^7$ in the unclassified tier
+ ($n = 7$) — statistically indistinguishable point estimates — while
+ the optical classes ($n \le 2$ each) carry insufficient leverage for
+ an independent fit. The full-sample value $\Gamma_X = (3.846 \pm
+ 1.653) \times 10^7\ {\rm km\,s^{-1}\,Mpc^{-1}}$ is therefore recovered
+ across the measured aperture classes, and the per-host classification
+ table with verbatim NED fields is preserved at
+ <code>results/outputs/step_54_tracer_class_table.csv</code>.
 </p>

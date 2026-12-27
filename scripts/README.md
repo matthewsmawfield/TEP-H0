@@ -49,8 +49,11 @@ This executes the full pipeline and populates `results/figures/` and `results/ou
 | 31 | `step_31_final_synthesis.py` | Retired narrative generator; manuscript prose comes from site HTML components. |
 | 32 | `step_32_comprehensive_audit.py` | Compatibility wrapper around the current pipeline audit. |
 | 34 | `step_34_full_ladder_likelihood.py` | Raw SH0ES matrix fit and row-level injection tests. |
+| 36 (standalone) | `step_36_apparent_hubble_environment_likelihood.py` | Apparent-Hubble environment likelihood; run standalone, not called by `run_pipeline.py`. Shares the numeric prefix 36 with the blinded-TRGB step below for historical reasons; the two are distinct analyses with distinct output JSONs, and the prefix is retained because published manuscript and test references cite the blinded-TRGB output by its `step_36_` filename. |
+| 36 | `step_36_blinded_trgb_2026_and_dr4_cepheids.py` | Blinded HST/ACS TRGB cross-check, exact leave-one-out audit, SH0ES covariance-aware GLS sensitivity, and Gaia DR4 Cepheid ABL local-anchor test. Executed after Step 45 in the canonical run because it consumes the exported host-modulus covariance. |
 | 39 | `step_39_environment_slope_decomposition.py` | Primary endpoint likelihood, profile/LRT, permutation, bootstrap, and LOHO. |
 | 40 | `step_40_flow_sky_controls.py` | Redshift, dipole, full quadrupole, and constrained-permutation controls. |
+| 44 | `step_44_joint_distance_redshift_likelihood.py` | Joint multi-block distance-redshift likelihood supplying the primary cosmological H0 estimator and channel-closure variants. |
 | 45 | `step_45_full_ladder_h0_propagation.py` | Conditional full-ladder projection and exact reference-gauge audit. |
 | 47 | `step_47_anchor_double_counting_audit.py` | Cepheid-row ownership and anchor-prior audit. |
 | 49 | `step_49_independent_kappa_estimation.py` | Exclusion record: published H0 summaries are not an independent kappa estimate. |

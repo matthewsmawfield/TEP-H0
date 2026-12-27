@@ -67,3 +67,55 @@ def test_step_39_41_52_62_65_66_eiv_outputs_present_and_consistent():
     assert s66["eiv_n_primary_in_predicted_direction"] == 4
     assert s66["headline_eiv"]["Z"] > 2.5
     assert s66["headline_eiv"]["Z_derived_carrier"] > 3.0
+
+
+def test_step36_trgb_covariance_and_leave_one_out_audit():
+    d = json.loads((OUT_DIR / "step_36_blinded_trgb_2026_and_dr4_cepheids.json").read_text())
+    trgb = d["blinded_hst_trgb_2026"]
+    assert trgb["h0_comparison"]["blinded_trgb_2026_h0_kms_mpc"] == 68.65
+    assert trgb["h0_comparison"]["tep_e11_multiblock_h0_kms_mpc"] == 68.69
+    shared = trgb["shared_15_host_differential"]
+    cov = shared["covariance_sensitivity"]["shoes_full_covariance_plus_trgb_diagonal"]
+    assert abs(cov["weighted_mean_all"]["weighted_mean_mag"] - 0.052040671071070355) < 1e-12
+    assert abs(cov["weighted_mean_all"]["weighted_se_mag"] - 0.02909119310900571) < 1e-12
+    assert abs(cov["sigma_star"]["slope_mmag_per_100kms"] - 138.65777319307182) < 1e-9
+    assert abs(cov["nested_potential_exploratory"]["slope_mmag_per_100kms"] - 101.95288866904168) < 1e-9
+    assert shared["inner_sigma_star_leave_one_out"]["n_positive_pearson"] == 15
+    assert shared["inner_sigma_star_leave_one_out"]["pearson_p_max"] < 0.07
+    assert shared["rule22_nested_potential_correlation"]["status"].startswith("exploratory")
+    assert shared["rule22_nested_leave_one_out"]["n_positive_pearson"] == 15
+    # Verify 11-field-host excision, full-cov 15-host chi^2, shared TRGB ZP sys, and dynamic pivot
+    f11 = shared["field_11_host_excision"]
+    assert f11["n_field_hosts"] == 11
+    assert abs(f11["pearson_r"] - 0.65187088) < 1e-5
+    assert abs(f11["spearman_rho"] - 0.68337307) < 1e-5
+    chi2_fc = shared["model_chi2_comparison_15_hosts"]["shoes_full_covariance_plus_trgb_diagonal"]
+    assert chi2_fc["frozen_tep_kappa0_step63_unscreened_chi2"] < chi2_fc["fitted_constant_chi2"] < chi2_fc["zero_null_chi2"]
+    cov_zp = shared["covariance_sensitivity"]["shoes_full_covariance_plus_trgb_diagonal_and_zp_sys"]
+    assert abs(cov_zp["sigma_star"]["slope_mmag_per_100kms"] - cov["sigma_star"]["slope_mmag_per_100kms"]) < 1e-9
+    dcep = d["gaia_dr4_milky_way_cepheids_abl"]["classes"]["dcep_fundamental"]
+    assert abs(dcep["kappa_pred_10d_pivot_mag_from_step63"] - 13930.408) < 1.0
+
+
+def test_step63_signed_closure_and_five_bin_profile():
+    d = json.loads((OUT_DIR / "step_63_unified_response_closure.json").read_text())
+    comp = d["kappa_composition"]
+    assert comp["delta_kappaU_at_pivot_mag"] < 0
+    assert abs(comp["kappa_pred_at_pivot_mag"] - 13930.408) < 1.0
+    assert abs(comp["lambda0_rho_T_median_g_cm3"] - 0.23288) < 1e-3
+    fb = d["five_bin_kappa0_profile"]["anchor_screened_physical"]
+    assert fb["n_bins"] == 5
+    assert abs(fb["bins"][0]["kappa0_6"] - 7.791e5) < 1e3
+    assert abs(fb["bins"][4]["kappa0_6"] - (-1.286e5)) < 1e3
+    # FWL omitted-variable identity must hold to machine precision
+    assert abs(comp["kappa_eff_at_fwl_joint_mag"] - fb["real_data_col0_only_kappa0_mag"]) < 1e-3
+
+
+def test_step45_matrix_hierarchy_values_present():
+    d = json.loads((OUT_DIR / "step_45_full_ladder_h0_propagation.json").read_text())
+    rows = {r["kappa_name"]: r for r in d["matrix_propagation"]}
+    endpoint = rows["kappa_endpoint_equiv"]
+    assert abs(endpoint["H0"] - 70.4203) < 2e-3
+    assert abs(endpoint["H0_err"] - 0.971) < 2e-3
+    assert abs(endpoint["tension_planck"] - 2.77) < 0.02
+    assert endpoint["n_corrected_rows"] > 3000

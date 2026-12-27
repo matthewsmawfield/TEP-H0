@@ -152,20 +152,23 @@ def part_a(df52):
             "kappa_P (which multiplies X*(log10 P - 1)) under the adopted "
             "ln q = lambda_0 X (rho_T/<rho>)^alpha form. It is NOT the final "
             "lambda_0 from the derived physical carrier. That value comes from "
-            "Part B's direct P^2 carrier fit on the identical design matrix "
-            "(implied_lambda0 ≈ 0.00995 for P2_alone, ≈ 0.0107 median across the "
-            "six configurations) and constrains lambda_0 * rho_T ≈ 0.20 g cm^-3. "
-            "The two are different estimators on different carriers; alpha_1_lambda0 "
-            "must not be read as the final lambda_0."
+            "Part B's direct P^2 carrier fit on the identical 3,132-Cepheid design "
+            "matrix (implied_lambda0 = 0.01130 for P2_alone, 0.01164 six-model "
+            "median across anchor and control configurations), constraining "
+            "lambda_0 * rho_T = 0.226 +/- 0.084 g cm^-3 (P2_alone) and "
+            "0.233 +/- 0.086 g cm^-3 (six-model median). The two are different "
+            "estimators on different carriers; alpha_1_lambda0 must not be read "
+            "as the final lambda_0."
         ),
         "interpretation": (
             "alpha = 1 (ln q proportional to rho_T/<rho>) predicts that the "
             "environmental carrier is quadratic in period, X*(P/10 d)^2, "
             "because <rho> ∝ P^-2. Tested directly against X*logP and "
-            "X*(logP)^2 in Part B on the identical design matrix, X*(P/10 d)^2 "
-            "is preferred in all six configurations and constrains the "
-            "amplitude-sector product lambda_0 * rho_T ≈ 0.20 g cm^-3 "
-            "(lambda_0 ≈ 0.010 at rho_T = 20 g cm^-3)."
+            "X*(logP)^2 in Part B on the identical 3,132-Cepheid design matrix, "
+            "X*(P/10 d)^2 is preferred in all six configurations and constrains "
+            "the amplitude-sector product lambda_0 * rho_T = 0.233 +/- 0.086 g cm^-3 "
+            "(six-model median; 0.226 +/- 0.084 g cm^-3 for standalone P2_alone; "
+            "lambda_0 = 0.0116 median at rho_T = 20 g cm^-3)."
         ),
     }
     return out
@@ -187,8 +190,14 @@ def part_b():
     z_idx = np.where(q == "ZW")[0][0]
     # In SH0ES L_R22.txt, bW is the centered variable log10(P / 10 d) = log10(P) - 1.
     # True log10(P / 1 d) requires adding 1.0 on Cepheid rows.
+    # Use explicit row classification from Step 34 rather than |logP| > 0 so exact P = 10 d pivot Cepheids are retained (N = 3,132).
     logP_centered = L[:, b_idx]
-    cep_mask = np.abs(logP_centered) > 0
+    _, _, row_classes_init, _ = fl.build_tep_columns(
+        L, q, host_sigma, host_screening, sigma_ref,
+        x_mode="centered", anchor_convention="anchor_screened_physical",
+        y_source=y_source,
+    )
+    cep_mask = np.array([rc == "Cepheid" for rc in row_classes_init], dtype=bool)
     logP_true = np.where(cep_mask, logP_centered + 1.0, 0.0)
     z_term = L[:, z_idx]
     P = np.where(cep_mask, 10.0 ** logP_true, 0.0)
@@ -331,6 +340,27 @@ def part_c_and_d(pa, pb):
     lambda0_rho_T_product = (kappa_fit_abs / gamma_w) * rho_env_10d
     lambda0_rho_T_product_err = (kappa_fit_err / gamma_w) * rho_env_10d
 
+    # Six-model median across P2_alone, P2_plus_kappaZ, kappa0_P2_kappaZ (x 2 anchor conventions),
+    # harmonizing exactly with Step 63 unified-response closure on the 3,132-Cepheid mask.
+    p2_six_rows = [
+        r for r in pb
+        if isinstance(r, dict)
+        and r.get("model") in ("P2_alone", "P2_plus_kappaZ", "kappa0_P2_kappaZ")
+        and "implied_lambda0" in r
+    ]
+    if p2_six_rows:
+        lam0_six_med = float(np.median([r["implied_lambda0"] for r in p2_six_rows]))
+        lam0_rhot_six_med = float(lam0_six_med * RHO_T)
+        lam0_rhot_six_med_err = float(
+            np.median([float(r["kappa_P2_6_err"]) / gamma_w * rho_env_10d for r in p2_six_rows])
+        )
+        kappa_pred_10d_six_med = float(gamma_w * lam0_six_med * ratio_env_10d)
+    else:
+        lam0_six_med = float(lambda0_rho_T_product / RHO_T)
+        lam0_rhot_six_med = float(lambda0_rho_T_product)
+        lam0_rhot_six_med_err = float(lambda0_rho_T_product_err)
+        kappa_pred_10d_six_med = float(kappa_fit_abs)
+
     # Conditional inversions:
     # 1. At fixed unit transport lambda_0 = 1.0:
     rho_T_from_cepheids = lambda0_rho_T_product / lambda0_unit_transport_benchmark
@@ -376,6 +406,10 @@ def part_c_and_d(pa, pb):
             "kappa_P2_fitted_err_mag": kappa_fit_err,
             "lambda0_rho_T_product_g_cm3": lambda0_rho_T_product,
             "lambda0_rho_T_product_err_g_cm3": lambda0_rho_T_product_err,
+            "lambda0_six_model_median": lam0_six_med,
+            "lambda0_rho_T_six_model_median_g_cm3": lam0_rhot_six_med,
+            "lambda0_rho_T_six_model_median_err_g_cm3": lam0_rhot_six_med_err,
+            "kappa_pred_10d_six_model_median_mag": kappa_pred_10d_six_med,
             "rho_T_inferred_from_SH0ES_Cepheids_at_lambda1_g_cm3": rho_T_from_cepheids,
             "rho_T_inferred_from_SH0ES_Cepheids_err_g_cm3": rho_T_from_cepheids_err,
             "rho_T_GNSS_25yr_g_cm3": 20.0,
@@ -405,7 +439,12 @@ def part_b_eiv():
     b_idx = np.where(q == "bW")[0][0]
     z_idx = np.where(q == "ZW")[0][0]
     logP_centered = L[:, b_idx]
-    cep_mask = np.abs(logP_centered) > 0
+    _, _, row_classes_init, _ = fl.build_tep_columns(
+        L, q, host_sigma, host_screening, sigma_ref,
+        x_mode="centered", anchor_convention="anchor_screened_physical",
+        y_source=y_source,
+    )
+    cep_mask = np.array([rc == "Cepheid" for rc in row_classes_init], dtype=bool)
     logP_true = np.where(cep_mask, logP_centered + 1.0, 0.0)
     z_term = L[:, z_idx]
     P = np.where(cep_mask, 10.0 ** logP_true, 0.0)

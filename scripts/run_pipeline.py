@@ -75,6 +75,11 @@ from scripts.steps.step_42_tep_native_ladder import run as step_42_run
 from scripts.steps.step_43_toy_recovery_experiment import run as step_43_run
 from scripts.steps.step_44_joint_distance_redshift_likelihood import run as step_44_run
 from scripts.steps.step_45_full_ladder_h0_propagation import run as step_45_run
+# NOTE: two scripts share the prefix `step_36_`. The pipeline runs the blinded-TRGB/DR4-Cepheid
+# step below; `step_36_apparent_hubble_environment_likelihood.py` is a separate standalone analysis with
+# its own output JSON. The prefix is retained so manuscript and test references to
+# `step_36_blinded_trgb_2026_and_dr4_cepheids.json` remain valid.
+from scripts.steps.step_36_blinded_trgb_2026_and_dr4_cepheids import main as step_36_run
 from scripts.steps.step_47_anchor_double_counting_audit import main as step_47_run
 from scripts.steps.step_48_pantheon_velocity_covariance import main as step_48_run
 from scripts.steps.step_51_recent_velocity_sensitivity import run as step_51_run
@@ -592,6 +597,16 @@ def run_pipeline():
         step_times['Step 45'] = time.time() - t0
         set_step_logger(pipeline_logger)
         print_status("Step 45 (Full-Ladder Propagation) completed successfully.", "SUCCESS")
+
+        # --- Step 36: Blinded TRGB / Gaia DR4 cross-check ---
+        # Executed after Step 45 so the TRGB covariance sensitivity can use the
+        # baseline SH0ES host-modulus covariance exported by the full-ladder fit.
+        print_status(">>> STEP 36: Blinded TRGB 2026 and Gaia DR4 Cepheids", "TITLE")
+        t0 = time.time()
+        step_36_run()
+        step_times['Step 36'] = time.time() - t0
+        set_step_logger(pipeline_logger)
+        print_status("Step 36 (Blinded TRGB / Gaia DR4) completed successfully.", "SUCCESS")
 
         # --- Step 47: Anchor double-counting audit ---
         print_status(">>> STEP 47: Hierarchical Anchor Model Audit", "TITLE")

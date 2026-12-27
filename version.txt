@@ -1,5 +1,5 @@
-v0.13 (Kingston upon Hull) — 15 December 2026 — Stellar-envelope boundary-value derivation and multi-probe TRGB, Mira, and geometric anchor concordance
+v0.14 (Kingston upon Hull) — 27 December 2026 — Estimator hierarchy, blinded HST/ACS TRGB verification, and covariance audit
 
-- Solved the nested stellar-envelope boundary-value problem to derive the Cepheid pulsation response scale from the environmental screening operator without introducing a separate galactic density threshold
-- Established quantitative concordance between unscreened outer-disk Cepheid period contraction and matched Tip of the Red Giant Branch, Mira variable, surface-brightness-fluctuation, and geometric megamaser distance anchors within shared host potentials
-- Added errors-in-variables central velocity-dispersion sensitivity controls across the full distance-ladder likelihood and synchronized companion references
+- Clarified the estimator hierarchy, promoting the generative multi-block likelihood (H_app = 68.69 +/- 1.45 km/s/Mpc, 0.84 sigma from Planck) as the primary cosmological estimate alongside the redshift-block and matrix-propagation sensitivity checks.
+- Integrated the blinded 2026 HST/ACS outer-halo TRGB differential across 15 shared hosts (+0.0520 +/- 0.0291 mag overall; +0.0875 +/- 0.0375 mag in deep hosts; positive inner-sigma ordering in all 15 leave-one-host-out refits).
+- Updated the disk-invariant anchor and full-covariance ladder propagation audit, and standardized equation boxing and numbering.

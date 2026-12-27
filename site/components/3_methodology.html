@@ -2,314 +2,314 @@
 
 <h3>2.1 Public Distance-Ladder Data and Independent Sample Reconstruction</h3>
 <p>
-    The empirical distance ladder is reconstructed from the public R22 data release, comprising the 3,490-row generalized least-squares design matrix, data vector, full covariance matrix, and the Pantheon+SH0ES supernova catalogue (Scolnic et al. 2022; Brout et al. 2022). Solving the unmodified baseline system yields $H_0 = 73.0434 \pm 1.0072\ {\rm km\,s^{-1}\,Mpc^{-1}}$ with $\chi^2 = 3552.7063$ for 3,444 degrees of freedom, reproducing the published SH0ES solution.
+ The empirical distance ladder is reconstructed from the public R22 data release, comprising the 3,490-row generalized least-squares design matrix, data vector, full covariance matrix, and the Pantheon+SH0ES supernova catalogue (Scolnic et al. 2022; Brout et al. 2022). Solving the unmodified baseline system yields $H_0 = 73.0434 \pm 1.0072\ {\rm km\,s^{-1}\,Mpc^{-1}}$ with $\chi^2 = 3552.7063$ for 3,444 degrees of freedom, reproducing the published SH0ES solution.
 </p>
 
 <p>
-    The R22 calibrator sample contains 42 SNe Ia situated in 37 distinct host galaxies. In the host-level inference, the independent statistical unit is the individual host galaxy, as all Cepheids and multiple SNe within a single galaxy share the same host potential well. Each supernova is matched to its host galaxy using exact R22 catalogue identifiers and PGC numbers, strictly excluding angular nearest-neighbour heuristics. All 37 distinct host galaxies have measured positive Hubble-flow redshifts ($z_{\rm HD} > 0$). Of these, 34 satisfy the Hubble-flow union cut ($z_{\rm CMB} > 0.0035$ or $z_{\rm HD} > 0.0035$); 33 of those have matching Cepheid design-matrix entries and enter the primary generative likelihood.
+ The R22 calibrator sample contains 42 SNe Ia situated in 37 distinct host galaxies. In the host-level inference, the independent statistical unit is the individual host galaxy, as all Cepheids and multiple SNe within a single galaxy share the same host potential well. Each supernova is matched to its host galaxy using exact R22 catalogue identifiers and PGC numbers, strictly excluding angular nearest-neighbour heuristics. All 37 distinct host galaxies have measured positive Hubble-flow redshifts ($z_{\rm HD} > 0$). Of these, 34 satisfy the Hubble-flow union cut ($z_{\rm CMB} > 0.0035$ or $z_{\rm HD} > 0.0035$); 33 of those have matching Cepheid design-matrix entries and enter the primary generative likelihood.
 </p>
 
 <h3>2.2 Local Inner-Potential Coordinate</h3>
 <p>
-    The TEP clock response is sourced by the gravitational potential at the pulsation site, not by the asymptotic halo. SH0ES Cepheid fields occupy inner-to-mid disk radii ($r_{\rm Cep} \sim 1.8 R_d$) where the potential is baryon-dominated; the relevant coordinate is therefore the local inner-region stellar velocity dispersion $\sigma_{*,i}$, which tracks the enclosed inner potential and is obtained from inclination-independent stellar spectroscopy. For each of the 37 hosts and the ladder anchors, $\sigma_{*,i}$ is compiled from the published literature with full per-host provenance (Appendix B): direct stellar-absorption measurements for 18 hosts (H&eacute;raudeau et al. 1999; Ho et al. 2009; Kormendy &amp; Ho 2013; the Riess et al. 2022 calibrator compilation) and calibrated H&nbsp;I linewidth dispersion proxies for the remaining 19 hosts (Campbell et al. 2014 6dFGSv). The anchor endpoint is constructed identically from local stellar dispersions at the Cepheid calibration sites (Milky Way solar neighbourhood $\sigma_z = 30.0\ {\rm km\,s^{-1}}$, LMC disk $24.0\ {\rm km\,s^{-1}}$, NGC 4258 intermediate annulus $115.0\ {\rm km\,s^{-1}}$), so the environmental coordinate subtracts like for like.
+ The TEP clock response is sourced by the gravitational potential at the pulsation site, not by the asymptotic halo. SH0ES Cepheid fields occupy inner-to-mid disk radii ($r_{\rm Cep} \sim 1.8 R_d$) where the potential is baryon-dominated; the relevant coordinate is therefore the local inner-region stellar velocity dispersion $\sigma_{*,i}$, which tracks the enclosed inner potential and is obtained from inclination-independent stellar spectroscopy. For each of the 37 hosts and the ladder anchors, $\sigma_{*,i}$ is compiled from the published literature with full per-host provenance (Appendix B): direct stellar-absorption measurements for 18 hosts (H&eacute;raudeau et al. 1999; Ho et al. 2009; Kormendy &amp; Ho 2013; the Riess et al. 2022 calibrator compilation) and calibrated H&nbsp;I linewidth dispersion proxies for the remaining 19 hosts (Campbell et al. 2014 6dFGSv). The anchor endpoint is constructed identically from local stellar dispersions at the Cepheid calibration sites (Milky Way solar neighbourhood $\sigma_z = 30.0\ {\rm km\,s^{-1}}$, LMC disk $24.0\ {\rm km\,s^{-1}}$, NGC 4258 intermediate annulus $115.0\ {\rm km\,s^{-1}}$), so the environmental coordinate subtracts like for like.
 </p>
 
 <div class="equation">
-    \begin{equation}
-    U_i = S_i\,\sigma_{*,i}^2 ,
-    \qquad
-    \Phi \sim U_i ,
-    \label{eq:uphi}
-    \end{equation}
+ \begin{equation}
+ U_i = S_i\,\sigma_{*,i}^2 ,
+ \qquad
+ \Phi \sim U_i ,
+ \label{eq:uphi}
+ \end{equation}
 </div>
 
 <p>
-    A homogeneous whole-galaxy alternative, $u_\phi = V_{\rm rot}/\sqrt{2}$ from pinned HyperLEDA maximum rotation velocities, is retained as a documented robustness coordinate. The two coordinates are not interchangeable: $V_{\rm rot}$ probes the outer dark-halo potential at tens of kpc and requires $1/\sin i$ deprojection that is unstable for the eight Hubble-flow hosts at $i &lt; 40^\circ$, whereas $\sigma_*$ measures the inner baryonic potential inhabited by the Cepheids. Direct comparison (Section 4; Step 64) confirms that the environmental response tracks the local coordinate and is attenuated under the global rotation proxy, establishing coordinate validity rather than proxy convenience.
+ A homogeneous whole-galaxy alternative, $u_\phi = V_{\rm rot}/\sqrt{2}$ from pinned HyperLEDA maximum rotation velocities, is retained as a documented robustness coordinate. The two coordinates are not interchangeable: $V_{\rm rot}$ probes the outer dark-halo potential at tens of kpc and requires $1/\sin i$ deprojection that is unstable for the eight Hubble-flow hosts at $i &lt; 40^\circ$, whereas $\sigma_*$ measures the inner baryonic potential inhabited by the Cepheids. Direct comparison (Section 4; Step 64) confirms that the environmental response tracks the local coordinate and is attenuated under the global rotation proxy, establishing coordinate validity rather than proxy convenience.
 </p>
 
 <p>
-    Because the master $\sigma_*$ compilation carries non-negligible per-host measurement uncertainties (median fractional error $12.1\%$, maximum $53.7\%$, with six hosts above $20\%$) across two distinct measurement methods, Step 01 propagates the tabulated catalog uncertainty $e_{{\rm cat},i}$, measurement method, and traceability class into the processed host table (<code>hosts_processed.csv</code>), and every primary environmental inference is evaluated both at the exact-regressor baseline and under a uniform hierarchical latent-variable errors-in-variables (EIV) measurement model (<code>scripts/utils/sigma_eiv.py</code>; Steps 09, 39, 41, 52, 62, 65, and 66). Each host's true inner-potential scale $\sigma_i = e^{u_i} &gt; 0$ is assigned an empirical-Bayes log-normal population prior $u_i \sim \mathcal{N}(\mu_{u,m(i)}, \tau_{u,m(i)}^2)$ fitted separately to the direct stellar-absorption and H&nbsp;I-proxy tiers from the kinematic catalogue alone, with total observational error $e_{{\rm tot},i}^2 = e_{{\rm cat},i}^2 + (f_{{\rm sys},m(i)}\sigma_{{\rm obs},i})^2$ ($f_{\rm sys} = 0.05$ for direct stellar absorption and $0.10$ for H&nbsp;I linewidth proxies, bracketing catalog-only $0\%/0\%$ and elevated $5\%/15\%$ sensitivity floors). The nonlinear transformation $X_i(\sigma_i) = (S_i \sigma_i^2 - \sigma_{\rm ref}^2)/c^2$ (and each bounded response functional $g(\sigma_i, S_i)$) is marginalized exactly via 64-point Gauss&ndash;Legendre quadrature in the host-level velocity and TRGB likelihoods, and via exact QR/Schur Gram projection over 12,000 per-host posterior draws in the 3,490-row full-covariance SH0ES ladder likelihood.
+ Because the master $\sigma_*$ compilation carries non-negligible per-host measurement uncertainties (median fractional error $12.1\%$, maximum $53.7\%$, with six hosts above $20\%$) across two distinct measurement methods, Step 01 propagates the tabulated catalog uncertainty $e_{{\rm cat},i}$, measurement method, and traceability class into the processed host table (<code>hosts_processed.csv</code>), and every primary environmental inference is evaluated both at the exact-regressor baseline and under a uniform hierarchical latent-variable errors-in-variables (EIV) measurement model (<code>scripts/utils/sigma_eiv.py</code>; Steps 09, 39, 41, 52, 62, 65, and 66). Each host's true inner-potential scale $\sigma_i = e^{u_i} &gt; 0$ is assigned an empirical-Bayes log-normal population prior $u_i \sim \mathcal{N}(\mu_{u,m(i)}, \tau_{u,m(i)}^2)$ fitted separately to the direct stellar-absorption and H&nbsp;I-proxy tiers from the kinematic catalogue alone, with total observational error $e_{{\rm tot},i}^2 = e_{{\rm cat},i}^2 + (f_{{\rm sys},m(i)}\sigma_{{\rm obs},i})^2$ ($f_{\rm sys} = 0.05$ for direct stellar absorption and $0.10$ for H&nbsp;I linewidth proxies, bracketing catalog-only $0\%/0\%$ and elevated $5\%/15\%$ sensitivity floors). The nonlinear transformation $X_i(\sigma_i) = (S_i \sigma_i^2 - \sigma_{\rm ref}^2)/c^2$ (and each bounded response functional $g(\sigma_i, S_i)$) is marginalized exactly via 64-point Gauss&ndash;Legendre quadrature in the host-level velocity and TRGB likelihoods, and via exact QR/Schur Gram projection over 12,000 per-host posterior draws in the 3,490-row full-covariance SH0ES ladder likelihood.
 </p>
 
 <h3>2.3 Environmental Screening Formulation</h3>
 <p>
-    The scalar field sector in TEP acts through two distinct macroscopic operators governed by Rules 10, 11, and 22: the Temporal Shear suppression operator $\mathcal{S}_\Sigma(\mathcal{E})$ and the clock-amplitude response $A(\phi)$. The macroscopic shear operator $\mathcal{S}_\Sigma(\mathcal{E})$ suppresses spatial clock-rate gradients and the corresponding Einstein-frame anomalous accelerations in dense environments ($\mathcal{S}_\Sigma \to 0$ in screened matter), recovering standard General Relativity for gravitational orbits. By contrast, the clock amplitude $A(\phi) = \exp(-\phi / M_{\rm Pl})$ tracks potential depth monotonically: proper-time clock rates run slower in deeper gravitational wells ($A &lt; 1$), and this clock slowing continues inside screened matter without vanishing, preserving gravitational redshift.
+ The scalar field sector in TEP acts through two distinct macroscopic operators governed by the Temporal Shear, environmental screening, and hierarchical potential-well principles of Paper 0: the Temporal Shear suppression operator $\mathcal{S}_\Sigma(\mathcal{E})$ and the clock-amplitude response $A(\phi)$. The macroscopic shear operator $\mathcal{S}_\Sigma(\mathcal{E})$ suppresses spatial clock-rate gradients and the corresponding Einstein-frame anomalous accelerations in dense environments ($\mathcal{S}_\Sigma \to 0$ in screened matter), recovering standard General Relativity for gravitational orbits. By contrast, the clock amplitude $A(\phi) = \exp(-\phi / M_{\rm Pl})$ tracks potential depth monotonically: proper-time clock rates run slower in deeper gravitational wells ($A &lt; 1$), and this clock slowing continues inside screened matter without vanishing, preserving gravitational redshift.
 </p>
 
 <p>
-    In galaxy halos, the two-body environmental suppression factor $S_i = S_{{\rm local},i} S_{{\rm group},i}$ parameterizes the shear suppression of the host's extended potential well within its surrounding group or cluster environment. In local high-density stellar cores (such as inner M31 or LMC centers), the local potential depth is deepest, causing local clocks to run slowest ($A &lt; 1$), while the associated environmental ordering sets the sign of the observed positive Period&ndash;Luminosity offset ($\Delta W > 0$) relative to diffuse outer-disk Cepheids through the amplitude-sector response. Host disk scale lengths are evaluated from RC3 isophotal diameters ($R_{25} = D_{25}/2$, $R_d = R_{25}/3.2$, $z_d = 0.1 R_d$) and stellar mass densities $\rho_i$ are computed at representative Cepheid radii ($r_{\rm Cep} = 1.8 R_d$), where the local exponential-disk surface density $\Sigma_{*,i}(r_{\rm Cep}) = 2\rho_i z_{d,i}$ generates vertical planar-disk Gauss-law acceleration $g_{{\rm disk},i} = 2\pi G\Sigma_{*,i} = 4\pi G\rho_i z_{d,i}$. Evaluating Paper 0's exact kinetic invariant $\xi_{{\rm disk},i} \equiv g_{{\rm disk},i}^2/(2g_t^2)$ against the cosmic-drift acceleration threshold $g_t = cH_0/2 = 3.27\times 10^{-10}\ {\rm m\,s^{-2}}$ eliminates any free galaxy-scale density parameter: across the SH0ES spiral host sample (median RC3 scale height $z_d = 388.1\ {\rm pc}$), $g_{\rm disk} = g_t$ crosses automatically at $\rho_* = g_t/(4\pi G z_d) = 0.482\ M_\odot\,{\rm pc}^{-3}$, reproducing the single-scale median-thickness approximation ($0.50\ M_\odot\,{\rm pc}^{-3}$) to $r = 0.9919$ across all 37 hosts while improving the Step 63 full-ladder GLS $\Delta\chi^2$ from $6.17$ to $7.12$ alone and from $7.04$ to $8.85$ jointly with metallicity (Step 68, <code>results/outputs/step_68_disk_invariant_and_multiprobe_concordance.json</code>). Group-scale density is obtained from the Tully (2015) 2MRS group catalogue Table 5 via exact PGC matching. The total zero-density-parameter continuous screening factor is:
-</p>
-
-<div class="equation">
-    \begin{align}
-    S_{{\rm local},i} &= \left(1 + \xi_{{\rm disk},i}\right)^{-1} = \left[1 + \frac{(4\pi G\,\rho_i\,z_{d,i})^2}{2\,g_t^2}\right]^{-1} , \\
-    S_{{\rm group},i} &= \left[1 + \left(\frac{N_{{\rm mb},i}}{10}\right)^{1.2}\right]^{-1} , \\
-    S_i &= S_{{\rm local},i} S_{{\rm group},i} .
-    \label{eq:screening}
-    \end{align}
-</div>
-
-<p>
-    The screened potential scale for each host is $U_i = S_i \sigma_{*,i}^2$. The assignment is positional: $S_i$ is the source-side suppression — the host's potential well sources the local field level through its effective scalar charge, which the shear-sector operator $\mathcal{S}_\Sigma$ suppresses at the habitat density — while the probe-side clock-amplitude response $\mathcal{S}_A$, evaluated at the Cepheid's own material density, is a per-source constant absorbed into the channel coefficient $\kappa_{\rm Cep}$ (Appendix C). For likelihood evaluation, the dimensionless centered environmental regressor is defined as:
+ In galaxy halos, the two-body environmental suppression factor $S_i = S_{{\rm local},i} S_{{\rm group},i}$ parameterizes the shear suppression of the host's extended potential well within its surrounding group or cluster environment. In local high-density stellar cores (such as inner M31 or LMC centers), the local potential depth is deepest, causing local clocks to run slowest ($A &lt; 1$), while the associated environmental ordering sets the sign of the observed positive Period&ndash;Luminosity offset ($\Delta W > 0$) relative to diffuse outer-disk Cepheids through the amplitude-sector response. Host disk scale lengths are evaluated from RC3 isophotal diameters ($R_{25} = D_{25}/2$, $R_d = R_{25}/3.2$, $z_d = 0.1 R_d$) and stellar mass densities $\rho_i$ are computed at representative Cepheid radii ($r_{\rm Cep} = 1.8 R_d$), where the local exponential-disk surface density $\Sigma_{*,i}(r_{\rm Cep}) = 2\rho_i z_{d,i}$ generates vertical planar-disk Gauss-law acceleration $g_{{\rm disk},i} = 2\pi G\Sigma_{*,i} = 4\pi G\rho_i z_{d,i}$. Evaluating Paper 0's exact kinetic invariant $\xi_{{\rm disk},i} \equiv g_{{\rm disk},i}^2/(2g_t^2)$ against the cosmic-drift acceleration threshold $g_t = cH_0/2 = 3.40\times 10^{-10}\ {\rm m\,s^{-2}}$ ($3.27\times 10^{-10}\ {\rm m\,s^{-2}}$ at the Planck anchor $H_0 = 67.4$) eliminates any free galaxy-scale density parameter: across the SH0ES spiral host sample (median RC3 scale height $z_d = 388.1\ {\rm pc}$), $g_{\rm disk} = g_t$ crosses automatically at $\rho_* = g_t/(4\pi G z_d) = 0.482\text{--}0.500\ M_\odot\,{\rm pc}^{-3}$, reproducing the single-scale median-thickness approximation ($0.50\ M_\odot\,{\rm pc}^{-3}$) to $r = 0.9917$ across all 37 hosts while improving the Step 63 full-ladder GLS $\Delta\chi^2$ in three of four audited configurations — from $7.30$ to $7.58$ ($+0.28$) standalone under physical anchor screening, and from $7.85$ to $8.46$ ($+0.61$) standalone and $13.95$ to $14.87$ ($+0.92$) jointly with metallicity under reference-zero anchoring — with a marginal $-0.12$ shift from $10.09$ to $9.97$ jointly with metallicity under physical anchor screening (Step 68, <code>results/outputs/step_68_disk_invariant_and_multiprobe_concordance.json</code>). Group-scale density is obtained from the Tully (2015) 2MRS group catalogue Table 5 via exact PGC matching. The total zero-density-parameter continuous screening factor is:
 </p>
 
 <div class="equation">
-    \begin{equation}
-    \widetilde X_i = \frac{U_i - U_{\rm ref}}{c^2} - \left\langle \frac{U - U_{\rm ref}}{c^2} \right\rangle ,
-    \label{eq:centered_x}
-    \end{equation}
+ \begin{align}
+ S_{{\rm local},i} &= \left(1 + \xi_{{\rm disk},i}\right)^{-1} = \left[1 + \frac{(4\pi G\,\rho_i\,z_{d,i})^2}{2\,g_t^2}\right]^{-1} , \\
+ S_{{\rm group},i} &= \left[1 + \left(\frac{N_{{\rm mb},i}}{10}\right)^{1.2}\right]^{-1} , \\
+ S_i &= S_{{\rm local},i} S_{{\rm group},i} .
+ \label{eq:screening}
+ \end{align}
 </div>
 
 <p>
-    where centering guarantees that the fitted environmental slope is mathematically invariant to the choice of reference scale $U_{\rm ref}$. Equivalently, normalizing potential depth to $\sigma_0 \equiv 100\ {\rm km\,s^{-1}}$ via $\hat{X}_i \equiv (U_i - U_{\rm ref})/\sigma_0^2 = (c/\sigma_0)^2 X_i$ expresses the response directly as an order-unity magnitude shift per $(100\ {\rm km\,s^{-1}})^2$ of screened dispersion depth: $\Delta\mu_i = \hat{\kappa}_{\rm Cep}\,\hat{X}_i$, where $\hat{\kappa}_{\rm Cep} \equiv \kappa_{\rm Cep}(\sigma_0/c)^2 = 0.136\ {\rm mag}$ at $\kappa_{\rm Cep}^{\rm equiv} = 1.220\times 10^6\ {\rm mag}$ ($\hat{\kappa}_{\rm gal} = 0.107\ {\rm mag}$ at the canonical benchmark $\kappa_{\rm gal} = 0.960\times 10^6\ {\rm mag}$, and $\hat{\Gamma}_X = \Gamma_X(\sigma_0/c)^2 = 4.28\ {\rm km\,s^{-1}\,Mpc^{-1}}$).
+ The screened potential scale for each host is $U_i = S_i \sigma_{*,i}^2$. The assignment is positional: $S_i$ is the source-side suppression — the host's potential well sources the local field level through its effective scalar charge, which the shear-sector operator $\mathcal{S}_\Sigma$ suppresses at the habitat density — while the probe-side clock-amplitude response $\mathcal{S}_A$, evaluated at the Cepheid's own material density, is a per-source constant absorbed into the channel coefficient $\kappa_{\rm Cep}$ (Appendix C). For likelihood evaluation, the dimensionless centered environmental regressor is defined as:
+</p>
+
+<div class="equation">
+ \begin{equation}
+ \widetilde X_i = \frac{U_i - U_{\rm ref}}{c^2} - \left\langle \frac{U - U_{\rm ref}}{c^2} \right\rangle ,
+ \label{eq:centered_x}
+ \end{equation}
+</div>
+
+<p>
+ where centering guarantees that the fitted environmental slope is mathematically invariant to the choice of reference scale $U_{\rm ref}$. Equivalently, normalizing potential depth to $\sigma_0 \equiv 100\ {\rm km\,s^{-1}}$ via $\hat{X}_i \equiv (U_i - U_{\rm ref})/\sigma_0^2 = (c/\sigma_0)^2 X_i$ expresses the response directly as an order-unity magnitude shift per $(100\ {\rm km\,s^{-1}})^2$ of screened dispersion depth: $\Delta\mu_i = \hat{\kappa}_{\rm Cep}\,\hat{X}_i$, where $\hat{\kappa}_{\rm Cep} \equiv \kappa_{\rm Cep}(\sigma_0/c)^2 = 0.136\ {\rm mag}$ at $\kappa_{\rm Cep}^{\rm equiv} = 1.220\times 10^6\ {\rm mag}$ ($\hat{\kappa}_{\rm gal} = 0.107\ {\rm mag}$ at the canonical benchmark $\kappa_{\rm gal} = 0.960\times 10^6\ {\rm mag}$, and $\hat{\Gamma}_X = \Gamma_X(\sigma_0/c)^2 = 4.28\ {\rm km\,s^{-1}\,Mpc^{-1}}$).
 </p>
 
 <h3>2.4 Single-Galaxy Internal Differential Methodology</h3>
 <p>
-    To test the TEP clock-rate coupling independently of host-to-host peculiar velocities and distance ladder calibration steps, internal Period&ndash;Luminosity variations are analysed within individual galaxies. In M31 (Andromeda), the homogeneous Pan-STARRS Cepheid catalog (Kodric et al. 2018) containing 2,686 variables is used, comparing Cepheids in the dense inner potential ($R &lt; 5.0$ kpc, mean density $\rho \approx 0.31\ M_\odot\,{\rm pc}^{-3}$) against the diffuse outer disk ($R > 15.0$ kpc, $\rho \approx 0.006\ M_\odot\,{\rm pc}^{-3}$). Spatial restriction to the HST PHAT footprint is also performed. In the Large Magellanic Cloud, fundamental-mode Cepheids from OGLE-IV (Soszy&nacute;ski et al. 2015) are analysed, partitioned by galactocentric radius.
+ To test the TEP clock-rate coupling independently of host-to-host peculiar velocities and distance ladder calibration steps, internal Period&ndash;Luminosity variations are analysed within individual galaxies. In M31 (Andromeda), the homogeneous Pan-STARRS Cepheid catalog (Kodric et al. 2018) containing 2,686 variables is used, comparing Cepheids in the dense inner potential ($R &lt; 5.0$ kpc, mean density $\rho \approx 0.31\ M_\odot\,{\rm pc}^{-3}$) against the diffuse outer disk ($R > 15.0$ kpc, $\rho \approx 0.006\ M_\odot\,{\rm pc}^{-3}$). Spatial restriction to the HST PHAT footprint is also performed. In the Large Magellanic Cloud, fundamental-mode Cepheids from OGLE-IV (Soszy&nacute;ski et al. 2015) are analysed, partitioned by galactocentric radius.
 </p>
 
 <h3>2.5 Generative Endpoint Likelihood and Flow Velocities</h3>
 <p>
-    The host-level expansion relation is evaluated via the generative model:
+ The host-level expansion relation is evaluated via the generative model:
 </p>
 
 <div class="equation">
-    \begin{equation}
-    cz_i = d_i\left(H_{\rm app} + \Gamma_X \widetilde X_i\right) + \epsilon_i ,
-    \label{eq:primary_likelihood}
-    \end{equation}
+ \begin{equation}
+ cz_i = d_i\left(H_{\rm app} + \Gamma_X \widetilde X_i\right) + \epsilon_i ,
+ \label{eq:primary_likelihood}
+ \end{equation}
 </div>
 
 <p>
-    where $d_i = 10^{(\mu_i - 25)/5}\ {\rm Mpc}$, and the Gaussian variance is:
+ where $d_i = 10^{(\mu_i - 25)/5}\ {\rm Mpc}$, and the Gaussian variance is:
 </p>
 
 <div class="equation">
-    \begin{equation}
-    V_i = \sigma_v^2 + \left[\frac{\ln 10}{5} \left|d_i\left(H_{\rm app} + \Gamma_X \widetilde X_i\right)\right|\sigma_{\mu,i}\right]^2 + \sigma_{{\rm int},v}^2 .
-    \end{equation}
+ \begin{equation}
+ V_i = \sigma_v^2 + \left[\frac{\ln 10}{5} \left|d_i\left(H_{\rm app} + \Gamma_X \widetilde X_i\right)\right|\sigma_{\mu,i}\right]^2 + \sigma_{{\rm int},v}^2 .
+ \end{equation}
 </div>
 
 <p>
-    The likelihood is evaluated across a spectrum of peculiar-velocity dispersions: the standard R22 baseline ($\sigma_v = 250\ {\rm km\,s^{-1}}$), alternative velocity scales ($150\ {\rm km\,s^{-1}}$ and $500\ {\rm km\,s^{-1}}$), and the data-driven residual velocity scatter after bulk-flow removal from Pantheon+ ($\sigma_v = 182.1\ {\rm km\,s^{-1}}$). Because the intrinsic-scatter parameter $\sigma_{{\rm int},v}$ enters the variance only through the sum $\sigma_v^2 + \sigma_{{\rm int},v}^2$, the likelihood identifies a single quantity &mdash; the total velocity-space scatter &mdash; rather than $\sigma_v$ and $\sigma_{{\rm int},v}$ separately. With $\sigma_{{\rm int},v}$ free, any adopted $\sigma_v$ below the data-implied total is compensated by the fitted $\sigma_{{\rm int},v}$, so the $\sigma_v = 150$ and $182.1\ {\rm km\,s^{-1}}$ variants are reparameterizations of a single optimum rather than distinct fits; the likelihood-implied total is reported with the results ($\sigma_{\rm tot} \approx 210\text{--}226\ {\rm km\,s^{-1}}$ across the cz-space and $H_0$-space likelihoods), and the canonical $\sigma_v = 250\ {\rm km\,s^{-1}}$ convention sits mildly above it, pinning $\sigma_{{\rm int},v}$ at its lower bound.
+ The likelihood is evaluated across a spectrum of peculiar-velocity dispersions: the standard R22 baseline ($\sigma_v = 250\ {\rm km\,s^{-1}}$), alternative velocity scales ($150\ {\rm km\,s^{-1}}$ and $500\ {\rm km\,s^{-1}}$), and the data-driven residual velocity scatter after bulk-flow removal from Pantheon+ ($\sigma_v = 182.1\ {\rm km\,s^{-1}}$). Because the intrinsic-scatter parameter $\sigma_{{\rm int},v}$ enters the variance only through the sum $\sigma_v^2 + \sigma_{{\rm int},v}^2$, the likelihood identifies a single quantity &mdash; the total velocity-space scatter &mdash; rather than $\sigma_v$ and $\sigma_{{\rm int},v}$ separately. With $\sigma_{{\rm int},v}$ free, any adopted $\sigma_v$ below the data-implied total is compensated by the fitted $\sigma_{{\rm int},v}$, so the $\sigma_v = 150$ and $182.1\ {\rm km\,s^{-1}}$ variants are reparameterizations of a single optimum rather than distinct fits; the likelihood-implied total is reported with the results ($\sigma_{\rm tot} \approx 210\text{--}226\ {\rm km\,s^{-1}}$ across the cz-space and $H_0$-space likelihoods), and the canonical $\sigma_v = 250\ {\rm km\,s^{-1}}$ convention sits mildly above it, pinning $\sigma_{{\rm int},v}$ at its lower bound.
 </p>
 
 <h3>2.6 The TEP-Native Generative Distance Ladder</h3>
 <p>
-    In standard distance-ladder linear regression, host distance moduli $\mu_i$ are treated as unconstrained latent parameters. The linear design matrix does not generically erase observation-level Cepheid perturbations (as confirmed by the unbiased ensemble recovery of raw row-level injections in Step 34: pull mean $+0.12$ with unit scatter over 200 covariance-level realizations). What it cannot identify without external constraints is an environmental perturbation that is mathematically equivalent to shifting the latent host modulus, because the 37 unconstrained $\mu_i$ parameters absorb the host-level shift ($\hat{\mu}_i \to \mu_i - \kappa_{\rm Cep} X_i$).
+ In standard distance-ladder linear regression, host distance moduli $\mu_i$ are treated as unconstrained latent parameters. The linear design matrix does not generically erase observation-level Cepheid perturbations (as confirmed by the unbiased ensemble recovery of raw row-level injections in Step 34: pull mean $+0.12$ with unit scatter over 200 covariance-level realizations). What it cannot identify without external constraints is an environmental perturbation that is mathematically equivalent to shifting the latent host modulus, because the 37 unconstrained $\mu_i$ parameters absorb the host-level shift ($\hat{\mu}_i \to \mu_i - \kappa_{\rm Cep} X_i$).
 </p>
 
 <p>
-    The true generative observable model couples the observed Cepheid distance moduli $\mu_i^{\rm obs} = \mu_i^{\rm true} - \kappa_{\rm Cep} X_i$ directly to the observed Hubble-flow relation $cz_i = d_i^{\rm true}(H_{\rm app} + \beta_X X_i) + v_i$. The identifiable physical combination is:
-</p>
-
-<div class="equation">
-    \begin{equation}
-    \Gamma_X = \beta_X + \left(\frac{\ln 10}{5}\right) H_{\rm app} \kappa_{\rm Cep} .
-    \label{eq:gamma_relation}
-    \end{equation}
-</div>
-
-<p>
-    ($\Gamma_X$ here is a velocity-space slope in ${\rm km\,s^{-1}\,Mpc^{-1}}$, distinct from the dimensionless channel projector of the same letter in the Paper 0 transfer map.)
-</p>
-
-<p>
-    In the generative ladder formulation, the relation is evaluated directly in expansion-rate space across the $N=33$ Hubble-flow SN Ia hosts with Cepheid calibrations ($z_{\rm HD} > 0.0035$ or $z_{\rm CMB} > 0.0035$, excluding local anchors):
+ The true generative observable model couples the observed Cepheid distance moduli $\mu_i^{\rm obs} = \mu_i^{\rm true} - \kappa_{\rm Cep} X_i$ directly to the observed Hubble-flow relation $cz_i = d_i^{\rm true}(H_{\rm app} + \beta_X X_i) + v_i$. The identifiable physical combination is:
 </p>
 
 <div class="equation">
-    \begin{equation}
-    H_{0,i} \equiv \frac{cz_i}{d_i^{\rm SH0ES}} = H_{\rm app} + \Gamma_X \widetilde X_i + \epsilon_i ,
-    \label{eq:generative_wls}
-    \end{equation}
+ \begin{equation}
+ \Gamma_X = \beta_X + \left(\frac{\ln 10}{5}\right) H_{\rm app} \kappa_{\rm Cep} .
+ \label{eq:gamma_relation}
+ \end{equation}
 </div>
 
 <p>
-    where $d_i^{\rm SH0ES} = 10^{(\mu_i^{\rm SH0ES}-25)/5}$ Mpc, and each host is weighted by its inverse total variance:
+ ($\Gamma_X$ here is a velocity-space slope in ${\rm km\,s^{-1}\,Mpc^{-1}}$, distinct from the dimensionless channel projector of the same letter in the Paper 0 transfer map.)
+</p>
+
+<p>
+ In the generative ladder formulation, the relation is evaluated directly in expansion-rate space across the $N=33$ Hubble-flow SN Ia hosts with Cepheid calibrations ($z_{\rm HD} > 0.0035$ or $z_{\rm CMB} > 0.0035$, excluding local anchors):
 </p>
 
 <div class="equation">
-    \begin{equation}
-    w_i = \frac{1}{\sigma_{H_0,i}^2} = \frac{d_i^2}{\sigma_v^2 + \left(\frac{\ln 10}{5} cz_i \sigma_{\mu,i}\right)^2} .
-    \label{eq:generative_weights}
-    \end{equation}
+ \begin{equation}
+ H_{0,i} \equiv \frac{cz_i}{d_i^{\rm SH0ES}} = H_{\rm app} + \Gamma_X \widetilde X_i + \epsilon_i ,
+ \label{eq:generative_wls}
+ \end{equation}
 </div>
 
 <p>
-    Because $H_{0,i}$ is scale-invariant across distance, all 33 hosts contribute according to their fractional distance precision. To account for potential cross-host correlations in the SH0ES calibration chain, the model is also evaluated via Generalized Least Squares (GLS) using the full $33\times 33$ covariance matrix $\mathbf{C}_H = \mathbf{J} \mathbf{C}_\mu \mathbf{J}^T + \mathbf{C}_v$, where $\mathbf{C}_\mu = (\mathbf{L}^T \mathbf{C}^{-1} \mathbf{L})^{-1}_{\mu}$ is extracted directly from the inverted 3,490-row SH0ES normal matrix, $\mathbf{J} = \text{diag}(-\frac{\ln 10}{5} H_{0,i})$ is the Jacobian transformation, and $\mathbf{C}_v = \text{diag}(\sigma_v^2/d_i^2)$ is the peculiar velocity dispersion matrix.
-</p>
-
-<p>
-    Under the observing-chain mechanism formalized in Appendix C, the same potential well that produces the environmental period response also imparts a gravitational redshift to the adopted systemic-redshift tracer:
+ where $d_i^{\rm SH0ES} = 10^{(\mu_i^{\rm SH0ES}-25)/5}$ Mpc, and each host is weighted by its inverse total variance:
 </p>
 
 <div class="equation">
-    \begin{equation}
-    1 + z_{{\rm spec},i} = \frac{1 + z_{{\rm path},i}}{r_{{\rm spec},i}} \approx 1 + z_{{\rm path},i} + \frac{\Phi_{{\rm spec},i}}{c^2} .
-    \end{equation}
+ \begin{equation}
+ w_i = \frac{1}{\sigma_{H_0,i}^2} = \frac{d_i^2}{\sigma_v^2 + \left(\frac{\ln 10}{5} cz_i \sigma_{\mu,i}\right)^2} .
+ \label{eq:generative_weights}
+ \end{equation}
 </div>
 
 <p>
-    This shifts the observed velocity by $\Delta(cz)_i = c \Phi_{{\rm spec},i}/c^2 = \Phi_{{\rm spec},i}/c \sim 70\ {\rm m\,s^{-1}}$. When expressed as an apparent expansion-rate slope by dividing by host distance $d_i$, this physical gravitational redshift contributes:
+ Because $H_{0,i}$ is scale-invariant across distance, all 33 hosts contribute according to their fractional distance precision. To account for potential cross-host correlations in the SH0ES calibration chain, the model is also evaluated via Generalized Least Squares (GLS) using the full $33\times 33$ covariance matrix $\mathbf{C}_H = \mathbf{J} \mathbf{C}_\mu \mathbf{J}^T + \mathbf{C}_v$, where $\mathbf{C}_\mu = (\mathbf{L}^T \mathbf{C}^{-1} \mathbf{L})^{-1}_{\mu}$ is extracted directly from the inverted 3,490-row SH0ES normal matrix, $\mathbf{J} = \text{diag}(-\frac{\ln 10}{5} H_{0,i})$ is the Jacobian transformation, and $\mathbf{C}_v = \text{diag}(\sigma_v^2/d_i^2)$ is the peculiar velocity dispersion matrix.
+</p>
+
+<p>
+ Under the observing-chain mechanism formalized in Appendix C, the same potential well that produces the environmental period response also imparts a gravitational redshift to the adopted systemic-redshift tracer:
 </p>
 
 <div class="equation">
-    \begin{equation}
-    \beta_{X,\rm grav} \equiv \frac{c}{\langle d \rangle} \approx \frac{299,792\ {\rm km\,s^{-1}}}{31.2\ {\rm Mpc}} \approx 9.60 \times 10^3\ {\rm km\,s^{-1}\,Mpc^{-1}} .
-    \end{equation}
+ \begin{equation}
+ 1 + z_{{\rm spec},i} = \frac{1 + z_{{\rm path},i}}{r_{{\rm spec},i}} \approx 1 + z_{{\rm path},i} + \frac{\Phi_{{\rm spec},i}}{c^2} .
+ \end{equation}
 </div>
 
 <p>
-    In contrast, the Cepheid distance-modulus bias $\Delta \mu_i = \kappa_{\rm Cep} X_i$ rescales the host distance by $\Delta d / d \approx 7\%$, producing an apparent expansion-rate slope:
+ This shifts the observed velocity by $\Delta(cz)_i = c \Phi_{{\rm spec},i}/c^2 = \Phi_{{\rm spec},i}/c \sim 70\ {\rm m\,s^{-1}}$. When expressed as an apparent expansion-rate slope by dividing by host distance $d_i$, this physical gravitational redshift contributes:
 </p>
 
 <div class="equation">
-    \begin{equation}
-    \Gamma_{X,\rm Cep} \equiv \left(\frac{\ln 10}{5}\right) H_{\rm app} \kappa_{\rm Cep} \approx 3.85 \times 10^7\ {\rm km\,s^{-1}\,Mpc^{-1}} .
-    \end{equation}
+ \begin{equation}
+ \beta_{X,\rm grav} \equiv \frac{c}{\langle d \rangle} \approx \frac{299,792\ {\rm km\,s^{-1}}}{31.2\ {\rm Mpc}} \approx 9.60 \times 10^3\ {\rm km\,s^{-1}\,Mpc^{-1}} .
+ \end{equation}
 </div>
 
 <p>
-    The ratio of the direct velocity response to the distance-modulus response is:
+ In contrast, the Cepheid distance-modulus bias $\Delta \mu_i = \kappa_{\rm Cep} X_i$ rescales the host distance by $\Delta d / d \approx 7\%$, producing an apparent expansion-rate slope:
 </p>
 
 <div class="equation">
-    \begin{equation}
-    \frac{\beta_{X,\rm grav}}{\Gamma_{X,\rm Cep}} = \frac{9.60 \times 10^3}{3.85 \times 10^7} \approx 2.5 \times 10^{-4} \approx 0.02\% \text{--} 0.03\% .
-    \end{equation}
+ \begin{equation}
+ \Gamma_{X,\rm Cep} \equiv \left(\frac{\ln 10}{5}\right) H_{\rm app} \kappa_{\rm Cep} \approx 3.85 \times 10^7\ {\rm km\,s^{-1}\,Mpc^{-1}} .
+ \end{equation}
 </div>
 
 <p>
-    Consequently, the physical observing chain intrinsically allocates $>99.97\%$ of the combined response $\Gamma_X$ to the Cepheid distance channel. Setting $\beta_X \approx 0$ (or coupling $\beta_X = \beta_{X,\rm grav}$) is therefore not an ad-hoc allocation, but the direct leading-order consequence of metric proper-time transport.
-</p>
-
-<p>
-    The fitted intercept $H_{\rm app}$ represents the expansion rate at the sample mean environment $\langle X \rangle = -1.5 \times 10^{-9}$ on the screened coordinate — essentially the midpoint of the host ensemble relative to the anchor reference. To evaluate the expansion rate at physically defined reference frames, the relation maps back to:
+ The ratio of the direct velocity response to the distance-modulus response is:
 </p>
 
 <div class="equation">
-    \begin{equation}
-    H_{\rm ref} = H_{\rm app} - \Gamma_X \langle X \rangle,
-    \qquad
-    H_{\rm cosmic} = H_{\rm app} + \Gamma_X (X_{\rm cosmic} - \langle X \rangle) = H_{\rm ref} - \Gamma_X \left(\frac{U_{\rm ref}}{c^2}\right) ,
-    \label{eq:href_mapping}
-    \end{equation}
+ \begin{equation}
+ \frac{\beta_{X,\rm grav}}{\Gamma_{X,\rm Cep}} = \frac{9.60 \times 10^3}{3.85 \times 10^7} \approx 2.5 \times 10^{-4} \approx 0.02\% \text{--} 0.03\% .
+ \end{equation}
 </div>
 
 <p>
-    where $X_{\rm ref} \equiv 0$ corresponds to the anchor reference zero-point ($\sigma_{\rm ref} = 87.165\ {\rm km\,s^{-1}}$), and $X_{\rm cosmic} = -U_{\rm ref}/c^2 = -8.45 \times 10^{-8}$ corresponds to the unperturbed cosmic background (zero virial potential depth).
+ Consequently, the physical observing chain intrinsically allocates $>99.97\%$ of the combined response $\Gamma_X$ to the Cepheid distance channel. Setting $\beta_X \approx 0$ (or coupling $\beta_X = \beta_{X,\rm grav}$) is therefore not an ad-hoc allocation, but the direct leading-order consequence of metric proper-time transport.
+</p>
+
+<p>
+ The fitted intercept $H_{\rm app}$ represents the expansion rate at the sample mean environment $\langle X \rangle = -1.5 \times 10^{-9}$ on the screened coordinate — essentially the midpoint of the host ensemble relative to the anchor reference. To evaluate the expansion rate at physically defined reference frames, the relation maps back to:
+</p>
+
+<div class="equation">
+ \begin{equation}
+ H_{\rm ref} = H_{\rm app} - \Gamma_X \langle X \rangle,
+ \qquad
+ H_{\rm cosmic} = H_{\rm app} + \Gamma_X (X_{\rm cosmic} - \langle X \rangle) = H_{\rm ref} - \Gamma_X \left(\frac{U_{\rm ref}}{c^2}\right) ,
+ \label{eq:href_mapping}
+ \end{equation}
+</div>
+
+<p>
+ where $X_{\rm ref} \equiv 0$ corresponds to the anchor reference zero-point ($\sigma_{\rm ref} = 87.165\ {\rm km\,s^{-1}}$), and $X_{\rm cosmic} = -U_{\rm ref}/c^2 = -8.45 \times 10^{-8}$ corresponds to the unperturbed cosmic background (zero virial potential depth).
 </p>
 
 <h3>2.7 Joint Multi-Block Distance&ndash;Redshift Likelihood</h3>
 <p>
-    While the standalone host-level regression measures the identifiable combined slope $\Gamma_X$, breaking the internal parameter degeneracy of the distance ladder without fixing $\beta_X=0$ requires external observational constraints. A joint multi-block likelihood is formulated by combining three observational data blocks:
+ While the standalone host-level regression measures the identifiable combined slope $\Gamma_X$, breaking the internal parameter degeneracy of the distance ladder without fixing $\beta_X=0$ requires external observational constraints. A joint multi-block likelihood is formulated by combining three observational data blocks:
 </p>
 
 <div class="equation">
-    \begin{equation}
-    \ln \mathcal{L}_{\rm joint}(\boldsymbol{\theta}) = \ln \mathcal{L}_{\rm redshift} + \ln \mathcal{L}_{\rm TRGB} + \ln \mathcal{L}_{\rm anchor} + \ln \mathcal{P}(\delta m) + \ln \mathcal{P}(\delta a) ,
-    \label{eq:joint_likelihood}
-    \end{equation}
+ \begin{equation}
+ \ln \mathcal{L}_{\rm joint}(\boldsymbol{\theta}) = \ln \mathcal{L}_{\rm redshift} + \ln \mathcal{L}_{\rm TRGB} + \ln \mathcal{L}_{\rm anchor} + \ln \mathcal{P}(\delta m) + \ln \mathcal{P}(\delta a) ,
+ \label{eq:joint_likelihood}
+ \end{equation}
 </div>
 
 <p>
-    where $\boldsymbol{\theta}$ encompasses the physical and nuisance parameters. The three blocks are structured as follows:
+ where $\boldsymbol{\theta}$ encompasses the physical and nuisance parameters. The three blocks are structured as follows:
 </p>
 
 <p>
-    1. <em>Redshift&ndash;Distance Block ($N=33$ Hubble-flow hosts):</em> Evaluates the conventional Hubble-flow relation via a linearised regression in $H_0$ space, $H_{0,i} = cz_i / d_i^{\rm obs} = H_{\rm app} + \Gamma_X X_i + \epsilon_i$, where $\Gamma_X = \beta_X + (\ln 10 / 5) H_{\rm app} \kappa_{\rm Cep}$ is the identifiable combined endpoint response. This formulation is equivalent to the nonlinear $cz$-space model $cz_i = d_i^{\rm true}(H_{\rm app} + \beta_X X_i) + v_i$ with $d_i^{\rm true} = d_i^{\rm obs} 10^{\kappa_{\rm Cep} X_i / 5}$, but offers superior numerical conditioning because the parameter space is linear in $(H_{\rm app}, \Gamma_X)$. The 33 hosts comprise the full Hubble-flow calibrator sample, including the two lowest-redshift systems (NGC 4424 and NGC 4536) whose CMB-corrected redshifts place them above the Hubble-flow threshold. The per-host variance is $\sigma_{v,i}^2 = \sigma_v^2 / d_i^2 + (\frac{\ln 10}{5} H_{0,i} \sigma_{\mu,i})^2 + \sigma_{{\rm int},v}^2 / d_i^2$, where $\sigma_{{\rm int},v}$ is an intrinsic velocity dispersion nuisance parameter.
+ 1. <em>Redshift&ndash;Distance Block ($N=33$ Hubble-flow hosts):</em> Evaluates the conventional Hubble-flow relation via a linearised regression in $H_0$ space, $H_{0,i} = cz_i / d_i^{\rm obs} = H_{\rm app} + \Gamma_X X_i + \epsilon_i$, where $\Gamma_X = \beta_X + (\ln 10 / 5) H_{\rm app} \kappa_{\rm Cep}$ is the identifiable combined endpoint response. This formulation is equivalent to the nonlinear $cz$-space model $cz_i = d_i^{\rm true}(H_{\rm app} + \beta_X X_i) + v_i$ with $d_i^{\rm true} = d_i^{\rm obs} 10^{\kappa_{\rm Cep} X_i / 5}$, but offers superior numerical conditioning because the parameter space is linear in $(H_{\rm app}, \Gamma_X)$. The 33 hosts comprise the full Hubble-flow calibrator sample, including the two lowest-redshift systems (NGC 4424 and NGC 4536) whose CMB-corrected redshifts place them above the Hubble-flow threshold. The per-host variance is $\sigma_{v,i}^2 = \sigma_v^2 / d_i^2 + (\frac{\ln 10}{5} H_{0,i} \sigma_{\mu,i})^2 + \sigma_{{\rm int},v}^2 / d_i^2$, where $\sigma_{{\rm int},v}$ is an intrinsic velocity dispersion nuisance parameter.
 </p>
 
 <p>
-    2. <em>TRGB Differential Block ($N=18$ non-anchor calibrators):</em> Compares Cepheid and Tip of the Red Giant Branch distance moduli, $\Delta \mu_i \equiv \mu_i^{\rm Cep} - \mu_i^{\rm TRGB} = \delta m - \kappa_{\rm Cep} X_i + \epsilon_i$, with variance $\sigma_{\Delta\mu,i}^2 = \sigma_{\mu,{\rm Cep},i}^2 + \sigma_{\mu,{\rm TRGB},i}^2$. Because TRGB stellar evolution clocks operate independently of pulsation physics, TRGB distances provide an external anchor on the host modulus. The 18 hosts represent the complete overlap of SH0ES Cepheid calibrators, the inner-potential catalogue, and EDD/CCHP TRGB measurements (excluding geometric anchors to prevent double counting).
+ 2. <em>TRGB Differential Block ($N=18$ non-anchor calibrators):</em> Compares Cepheid and Tip of the Red Giant Branch distance moduli, $\Delta \mu_i \equiv \mu_i^{\rm Cep} - \mu_i^{\rm TRGB} = \delta m - \kappa_{\rm Cep} X_i + \epsilon_i$, with variance $\sigma_{\Delta\mu,i}^2 = \sigma_{\mu,{\rm Cep},i}^2 + \sigma_{\mu,{\rm TRGB},i}^2$. Because TRGB stellar evolution clocks operate independently of pulsation physics, TRGB distances provide an external anchor on the host modulus. The 18 hosts represent the complete overlap of SH0ES Cepheid calibrators, the inner-potential catalogue, and EDD/CCHP TRGB measurements (excluding geometric anchors to prevent double counting).
 </p>
 
 <p>
-    3. <em>Independent Geometric Anchor Block ($N=2$ primary anchors):</em> Constrains the absolute Cepheid zero-point against independent geometric distances in the Large Magellanic Cloud (detached eclipsing binaries) and NGC 4258 (water megamasers): $\Delta \mu_{\rm anc} \equiv \mu_{\rm Cep} - \mu_{\rm geo} = \delta a - \kappa_{\rm Cep} X_{\rm anc} + \epsilon_a$. M31 is excluded from this block because its distance scale is composite rather than purely geometric.
+ 3. <em>Independent Geometric Anchor Block ($N=2$ primary anchors):</em> Constrains the absolute Cepheid zero-point against independent geometric distances in the Large Magellanic Cloud (detached eclipsing binaries) and NGC 4258 (water megamasers): $\Delta \mu_{\rm anc} \equiv \mu_{\rm Cep} - \mu_{\rm geo} = \delta a - \kappa_{\rm Cep} X_{\rm anc} + \epsilon_a$. M31 is excluded from this block because its distance scale is composite rather than purely geometric.
 </p>
 
 <p>
-    Five nested model configurations are evaluated against the data: the <em>Null Model</em> ($N_{\rm par}=4$: $H_{\rm app}, \delta m, \delta a, \sigma_{{\rm int},v}$), the <em>Cepheid Model</em> ($N_{\rm par}=5$: setting $\beta_X \equiv 0$ and fitting $\kappa_{\rm Cep}$), the <em>Coupled Model</em> ($N_{\rm par}=5$: setting $\beta_X = \beta_{X,\rm grav} \equiv c/\langle d \rangle \approx 9.60 \times 10^3\ {\rm km\,s^{-1}\,Mpc^{-1}}$ and fitting $\kappa_{\rm Cep}$), the <em>Velocity Model</em> ($N_{\rm par}=5$: setting $\kappa_{\rm Cep} \equiv 0$ and fitting $\beta_X$), and the <em>Mixed Model</em> ($N_{\rm par}=6$: simultaneously fitting both $\kappa_{\rm Cep}$ and $\beta_X$). The Cepheid and Velocity models represent two alternative single-degree-of-freedom closures of the underlying physical response rather than additive components, while the Coupled model realizes the physical prediction where the direct velocity perturbation is small but nonzero. In this multi-block formulation, the three data blocks are treated as quasi-independent observational constraints; while excluding primary geometric anchors from the TRGB block prevents direct anchor duplication, shared Cepheid calibration terms are treated within individual block variances.
+ Five nested model configurations are evaluated against the data: the <em>Null Model</em> ($N_{\rm par}=4$: $H_{\rm app}, \delta m, \delta a, \sigma_{{\rm int},v}$), the <em>Cepheid Model</em> ($N_{\rm par}=5$: setting $\beta_X \equiv 0$ and fitting $\kappa_{\rm Cep}$), the <em>Coupled Model</em> ($N_{\rm par}=5$: setting $\beta_X = \beta_{X,\rm grav} \equiv c/\langle d \rangle \approx 9.60 \times 10^3\ {\rm km\,s^{-1}\,Mpc^{-1}}$ and fitting $\kappa_{\rm Cep}$), the <em>Velocity Model</em> ($N_{\rm par}=5$: setting $\kappa_{\rm Cep} \equiv 0$ and fitting $\beta_X$), and the <em>Mixed Model</em> ($N_{\rm par}=6$: simultaneously fitting both $\kappa_{\rm Cep}$ and $\beta_X$). The Cepheid and Velocity models represent two alternative single-degree-of-freedom closures of the underlying physical response rather than additive components, while the Coupled model realizes the physical prediction where the direct velocity perturbation is small but nonzero. In this multi-block formulation, the three data blocks are treated as quasi-independent observational constraints; while excluding primary geometric anchors from the TRGB block prevents direct anchor duplication, shared Cepheid calibration terms are treated within individual block variances.
 </p>
 
 <h3>2.8 Unified Host-Level Reconstruction</h3>
 <p>
-    Complementing the expansion-rate likelihood, a unified host-level reconstruction is performed directly on the complete 37-host sample. Each host's distance modulus is corrected according to its screened kinematic potential:
+ Complementing the expansion-rate likelihood, a unified host-level reconstruction is performed directly on the complete 37-host sample. Each host's distance modulus is corrected according to its screened kinematic potential:
 </p>
 
 <div class="equation">
-    \begin{equation}
-    \mu_i^{\rm corr} = \mu_i^{\rm obs} + \kappa_{\rm Cep} \frac{S(\rho_i)\, \sigma_{*,i}^2 - U_{\rm ref}}{c^2} ,
-    \label{eq:endpoint_correction}
-    \end{equation}
+ \begin{equation}
+ \mu_i^{\rm corr} = \mu_i^{\rm obs} + \kappa_{\rm Cep} \frac{S(\rho_i)\, \sigma_{*,i}^2 - U_{\rm ref}}{c^2} ,
+ \label{eq:endpoint_correction}
+ \end{equation}
 </div>
 
 <p>
-    yielding reconstructed physical distances $d_i^{\rm corr} = 10^{(\mu_i^{\rm corr} - 25)/5}$ and individual expansion rates $H_{0,i} = cz_i / d_i^{\rm corr}$. The anchor reference zero-point is defined as $\sqrt{U_{\rm ref}} = \sigma_{\rm ref} = 87.165\ {\rm km\,s^{-1}}$, constructed from the weighted composite of local stellar velocity dispersions at the specific Cepheid disk locations within the primary calibration anchors: Milky Way solar neighbourhood ($\sigma_z = 30.0\ {\rm km\,s^{-1}}$, weight 0.20; Bovy et al. 2012), LMC stellar disk ($\sigma_{\rm disk} = 24.0\ {\rm km\,s^{-1}}$, weight 0.25; van der Marel et al. 2002), and NGC 4258 intermediate annulus ($\sigma_{\rm local} = 115.0\ {\rm km\,s^{-1}}$, weight 0.55; Kormendy & Ho 2013). As proven in Appendix D.3, the reference scale $\sqrt{U_{\rm ref}}$ is an exact gauge origin in the full linear system, absorbed into the Cepheid zero point $M_H^W$ without altering the physical response $\kappa_{\rm Cep}$.
+ yielding reconstructed physical distances $d_i^{\rm corr} = 10^{(\mu_i^{\rm corr} - 25)/5}$ and individual expansion rates $H_{0,i} = cz_i / d_i^{\rm corr}$. The anchor reference zero-point is defined as $\sqrt{U_{\rm ref}} = \sigma_{\rm ref} = 87.165\ {\rm km\,s^{-1}}$, constructed from the weighted composite of local stellar velocity dispersions at the specific Cepheid disk locations within the primary calibration anchors: Milky Way solar neighbourhood ($\sigma_z = 30.0\ {\rm km\,s^{-1}}$, weight 0.20; Bovy et al. 2012), LMC stellar disk ($\sigma_{\rm disk} = 24.0\ {\rm km\,s^{-1}}$, weight 0.25; van der Marel et al. 2002), and NGC 4258 intermediate annulus ($\sigma_{\rm local} = 115.0\ {\rm km\,s^{-1}}$, weight 0.55; Kormendy & Ho 2013). As proven in Appendix D.3, the reference scale $\sqrt{U_{\rm ref}}$ is an exact gauge origin in the full linear system, absorbed into the Cepheid zero point $M_H^W$ without altering the physical response $\kappa_{\rm Cep}$.
 </p>
 
 <p>
-    The fit for $\kappa_{\rm Cep}$ minimizes the squared slope of the corrected distance-modulus residual against $\sigma_{*,i}$ across the hosts. At the fitted $\kappa_{\rm Cep}$, the mean across the 37 hosts is $H_0 = 67.83 \pm 1.56\ {\rm km\,s^{-1}\,Mpc^{-1}}$, where $1.56$ is the standard error of the host mean with the coefficient held fixed. Resampling the hosts with replacement, perturbing their distance moduli by the reported measurement errors, and refitting $\kappa_{\rm Cep}$ in each of 1,000 draws gives a median of $68.15$ and a 95% percentile interval of $[64.99,76.87]\ {\rm km\,s^{-1}\,Mpc^{-1}}$.
+ The fit for $\kappa_{\rm Cep}$ minimizes the squared slope of the corrected distance-modulus residual against $\sigma_{*,i}$ across the hosts. At the fitted $\kappa_{\rm Cep}$, the mean across the 37 hosts is $H_0 = 67.83 \pm 1.56\ {\rm km\,s^{-1}\,Mpc^{-1}}$, where $1.56$ is the standard error of the host mean with the coefficient held fixed. Resampling the hosts with replacement, perturbing their distance moduli by the reported measurement errors, and refitting $\kappa_{\rm Cep}$ in each of 1,000 draws gives a median of $68.15$ and a 95% percentile interval of $[64.99,76.87]\ {\rm km\,s^{-1}\,Mpc^{-1}}$.
 </p>
 
 <p>
-    Two properties of this route delimit its interpretation. First, under the standard reference scale the host-sample mean of the correction regressor nearly vanishes ($\langle X_i\rangle \approx -1.5\times10^{-9}$), so the reconstructed $H_0$ level is largely insensitive to $\kappa_{\rm Cep}$ — the raw unweighted host mean is already $67.72 \pm 1.58\ {\rm km\,s^{-1}\,Mpc^{-1}}$ — and the TEP-specific content of the route is the flattening of the per-host environmental slope rather than the absolute level. Second, the optimizer's objective is defined on the linear $\sigma_*$ axis: an estimator decomposition of the same corrected moduli against the physical correction regressor $X_i \propto S_i\sigma_{*,i}^2$ returns a markedly different nominal optimum ($\kappa \approx 3.4\times10^6$ mag under the $\sigma_*$-slope objective versus $(0.98 \pm 0.48)\times10^6$ mag under a weighted least-squares fit of $\delta\mu$ on $X_i$ with photometric plus peculiar-velocity errors — consistent with the endpoint-equivalent coefficient $\kappa_{\rm Cep}^{\rm equiv} = 1.22\times10^6$ mag). The reconstruction is therefore carried as a fitted consistency diagnostic: it demonstrates that the environmental response required to flatten the host trend is compatible with the independently measured coefficient, without constituting a prespecified propagation of that coefficient.
+ Two properties of this route delimit its interpretation. First, under the standard reference scale the host-sample mean of the correction regressor nearly vanishes ($\langle X_i\rangle \approx -1.5\times10^{-9}$), so the reconstructed $H_0$ level is largely insensitive to $\kappa_{\rm Cep}$ — the raw unweighted host mean is already $67.72 \pm 1.58\ {\rm km\,s^{-1}\,Mpc^{-1}}$ — and the TEP-specific content of the route is the flattening of the per-host environmental slope rather than the absolute level. Second, the optimizer's objective is defined on the linear $\sigma_*$ axis: an estimator decomposition of the same corrected moduli against the physical correction regressor $X_i \propto S_i\sigma_{*,i}^2$ returns a markedly different nominal optimum ($\kappa \approx 3.4\times10^6$ mag under the $\sigma_*$-slope objective versus $(0.98 \pm 0.48)\times10^6$ mag under a weighted least-squares fit of $\delta\mu$ on $X_i$ with photometric plus peculiar-velocity errors — consistent with the endpoint-equivalent coefficient $\kappa_{\rm Cep}^{\rm equiv} = 1.22\times10^6$ mag). The reconstruction is therefore carried as a fitted consistency diagnostic: it demonstrates that the environmental response required to flatten the host trend is compatible with the independently measured coefficient, without constituting a prespecified propagation of that coefficient.
 </p>
 
 <p>
-    Evaluating the host-level reconstruction under the alternative screened anchor reference scale ($\sqrt{U_{\rm ref}} = 26.361\ {\rm km\,s^{-1}}$ under symmetric two-factor screening, or $30.507\ {\rm km\,s^{-1}}$ under group-only anchor screening) yields $H_0 = 60.45 \pm 1.39\ {\rm km\,s^{-1}\,Mpc^{-1}}$ at the $30.507\ {\rm km\,s^{-1}}$ origin. The $7.4\ {\rm km\,s^{-1}\,Mpc^{-1}}$ offset from the standard-construction value ($67.83 \pm 1.56\ {\rm km\,s^{-1}\,Mpc^{-1}}$, $0.26\sigma$ from Planck) is a pure gauge artifact of the unconstrained host-level shortcut, which applies an additive modulus shift $\Delta \mu = \kappa_{\rm Cep} \Delta U_{\rm ref} / c^2$ without simultaneously refitting the anchor absolute magnitude zero point. In the full generative distance ladder (Appendix D.3), where the anchor absolute magnitude $M_H^W$ is freely refit, this additive shift is identically absorbed into the zero point, returning $H_0$ values that are identical to four decimal places across all four reference origins. Furthermore, in the generative expansion-rate likelihoods, the cosmological background extrapolation $H_{\rm cosmic} = H_{\rm app} - \Gamma_X \langle U \rangle / c^2$ is algebraically independent of $U_{\rm ref}$, yielding background expansion rates of $65.1\text{--}65.5\ {\rm km\,s^{-1}\,Mpc^{-1}}$ across the $\sigma_v$ grid and joint-model configurations — within $\sim 1.3\sigma$ of Planck — with exact gauge invariance.
+ Evaluating the host-level reconstruction under the alternative screened anchor reference scale ($\sqrt{U_{\rm ref}} = 26.361\ {\rm km\,s^{-1}}$ under symmetric two-factor screening, or $30.507\ {\rm km\,s^{-1}}$ under group-only anchor screening) yields $H_0 = 60.45 \pm 1.39\ {\rm km\,s^{-1}\,Mpc^{-1}}$ at the $30.507\ {\rm km\,s^{-1}}$ origin. The $7.4\ {\rm km\,s^{-1}\,Mpc^{-1}}$ offset from the standard-construction value ($67.83 \pm 1.56\ {\rm km\,s^{-1}\,Mpc^{-1}}$, $0.26\sigma$ from Planck) is a pure gauge artifact of the unconstrained host-level shortcut, which applies an additive modulus shift $\Delta \mu = \kappa_{\rm Cep} \Delta U_{\rm ref} / c^2$ without simultaneously refitting the anchor absolute magnitude zero point. In the full generative distance ladder (Appendix D.3), where the anchor absolute magnitude $M_H^W$ is freely refit, this additive shift is identically absorbed into the zero point, returning $H_0$ values that are identical to four decimal places across all four reference origins. Furthermore, in the generative expansion-rate likelihoods, the cosmological background extrapolation $H_{\rm cosmic} = H_{\rm app} - \Gamma_X \langle U \rangle / c^2$ is algebraically independent of $U_{\rm ref}$, yielding background expansion rates of $65.1\text{--}65.5\ {\rm km\,s^{-1}\,Mpc^{-1}}$ across the $\sigma_v$ grid and joint-model configurations — within $\sim 1.3\sigma$ of Planck — with exact gauge invariance.
 </p>
 
 <h3>2.9 Observational Controls for Single-Galaxy Internal Gradients</h3>
 <p>
-    Single-galaxy differential tests in M31 and the LMC provide internal empirical checks of the TEP potential hierarchy free from host-to-host peculiar velocity dispersions. To ensure these internal Period&ndash;Luminosity offsets are not generated by standard astrophysical systematics, the analysis incorporates three rigorous controls:
+ Single-galaxy differential tests in M31 and the LMC provide internal empirical checks of the TEP potential hierarchy free from host-to-host peculiar velocity dispersions. To ensure these internal Period&ndash;Luminosity offsets are not generated by standard astrophysical systematics, the analysis incorporates three rigorous controls:
 </p>
 
 <p>
-    1. <em>Extinction-Free Photometry:</em> All Cepheid magnitudes are evaluated using the reddening-free Wesenheit index $W \equiv m_I - R_V (m_V - m_I)$ (with $R_V = 1.55$ for OGLE-IV LMC and $R_V = 1.54$ for M31), which algebraically cancels total and differential interstellar dust extinction along the line of sight.
+ 1. <em>Extinction-Free Photometry:</em> All Cepheid magnitudes are evaluated using the reddening-free Wesenheit index $W \equiv m_I - R_V (m_V - m_I)$ (with $R_V = 1.55$ for OGLE-IV LMC and $R_V = 1.54$ for M31), which algebraically cancels total and differential interstellar dust extinction along the line of sight.
 </p>
 
 <p>
-    2. <em>Spatial Resolution and Crowding Controls:</em> In M31, ground-based blending and crowding effects in the dense inner bulge are controlled in three ways: (a) restricting the Pan-STARRS sample to the PHAT survey footprint, which recovers the internal offset at $\Delta W = +0.630 \pm 0.195\ {\rm mag}$ ($3.24\sigma$; $n_{\rm inner}=106$, $n_{\rm outer}=110$), and restricting to the highest photometric quality bands ($e_W &lt; p_{25}, p_{50}, p_{75}$), which strengthens the offset to $+0.421 \pm 0.213$ mag ($1.97\sigma$), $+0.396 \pm 0.175$ mag ($2.26\sigma$), and $+0.489 \pm 0.154$ mag ($3.18\sigma$); (b) the dedicated HST PHAT J/H photometric catalogue (Kodric et al. 2018), which yields $\Delta W = +0.681 \pm 0.187\ {\rm mag}$ ($3.65\sigma$; $n_{\rm inner}=78$, $n_{\rm outer}=69$), retains $+0.604 \pm 0.277$ mag ($2.18\sigma$) under 2D period–colour matching and $+0.501 \pm 0.171$ mag ($2.93\sigma$) under band decomposition, and sharpens to $\Delta W = +0.906 \pm 0.147$ mag ($6.17\sigma$) under flux-independent arcsec-scale neighbour-density crowding control; and (c) an outcome-collider audit (<code>step_26_m31_phat_robustness_summary.json</code>) demonstrating why naive pair-matching on propagated magnitude error $e_W$ reverses the sign ($-0.565$ mag in PHAT, $-0.103$ mag in Pan-STARRS): in a fixed-exposure single-galaxy survey ($D=780$ kpc), Poisson photon-noise uncertainty $\sigma_m \propto 10^{+0.2\,m}$ is a direct monotonic function of apparent magnitude $W_H$ itself (${\rm corr}(e_{W_H}, W_H) = +0.78$, ${\rm corr}(e_{W_H}, \Delta W_{\rm resid}) = +0.71$), so conditioning on $e_W$ conditions directly on the outcome variable $W_H$ (collider bias), whereas the flux-independent neighbour-density crowding control ($+0.906 \pm 0.147$ mag, $6.17\sigma$) and causal mediation matching on the ambient-field proxy $\log u_{\rm amb}$ (which absorbs the radial contrast as expected when holding the environmental mediator fixed) confirm the physical signal.
+ 2. <em>Spatial Resolution and Crowding Controls:</em> In M31, ground-based blending and crowding effects in the dense inner bulge are controlled in three ways: (a) restricting the Pan-STARRS sample to the PHAT survey footprint, which recovers the internal offset at $\Delta W = +0.630 \pm 0.195\ {\rm mag}$ ($3.24\sigma$; $n_{\rm inner}=106$, $n_{\rm outer}=110$), and restricting to the highest photometric quality bands ($e_W &lt; p_{25}, p_{50}, p_{75}$), which strengthens the offset to $+0.421 \pm 0.213$ mag ($1.97\sigma$), $+0.396 \pm 0.175$ mag ($2.26\sigma$), and $+0.489 \pm 0.154$ mag ($3.18\sigma$); (b) the dedicated HST PHAT J/H photometric catalogue (Kodric et al. 2018), which yields $\Delta W = +0.681 \pm 0.187\ {\rm mag}$ ($3.65\sigma$; $n_{\rm inner}=78$, $n_{\rm outer}=69$), retains $+0.604 \pm 0.277$ mag ($2.18\sigma$) under 2D period–colour matching and $+0.501 \pm 0.171$ mag ($2.93\sigma$) under band decomposition, and sharpens to $\Delta W = +0.906 \pm 0.147$ mag ($6.17\sigma$) under flux-independent arcsec-scale neighbour-density crowding control; and (c) an outcome-collider audit (<code>step_26_m31_phat_robustness_summary.json</code>) demonstrating why naive pair-matching on propagated magnitude error $e_W$ reverses the sign ($-0.565$ mag in PHAT, $-0.103$ mag in Pan-STARRS): in a fixed-exposure single-galaxy survey ($D=780$ kpc), Poisson photon-noise uncertainty $\sigma_m \propto 10^{+0.2\,m}$ is a direct monotonic function of apparent magnitude $W_H$ itself (${\rm corr}(e_{W_H}, W_H) = +0.78$, ${\rm corr}(e_{W_H}, \Delta W_{\rm resid}) = +0.71$), so conditioning on $e_W$ conditions directly on the outcome variable $W_H$ (collider bias), whereas the flux-independent neighbour-density crowding control ($+0.906 \pm 0.147$ mag, $6.17\sigma$) and causal mediation matching on the ambient-field proxy $\log u_{\rm amb}$ (which absorbs the radial contrast as expected when holding the environmental mediator fixed) confirm the physical signal.
 </p>
 
 <p>
-    3. <em>Metallicity Plausibility Limits:</em> To test whether radial metallicity gradients could mimic the observed $\Delta W$, the required metallicity sensitivity is evaluated. For the empirical M31 metallicity gradient ($\Delta [\text{O/H}] \sim 0.2\text{--}0.4\ {\rm dex}$), explaining the observed $\Delta W \approx +0.36\text{--}0.63\ {\rm mag}$ purely via metallicity would require a positive coefficient $\gamma \simeq +0.7\text{--}1.4\ {\rm mag/dex}$ across the gradient range, of the wrong sign and several standard errors removed from the empirical metallicity dependence measured across the SH0ES calibrator sample, $\gamma = -0.20 \pm 0.08\ {\rm mag/dex}$ (Step 10: $\gamma_{\rm req} = +0.74\ {\rm mag/dex}$ at the baseline offset).
+ 3. <em>Metallicity Plausibility Limits:</em> To test whether radial metallicity gradients could mimic the observed $\Delta W$, the required metallicity sensitivity is evaluated. For the empirical M31 metallicity gradient ($\Delta [\text{O/H}] \sim 0.2\text{--}0.4\ {\rm dex}$), explaining the observed $\Delta W \approx +0.36\text{--}0.63\ {\rm mag}$ purely via metallicity would require a positive coefficient $\gamma \simeq +0.7\text{--}1.4\ {\rm mag/dex}$ across the gradient range, of the wrong sign and several standard errors removed from the empirical metallicity dependence measured across the SH0ES calibrator sample, $\gamma = -0.20 \pm 0.08\ {\rm mag/dex}$ (Step 10: $\gamma_{\rm req} = +0.74\ {\rm mag/dex}$ at the baseline offset).
 </p>
 
 <h3>2.10 Host-Mass Decoupling and Supernova Mass-Step Marginalization</h3>
 <p>
-    An essential empirical test is verifying that the physical TEP environmental coordinate does not act as a surrogate for the established Type Ia supernova host-galaxy stellar mass step. In standard supernova standardization pipelines (e.g., Betoule et al. 2014; Scolnic et al. 2018; Brout et al. 2022), an empirical magnitude correction $\gamma_{\rm step} \sim 0.05\text{--}0.06\ {\rm mag}$ is applied across the split threshold $\log(M_*/M_\odot) = 10.0$ to account for residual correlations between peak luminosity and host galaxy properties.
+ An essential empirical test is verifying that the physical TEP environmental coordinate does not act as a surrogate for the established Type Ia supernova host-galaxy stellar mass step. In standard supernova standardization pipelines (e.g., Betoule et al. 2014; Scolnic et al. 2018; Brout et al. 2022), an empirical magnitude correction $\gamma_{\rm step} \sim 0.05\text{--}0.06\ {\rm mag}$ is applied across the split threshold $\log(M_*/M_\odot) = 10.0$ to account for residual correlations between peak luminosity and host galaxy properties.
 </p>
 
 <p>
-    Host stellar masses $\log(M_*/M_\odot)$ are compiled directly from Riess et al. (2022, Table 4), spanning $8.50 \le \log(M_*/M_\odot) \le 10.87$ across the complete 37-calibrator sample. The inner-region dispersion correlates only weakly with host stellar mass in this sample ($r = 0.12$), so the physical TEP coordinate $X_i \equiv (S_i \sigma_i^2 - \sigma_{\rm ref}^2)/c^2$ incorporates multi-scale environmental screening $S_i = S_{\rm local}(\Sigma_*) \times S_{\rm group}(\rho_{\rm env})$ — the factorized evaluation of the canonical shear-sector projection $\mathcal{S}_\Sigma(\mathcal{E})$ on the two-component host environment $\mathcal{E} = \{\Sigma_*, \rho_{\rm env}\}$ (Paper 0 §7) — which suppresses both dense galactic disks and massive group potentials. Consequently, the screened potential depth is fundamentally distinct from total integrated stellar mass.
+ Host stellar masses $\log(M_*/M_\odot)$ are compiled directly from Riess et al. (2022, Table 4), spanning $8.50 \le \log(M_*/M_\odot) \le 10.87$ across the complete 37-calibrator sample. The inner-region dispersion correlates only weakly with host stellar mass in this sample ($r = 0.12$), so the physical TEP coordinate $X_i \equiv (S_i \sigma_i^2 - \sigma_{\rm ref}^2)/c^2$ incorporates multi-scale environmental screening $S_i = S_{\rm local}(\Sigma_*) \times S_{\rm group}(\rho_{\rm env})$ — the factorized evaluation of the canonical shear-sector projection $\mathcal{S}_\Sigma(\mathcal{E})$ on the two-component host environment $\mathcal{E} = \{\Sigma_*, \rho_{\rm env}\}$ (Paper 0 §7) — which suppresses both dense galactic disks and massive group potentials. Consequently, the screened potential depth is fundamentally distinct from total integrated stellar mass.
 </p>
 
 <p>
-    To evaluate whether the measured slope $\Gamma_X$ could be mimicked by host-mass corrections, a joint multi-regressor likelihood is formulated:
-</p>
-
-<div class="equation">
-    \begin{equation}
-    cz_i = d_i \left[ H_{\rm app} + \Gamma_X X_i + \gamma_{\rm step} \Theta(\log M_{*,i} - 10.0) + \gamma_M (\log M_{*,i} - \langle \log M_* \rangle) \right] + \epsilon_i ,
-    \label{eq:joint_mass_likelihood}
-    \end{equation}
-</div>
-
-<p>
-    where $\Theta(x)$ is the Heaviside step function, $\gamma_{\rm step}$ measures the discrete host-mass step in equivalent velocity-space units, and $\gamma_M$ captures continuous mass dependence. In addition, an orthogonalized coordinate framework is constructed by projecting out host stellar mass:
+ To evaluate whether the measured slope $\Gamma_X$ could be mimicked by host-mass corrections, a joint multi-regressor likelihood is formulated:
 </p>
 
 <div class="equation">
-    \begin{equation}
-    X_{\perp \rm step} \equiv X - (\alpha_{\rm step} \Theta + \beta_{\rm step}) , \quad X_{\perp M} \equiv X - (\alpha_M \log M_* + \beta_M) ,
-    \label{eq:orthogonalized_coordinates}
-    \end{equation}
+ \begin{equation}
+ cz_i = d_i \left[ H_{\rm app} + \Gamma_X X_i + \gamma_{\rm step} \Theta(\log M_{*,i} - 10.0) + \gamma_M (\log M_{*,i} - \langle \log M_* \rangle) \right] + \epsilon_i ,
+ \label{eq:joint_mass_likelihood}
+ \end{equation}
 </div>
 
 <p>
-    allowing the isolated environmental slope $\Gamma_{X,\perp}$ to be fitted against the mass-residualized coordinate completely independent of any host stellar mass variations.
+ where $\Theta(x)$ is the Heaviside step function, $\gamma_{\rm step}$ measures the discrete host-mass step in equivalent velocity-space units, and $\gamma_M$ captures continuous mass dependence. In addition, an orthogonalized coordinate framework is constructed by projecting out host stellar mass:
+</p>
+
+<div class="equation">
+ \begin{equation}
+ X_{\perp \rm step} \equiv X - (\alpha_{\rm step} \Theta + \beta_{\rm step}) , \quad X_{\perp M} \equiv X - (\alpha_M \log M_* + \beta_M) ,
+ \label{eq:orthogonalized_coordinates}
+ \end{equation}
+</div>
+
+<p>
+ allowing the isolated environmental slope $\Gamma_{X,\perp}$ to be fitted against the mass-residualized coordinate completely independent of any host stellar mass variations.
 </p>

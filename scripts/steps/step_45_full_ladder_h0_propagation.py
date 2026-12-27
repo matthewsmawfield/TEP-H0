@@ -655,6 +655,18 @@ def run():
     print_status(f"  chi^2/dof = {chi2_base:.1f}/{dof_base} = {chi2_base/dof_base:.4f}", "INFO")
     print_status(f"  (SH0ES reports H_0 = 73.04 +/- 1.01)", "INFO")
 
+    # Export the host-distance-modulus covariance block. The off-diagonal terms
+    # are induced by the shared anchor/period-luminosity calibration and are
+    # required for covariance-aware cross-indicator audits; they are small
+    # enough to store explicitly (N_hosts x N_hosts).
+    mu_items = sorted(result_base["mu_dict"].items())
+    host_mu_names = [name for name, _ in mu_items]
+    mu_indices = [info["idx"] for _, info in mu_items]
+    host_mu_covariance = [
+        [float(cov_base[i, j]) for j in mu_indices]
+        for i in mu_indices
+    ]
+
     # ------------------------------------------------------------------
     # Extract Cepheid host moduli
     # ------------------------------------------------------------------
@@ -836,6 +848,11 @@ def run():
                 "sample": "all_r22_hosts",
                 "kappa_equiv": kappa_endpoint,
                 "kappa_equiv_err": kappa_endpoint_err,
+            },
+            "host_mu_covariance": {
+                "description": "Baseline SH0ES generalized-least-squares covariance of fitted host distance moduli, mag^2; off-diagonal terms encode shared anchor/PL calibration covariance.",
+                "host_names": host_mu_names,
+                "covariance_mag2": host_mu_covariance,
             },
             "simple_propagation": results_simple,
             "matrix_propagation": results_matrix,
